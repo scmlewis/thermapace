@@ -3,32 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ThermaPace VDOT • Thermal Athletic Performance Engine</title>
+  <title>ThermaPace VDOT — Weather-Adjusted Running Pace Calculator | Free VDOT Training Tool</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="ThermaPace VDOT is a free online pace calculator that adjusts training paces for real-world weather conditions. Get personalized running plans based on temperature, humidity, wind, and solar radiation using Jack Daniels' VDOT formulas.">
-  <meta name="keywords" content="VDOT calculator, running pace calculator, weather adjusted paces, thermal performance, marathon training, half marathon, 5K, 10K, running calculator, heat index, WBGT, athletic performance">
+  <meta name="description" content="ThermaPace VDOT is a free online pace calculator that adjusts training paces for real-world weather conditions. Get personalized running plans based on temperature, humidity, wind, and solar radiation using Jack Daniels' VDOT formulas. Optimize your marathon, half marathon, 5K, and 10K training with weather-aware pacing.">
+  <meta name="keywords" content="VDOT calculator, running pace calculator, weather adjusted paces, thermal performance, marathon training, half marathon training, 5K training, 10K training, running calculator, heat index, WBGT, athletic performance, Jack Daniels running formula, pace adjustment, running in heat, running in humidity">
   <meta name="author" content="scmlewis">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="revisit-after" content="7 days">
+  <meta name="language" content="English">
   <link rel="canonical" href="https://scmlewis.github.io/thermapace/">
+  <link rel="alternate" hreflang="en" href="https://scmlewis.github.io/thermapace/">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://scmlewis.github.io/thermapace/">
-  <meta property="og:title" content="ThermaPace VDOT • Thermal Athletic Performance Engine">
-  <meta property="og:description" content="Free online pace calculator that adjusts training paces for real-world weather conditions. Get personalized running plans based on temperature, humidity, wind, and solar radiation.">
+  <meta property="og:title" content="ThermaPace VDOT — Weather-Adjusted Running Pace Calculator">
+  <meta property="og:description" content="Free online pace calculator that adjusts training paces for real-world weather conditions. Get personalized running plans based on temperature, humidity, wind, and solar radiation using Jack Daniels' VDOT formulas.">
   <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/3062/3062634.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="ThermaPace VDOT — Thermal Athletic Performance Engine">
   <meta property="og:site_name" content="ThermaPace VDOT">
+  <meta property="og:locale" content="en_US">
   
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://scmlewis.github.io/thermapace/">
-  <meta property="twitter:title" content="ThermaPace VDOT • Thermal Athletic Performance Engine">
-  <meta property="twitter:description" content="Free online pace calculator that adjusts training paces for real-world weather conditions. Get personalized running plans based on temperature, humidity, wind, and solar radiation.">
-  <meta property="twitter:image" content="https://cdn-icons-png.flaticon.com/512/3062/3062634.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://scmlewis.github.io/thermapace/">
+  <meta name="twitter:title" content="ThermaPace VDOT — Weather-Adjusted Running Pace Calculator">
+  <meta name="twitter:description" content="Free online pace calculator that adjusts training paces for real-world weather conditions. Get personalized running plans based on temperature, humidity, wind, and solar radiation.">
+  <meta name="twitter:image" content="https://cdn-icons-png.flaticon.com/512/3062/3062634.png">
+  <meta name="twitter:image:alt" content="ThermaPace VDOT — Thermal Athletic Performance Engine">
+  <meta name="twitter:site" content="@scmlewis">
   
   <!-- Google Site Verification -->
   <meta name="google-site-verification" content="google51450cda2c92fe0b">
+  
+  <!-- Additional Meta Tags -->
+  <meta name="application-name" content="ThermaPace VDOT">
+  <meta name="apple-mobile-web-app-title" content="ThermaPace">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -1141,7 +1156,8 @@
         activeTab: 'config',
         unit: 'metric',
         heatTolerance: 'medium',
-        forecast: null
+        forecast: null,
+        airQualityIndex: null
       };
 
       // LocalStorage Persistence Helpers
@@ -1159,7 +1175,8 @@
           splitDistance: state.splitDistance,
           activeTab: state.activeTab,
           unit: state.unit,
-          heatTolerance: state.heatTolerance
+          heatTolerance: state.heatTolerance,
+          airQualityIndex: state.airQualityIndex
         }));
       }
 
@@ -1181,6 +1198,7 @@
             if (data.activeTab !== undefined) state.activeTab = data.activeTab;
             if (data.unit !== undefined) state.unit = data.unit;
             if (data.heatTolerance !== undefined) state.heatTolerance = data.heatTolerance;
+            if (data.airQualityIndex !== undefined) state.airQualityIndex = data.airQualityIndex;
             return true;
           } catch (e) {
             console.error("Error loading state", e);
