@@ -2564,7 +2564,11 @@
           status.className = "text-[10px] font-mono font-bold text-amber-500 uppercase tracking-wide";
 
           try {
-            const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,cloud_cover&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,cloud_cover&forecast_days=1`);
+            const [weatherRes, aqiRes] = await Promise.all([
+              fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,cloud_cover&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,cloud_cover&forecast_days=1`),
+              fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi&forecast_days=1`).catch(() => null)
+            ]);
+
             const weatherData = await weatherRes.json();
 
             if (!weatherData.current) {
@@ -2582,6 +2586,20 @@
             state.relativeHumidity = Math.max(10, Math.min(100, rh));
             state.windSpeedKmh = Math.max(0, Math.min(60, wind));
             state.cloudCover = Math.max(0, Math.min(100, cloud));
+
+            // Fetch AQI
+            state.airQualityIndex = null;
+            if (aqiRes && aqiRes.ok) {
+              try {
+                const aqiData = await aqiRes.json();
+                if (aqiData.current && aqiData.current.us_aqi !== undefined) {
+                  state.airQualityIndex = Math.round(aqiData.current.us_aqi);
+                }
+              } catch (e) {
+                console.error('AQI parse error', e);
+              }
+            }
+            updateAQIDisplay();
 
             // Store hourly forecast for timeline
             if (weatherData.hourly) {
