@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /sw.js
+Disallow: /offline.html
+Crawl-delay: 10
 
 Sitemap: https://scmlewis.github.io/thermapace/sitemap.xml

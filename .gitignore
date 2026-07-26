@@ -3,6 +3,9 @@ build/
 dist/
 coverage/
 .superpowers/
+.agents/
+skills-lock.json
+google51450cda2c92fe0b.html
 .DS_Store
 *.log
 .env*
