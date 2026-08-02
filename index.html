@@ -357,9 +357,8 @@
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800/80">
             <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="target" class="w-4 h-4 text-brand-accent"></i>
-              1. Performance Metric
+              Race Performance
             </h2>
-            <span class="text-[10px] font-bold px-2.5 py-1 bg-brand-accent/10 text-brand-accent rounded border border-brand-accent/20 uppercase font-mono">VDOT Calculator</span>
           </div>
    
           <div class="flex flex-col gap-5">
@@ -367,25 +366,25 @@
             <div>
               <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Distance Presets</label>
               <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="distance-presets">
-                <button type="button" data-meters="1609.34" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">1M</button>
+                <button type="button" data-meters="1609.34" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">1 Mi</button>
                 <button type="button" data-meters="5000" class="btn-press px-1.5 py-2.5 text-center text-xs font-black rounded-lg bg-brand-accent text-brand-dark transition border-none shadow-md shadow-brand-accent/10 cursor-pointer">5K</button>
                 <button type="button" data-meters="10000" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">10K</button>
-                <button type="button" data-meters="21097.5" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">Half</button>
-                <button type="button" data-meters="42195" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">Full</button>
+                <button type="button" data-meters="21097.5" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">Half M</button>
+                <button type="button" data-meters="42195" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">Marathon</button>
               </div>
             </div>
    
             <!-- Custom Distance Entry -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label for="custom-distance" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Custom Distance (m)</label>
+                <label for="custom-distance" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Custom Distance (meters)</label>
                 <div class="relative rounded-lg shadow-inner">
                   <input type="number" id="custom-distance" min="1" max="500000" value="5000" class="w-full pl-3 pr-8 py-2.5 text-sm font-bold font-mono rounded-lg bg-brand-panelLight border border-slate-700/60 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-brand-accent">
                   <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs text-slate-400 font-bold font-mono">m</div>
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Equivalent Distance</label>
+                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">In Miles / Km</label>
                 <div class="py-3 px-3.5 text-xs bg-slate-900/60 rounded-lg border border-slate-800/80 font-bold text-slate-400 font-mono" id="distance-helper">
                   3.11 miles / 5.00 km
                 </div>
@@ -402,7 +401,7 @@
                 </div>
                 <div>
                   <label for="time-minutes" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Minutes</label>
-                  <input type="number" id="time-minutes" min="0" max="59" value="20" class="w-full text-center py-2.5 text-sm font-bold font-mono rounded-lg bg-brand-panelLight border border-slate-700/60 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                  <input type="number" id="time-minutes" min="0" max="59" value="0" class="w-full text-center py-2.5 text-sm font-bold font-mono rounded-lg bg-brand-panelLight border border-slate-700/60 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
                 </div>
                 <div>
                   <label for="time-seconds" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Seconds</label>
@@ -411,58 +410,28 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Box 3: VDOT Scoring & equivalents -->
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex flex-col gap-6">
-          
-          <!-- Large VDOT Score & Percentile Badge -->
-          <div class="flex flex-col sm:flex-row items-center gap-5 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 shadow-inner">
-            <div class="relative flex items-center justify-center w-24 h-24 bg-gradient-to-tr from-brand-accent to-blue-600 rounded-full shadow-lg shrink-0 shadow-brand-accent/20" id="vdot-circle">
-              <div class="absolute inset-1.5 bg-brand-panel rounded-full flex flex-col items-center justify-center text-center">
-                <span class="text-3xl font-black text-brand-accent font-mono tracking-tighter" id="vdot-score">--</span>
-                <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase -mt-1">VDOT</span>
+          <!-- VDOT Score & Profile (merged from separate card) -->
+          <div class="border-t border-slate-800/60 pt-5 mt-1">
+            <div class="flex flex-col sm:flex-row items-center gap-5 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 shadow-inner">
+              <div class="relative flex items-center justify-center w-24 h-24 bg-gradient-to-tr from-brand-accent to-blue-600 rounded-full shadow-lg shrink-0 shadow-brand-accent/20" id="vdot-circle">
+                <div class="absolute inset-1.5 bg-brand-panel rounded-full flex flex-col items-center justify-center text-center">
+                  <span class="text-3xl font-black text-brand-accent font-mono tracking-tighter" id="vdot-score">--</span>
+                  <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase -mt-1">VDOT</span>
+                </div>
               </div>
-            </div>
-            <div class="text-center sm:text-left flex-1">
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-1.5 justify-center sm:justify-start">
-                <h2 class="text-lg font-black text-white tracking-tight">Physiological Profile</h2>
-                <span class="inline-block px-2.5 py-0.5 bg-brand-accent/10 text-brand-accent text-xs font-bold rounded-full border border-brand-accent/20 self-center uppercase font-mono" id="runner-level">Uncalculated</span>
+              <div class="text-center sm:text-left flex-1">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-1.5 justify-center sm:justify-start">
+                  <h2 class="text-lg font-black text-white tracking-tight">Physiological Profile</h2>
+                  <span class="inline-block px-2.5 py-0.5 bg-brand-accent/10 text-brand-accent text-xs font-bold rounded-full border border-brand-accent/20 self-center uppercase font-mono" id="runner-level">Uncalculated</span>
+                </div>
+                <p class="text-xs text-slate-300 font-medium leading-relaxed" id="vdot-description">
+                  Enter a race distance and duration to calculate your VDOT level. Your VDOT score represents your functional oxygen uptake capability ($VO_2$ Max) adjusted for running economy.
+                </p>
               </div>
-              <p class="text-xs text-slate-300 font-medium leading-relaxed" id="vdot-description">
-                Enter a race distance and duration to calculate your VDOT level. Your VDOT score represents your functional oxygen uptake capability ($VO_2$ Max) adjusted for running economy.
-              </p>
             </div>
           </div>
 
-          <!-- Equivalent Performances Panel -->
-          <div>
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-              <i data-lucide="award" class="w-4 h-4 text-brand-accent"></i>
-              <span>Equivalent Race Performance Profiles</span>
-            </h3>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">5K Preset</span>
-                <span class="block text-sm font-extrabold font-mono text-white mt-0.5" id="equiv-5k">--:--</span>
-                <span class="block text-[10px] font-bold text-brand-amberAccent mt-0.5 font-mono" id="equiv-5k-weather">Adj: --</span>
-              </div>
-              <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">10K Preset</span>
-                <span class="block text-sm font-extrabold font-mono text-white mt-0.5" id="equiv-10k">--:--</span>
-                <span class="block text-[10px] font-bold text-brand-amberAccent mt-0.5 font-mono" id="equiv-10k-weather">Adj: --</span>
-              </div>
-              <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">Half Marathon</span>
-                <span class="block text-sm font-extrabold font-mono text-white mt-0.5" id="equiv-half">--:--</span>
-                <span class="block text-[10px] font-bold text-brand-amberAccent mt-0.5 font-mono" id="equiv-half-weather">Adj: --</span>
-              </div>
-              <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">Full Marathon</span>
-                <span class="block text-sm font-extrabold font-mono text-white mt-0.5" id="equiv-full">--:--</span>
-                <span class="block text-[10px] font-bold text-brand-amberAccent mt-0.5 font-mono" id="equiv-full-weather">Adj: --</span>
-              </div>
-            </div>
           </div>
 
         </div>
@@ -475,7 +444,7 @@
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800/80">
             <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="thermometer" class="w-4 h-4 text-brand-amberAccent"></i>
-              2. Thermal Engine
+              Weather Conditions
             </h2>
             <span class="text-[10px] font-bold px-2.5 py-1 bg-brand-amberAccent/10 text-brand-amberAccent rounded border border-brand-amberAccent/20 uppercase font-mono">Weather Modifiers</span>
           </div>
@@ -485,7 +454,7 @@
             <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5 flex flex-col gap-2.5 shadow-inner">
               <div class="flex items-center justify-between">
                 <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider">Smart Weather Sync</span>
-                <span id="weather-status" class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wide">Ready</span>
+                <span id="weather-status" class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wide">No location set</span>
               </div>
               <div class="flex gap-2">
                 <!-- Location Input -->
@@ -592,7 +561,7 @@
                 <span class="block text-[10px] font-bold text-brand-accent mt-1" id="dew-point-label">Ideal comfort</span>
               </div>
               <div>
-                <span class="block text-slate-400 font-bold text-[10px] mb-1.5 uppercase tracking-wider" id="metric-title-indicator">Weather Impact Index</span>
+                <span class="block text-slate-400 font-bold text-[10px] mb-1.5 uppercase tracking-wider" id="metric-title-indicator">Environmental Load Score</span>
                 <span class="font-extrabold font-mono text-white text-base" id="wiv-val">--</span>
                 <span class="block text-[10px] font-bold text-slate-500 mt-1" id="wiv-label">Ideal</span>
               </div>
@@ -609,7 +578,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Heat Tolerance</span>
-                <span class="block text-[10px] text-slate-500 font-medium mt-0.5">Adjusts recommendation thresholds</span>
+                <span class="block text-[10px] text-slate-500 font-medium mt-0.5">How well you handle heat — lower = more conservative pace adjustments</span>
               </div>
               <div class="flex gap-1" id="heat-tolerance-group">
                 <button data-tol="low" class="btn-press px-2.5 py-1 text-[10px] font-bold rounded border border-slate-700 text-slate-400 hover:text-white transition cursor-pointer">Low</button>
@@ -620,32 +589,62 @@
           </div>
         </div>
       </section>
-    </div>
 
-    <!-- TAB 2 CONTENT: Pacing Grid & Chart -->
+      <!-- FULL WIDTH: Predicted Race Times -->
+      <section class="lg:col-span-12">
+        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50">
+          <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-800/80">
+            <i data-lucide="award" class="w-4 h-4 text-brand-accent"></i>
+            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Predicted Race Times</h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">5K</span>
+              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-5k">--:--</span>
+              <span class="block text-[10px] font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-5k-weather">Adj: --</span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">10K</span>
+              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-10k">--:--</span>
+              <span class="block text-[10px] font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-10k-weather">Adj: --</span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">Half Marathon</span>
+              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-half">--:--</span>
+              <span class="block text-[10px] font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-half-weather">Adj: --</span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">Full Marathon</span>
+              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-full">--:--</span>
+              <span class="block text-[10px] font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-full-weather">Adj: --</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
     <div id="tab-content-paces" role="tabpanel" aria-labelledby="tab-paces" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
       
       <!-- LEFT COLUMN: Chart Analysis -->
-      <section class="lg:col-span-5 flex flex-col gap-6">
+      <section class="lg:col-span-6 flex flex-col gap-6">
         <!-- Box 3.5: Thermal Impact Visualization (D3 Bar Chart) -->
         <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex flex-col gap-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
             <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="bar-chart-3" class="w-4 h-4 text-brand-amberAccent"></i>
-              <span>3. Thermal Impact: Pace Shift Analysis</span>
+              <span>Thermal Impact: Pace Shift Analysis</span>
             </h3>
-            <span class="text-[10px] font-bold px-2.5 py-1 bg-brand-amberAccent/10 text-brand-amberAccent rounded border border-brand-amberAccent/20 uppercase font-mono">D3.js Visualization</span>
+            
           </div>
           
           <p class="text-xs text-slate-300 font-medium leading-relaxed" id="chart-description-text">
-            This chart dynamically visualizes the additional time penalty (seconds per kilometer) added to each training zone due to thermal strain. Slower zones have a larger baseline duration, resulting in a higher total seconds-per-kilometer shift.
+            Shows how many seconds per kilometer the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per kilometer.
           </p>
 
           <!-- Chart Container -->
           <div class="relative w-full overflow-hidden bg-slate-900/50 rounded-xl border border-slate-800/80 p-3 sm:p-4">
             <!-- Placeholder state when no calculation is done yet or multiplier is 1.0 -->
             <div id="chart-placeholder" class="py-12 text-center text-slate-500 font-bold italic text-sm">
-              Provide performance inputs and increase temperature/humidity to generate thermal impact visualization.
+              Enter a race time and set weather conditions to see how heat affects each pace zone.
             </div>
             <!-- SVG container -->
             <div id="d3-pace-shift-chart" class="w-full hidden"></div>
@@ -655,14 +654,14 @@
       </section>
 
       <!-- RIGHT COLUMN: Chart and Grid -->
-      <section class="lg:col-span-7 flex flex-col gap-6">
+      <section class="lg:col-span-6 flex flex-col gap-6">
 
         <!-- Box 4: Training Zones Side-By-Side Comparison Grid -->
         <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl overflow-hidden flex flex-col shadow-xl hover:border-slate-700/50 transition-all duration-300">
           <div class="bg-slate-900/60 border-b border-slate-800 px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="activity" class="w-4 h-4 text-brand-accent"></i>
-              <span>Target Pace Strategy Grid</span>
+              <span>Adjusted Paces by Zone</span>
             </h3>
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
               <!-- Dynamic view mode toggle (Pace vs Speed) -->
@@ -678,10 +677,10 @@
               <!-- Metric vs Imperial unit toggle -->
               <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800/60" id="unit-toggle">
                 <button type="button" data-unit="metric" class="btn-press px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-md bg-brand-accent text-brand-dark transition duration-150 shadow-sm cursor-pointer border-none">
-                  Metric (km)
+                  Metric
                 </button>
                 <button type="button" data-unit="imperial" class="btn-press px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-md text-slate-400 hover:text-slate-200 transition duration-150 cursor-pointer border border-transparent bg-transparent">
-                  Imperial (mi)
+                  Imperial
                 </button>
               </div>
 
@@ -753,8 +752,8 @@
             <div class="flex justify-between text-[10px] font-bold text-slate-500 mt-2 font-mono">
               <span>0 Ideal</span>
               <span>40 Warm</span>
-              <span>60 Demand</span>
-              <span>100</span>
+              <span>60 Demanding</span>
+              <span>100 Extreme</span>
             </div>
 
             <!-- ELS Factor Breakdown -->
@@ -771,7 +770,7 @@
             <div>
               <div class="flex items-center gap-2 mb-3 pb-3 border-b border-slate-800/80">
                 <i data-lucide="info" class="w-4 h-4 text-brand-accent"></i>
-                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Coaching Advisory & Insights</h3>
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Coaching Advice</h3>
               </div>
               
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs mt-2">
@@ -797,14 +796,11 @@
             </div>
 
             <div class="mt-2 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-slate-400">
-              <span class="flex items-center gap-1.5 text-[11px]">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                <span>Calculations verified by VDOT regression matrices</span>
-              </span>
+
               <div class="flex items-center gap-2">
                 <button id="feedback-btn" class="btn-press flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700/60 text-slate-300 rounded-lg font-bold text-xs transition cursor-pointer" aria-label="Rate recommendation accuracy">
                   <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                  <span>Rate this</span>
+                  <span>Rate accuracy</span>
                 </button>
                 <button id="copy-clipboard-btn" class="btn-press flex items-center gap-2 px-4 py-2 bg-brand-accent/10 hover:bg-brand-accent/20 border border-brand-accent/20 text-brand-accent rounded-lg font-black text-xs transition cursor-pointer" aria-label="Copy pacing card to clipboard">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -902,7 +898,7 @@
             <div class="flex items-center gap-2.5">
               <i data-lucide="repeat" class="w-4 h-4 text-brand-accent"></i>
               <div>
-                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest">Dynamic Track Split & Target Multiplier</h2>
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest">Track Splits</h2>
                 <p class="text-[11px] text-slate-400 font-medium mt-0.5">Instantly project your target laps based on the weather conditions of the day.</p>
               </div>
             </div>
@@ -913,7 +909,7 @@
                 <span class="text-sm font-black text-brand-accent font-mono" id="split-dist-display">1000m</span>
               </div>
               <div class="w-px h-4 bg-slate-700"></div>
-              <label for="split-distance-select" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Interval:</label>
+              <label for="split-distance-select" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Split Distance:</label>
               <select id="split-distance-select" class="px-3 py-2 text-xs font-bold rounded-lg border border-slate-700 bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-accent text-white font-mono cursor-pointer">
                 <option value="400">400m</option>
                 <option value="800">800m</option>
@@ -1150,7 +1146,7 @@
       const state = {
         distanceMeters: 5000,
         hours: 0,
-        minutes: 20,
+        minutes: 0,
         seconds: 0,
         temperatureC: 15,
         relativeHumidity: 50,
@@ -1773,7 +1769,7 @@
         const vdot = vo2Cost / dropFactor;
 
         // Display VDOT
-        const vdotDisplayVal = isNaN(vdot) || !isFinite(vdot) ? "--" : vdot.toFixed(1);
+        const vdotDisplayVal = (isNaN(vdot) || !isFinite(vdot) || vdot < 0) ? "--" : vdot.toFixed(1);
         const vdotEl = document.getElementById('vdot-score');
         animateCountUp(vdotEl, vdot, 300, vdot % 1 === 0 ? 0 : 1);
 
@@ -2106,8 +2102,8 @@
         const chartDescEl = document.getElementById('chart-description-text');
         if (chartDescEl) {
           chartDescEl.textContent = isMetric
-            ? "This chart dynamically visualizes the additional time penalty (seconds per kilometer) added to each training zone due to thermal strain. Slower zones have a larger baseline duration, resulting in a higher total seconds-per-kilometer shift."
-            : "This chart dynamically visualizes the additional time penalty (seconds per mile) added to each training zone due to thermal strain. Slower zones have a larger baseline duration, resulting in a higher total seconds-per-mile shift.";
+            ? "Shows how many seconds per kilometer the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per kilometer."
+            : "Shows how many seconds per mile the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per mile.";
         }
 
         let pacingText = "Hold targets exactly. Your metabolic cost matches baseline standard. Pace, heart rate, and perceived exertion will align perfectly.";
