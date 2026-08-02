@@ -349,11 +349,11 @@
     <!-- TAB 1 CONTENT: Config & Environment -->
     <div id="tab-content-config" role="tabpanel" aria-labelledby="tab-config" class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
       
-      <!-- LEFT PANEL: Inputs (Event Performance & Weather Factors) -->
-      <section class="lg:col-span-6 flex flex-col gap-6">
+<!-- LEFT PANEL: Inputs (Event Performance & Weather Factors) -->
+       <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
         
         <!-- Box 1: Performance Input / VDOT Calculator -->
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50">
+        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex-1">
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800/80">
             <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="target" class="w-4 h-4 text-brand-accent"></i>
@@ -435,10 +435,10 @@
         </div>
       </section>
    
-      <!-- RIGHT PANEL: Inputs (Thermal Engine) -->
-      <section class="lg:col-span-6 flex flex-col gap-6">
+<!-- RIGHT PANEL: Inputs (Thermal Engine) -->
+       <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
         <!-- Box 2: Thermal degradation Engine / Weather Modifiers -->
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50">
+        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex-1">
           <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800/80">
             <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="thermometer" class="w-4 h-4 text-brand-amberAccent"></i>
@@ -622,10 +622,10 @@
     </div>
     <div id="tab-content-paces" role="tabpanel" aria-labelledby="tab-paces" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
       
-      <!-- LEFT COLUMN: Chart Analysis -->
-      <section class="lg:col-span-6 flex flex-col gap-6">
+<!-- LEFT COLUMN: Chart Analysis -->
+       <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
         <!-- Box 3.5: Thermal Impact Visualization (D3 Bar Chart) -->
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex flex-col gap-4">
+        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex flex-col gap-4 flex-1">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
             <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="bar-chart-3" class="w-4 h-4 text-brand-amberAccent"></i>
@@ -651,11 +651,11 @@
 
       </section>
 
-      <!-- RIGHT COLUMN: Chart and Grid -->
-      <section class="lg:col-span-6 flex flex-col gap-6">
+<!-- RIGHT COLUMN: Chart and Grid -->
+       <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
 
         <!-- Box 4: Training Zones Side-By-Side Comparison Grid -->
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl overflow-hidden flex flex-col shadow-xl hover:border-slate-700/50 transition-all duration-300">
+        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl overflow-hidden flex flex-col shadow-xl hover:border-slate-700/50 transition-all duration-300 flex-1">
           <div class="bg-slate-900/60 border-b border-slate-800 px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
               <i data-lucide="activity" class="w-4 h-4 text-brand-accent"></i>
@@ -1601,13 +1601,13 @@
         const margin = { top: 25, right: 15, bottom: 30, left: 45 };
         const containerWidth = chartDiv.clientWidth || 350;
         const width = containerWidth - margin.left - margin.right;
-        const height = 180 - margin.top - margin.bottom;
+        const height = 300 - margin.top - margin.bottom;
 
         // Create SVG
         const svg = d3.select("#d3-pace-shift-chart")
           .append("svg")
           .attr("width", containerWidth)
-          .attr("height", 180)
+          .attr("height", 300)
           .append("g")
           .attr("transform", `translate(${margin.left},${margin.top})`);
 
