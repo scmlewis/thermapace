@@ -2,6 +2,7 @@ const CACHE_NAME = 'thermapace-v2-cache-v1';
 const STATIC_ASSETS = [
   '/thermapace/',
   '/thermapace/index.html',
+  '/thermapace/offline.html',
   '/thermapace/icon-192.png',
   '/thermapace/icon-512.png'
 ];
