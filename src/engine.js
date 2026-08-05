@@ -111,3 +111,33 @@ export function getConfidence(els, trainingType) {
   }
   return Math.min(95, Math.round(55 + minDist * 80));
 }
+
+// Distance-aware thermal degradation for RACE TIME predictions.
+// Longer events spend more time in the heat, so they degrade more.
+// Returns a pace multiplier: 1 + (m_pace - 1) * weight, rounded to 4 decimals.
+// Anchors interpolate linearly; values clamp at both ends.
+export function getDistancePaceMultiplier(m_pace, distanceMeters) {
+  const anchors = [
+    { d: 5000, w: 0.5 },
+    { d: 10000, w: 0.7 },
+    { d: 21097.5, w: 0.9 },
+    { d: 42195, w: 1.15 }
+  ];
+  let weight;
+  if (distanceMeters <= anchors[0].d) {
+    weight = anchors[0].w;
+  } else if (distanceMeters >= anchors[anchors.length - 1].d) {
+    weight = anchors[anchors.length - 1].w;
+  } else {
+    for (let i = 1; i < anchors.length; i++) {
+      const a = anchors[i - 1];
+      const b = anchors[i];
+      if (distanceMeters <= b.d) {
+        const t = (distanceMeters - a.d) / (b.d - a.d);
+        weight = a.w + t * (b.w - a.w);
+        break;
+      }
+    }
+  }
+  return Math.round((1 + (m_pace - 1) * weight) * 10000) / 10000;
+}
