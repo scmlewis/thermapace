@@ -2956,6 +2956,12 @@
         });
       }
 
+      // Nudge button: jump to Race Setup from the Coach-tab weather-first banner
+      const nudgeBtn = document.getElementById('no-performance-nudge-btn');
+      if (nudgeBtn) {
+        nudgeBtn.addEventListener('click', () => switchTab('config'));
+      }
+
       // Window resize debounced listener to redraw D3 chart responsively
       let d3ResizeTimeout;
       window.addEventListener('resize', () => {
@@ -2970,6 +2976,12 @@
       // Try to load persisted user state
       const hasSavedState = loadState();
       
+      // Smart landing: without a saved race time, open Coach for weather-first guidance.
+      const savedRaceSeconds = state.hours * 3600 + state.minutes * 60 + state.seconds;
+      if (!(state.distanceMeters > 0 && savedRaceSeconds > 0)) {
+        state.activeTab = 'insights';
+      }
+
       if (hasSavedState) {
         document.getElementById('custom-distance').value = Math.round(state.distanceMeters);
         document.getElementById('time-hours').value = state.hours;
