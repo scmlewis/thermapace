@@ -697,6 +697,14 @@
     <!-- TAB 3 CONTENT: Advisory, Hydration & Laps -->
     <div id="tab-content-insights" role="tabpanel" aria-labelledby="tab-insights" class="hidden flex flex-col gap-6 w-full">
       
+      <!-- Weather-first guidance nudge (only shown when no race time entered) -->
+      <div id="no-performance-nudge" class="hidden">
+        <div class="flex items-center justify-between gap-3 bg-brand-amberAccent/10 border border-brand-amberAccent/25 rounded-xl px-4 py-3">
+          <p class="text-xs text-slate-300 font-medium">No race time entered — showing weather-only guidance. Add a performance on Race Setup to unlock personalized paces.</p>
+          <button type="button" id="no-performance-nudge-btn" class="btn-press shrink-0 px-3 py-2 bg-brand-amberAccent/20 hover:bg-brand-amberAccent/30 text-brand-amberAccent border border-brand-amberAccent/30 rounded-lg text-[11px] font-black transition cursor-pointer">Go to Setup</button>
+        </div>
+      </div>
+
       <!-- FULL WIDTH: Dynamic Coaching Advisory & Sweat/Hydration Limits -->
       <section class="lg:col-span-12">
         <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 grid grid-cols-1 md:grid-cols-12 gap-6" id="advisory-panel">
@@ -1773,6 +1781,281 @@
         updateD3PaceShiftChart(computedPaces);
       }
 
+      // Phase 1 — weather & advice rendering. Runs on every recalc, even without a
+      // race time, because every Coach-tab readout depends only on ELS + heat tolerance.
+      function renderWeatherAndAdvice(weather, t_dp, m_pace, els, elsCategory, elsColor, tempC, rh, hasPerformance) {
+        // Dew Point display with animation
+        const dewEl = document.getElementById('dew-point-val');
+        const dewTarget = t_dp;
+        const dewDuration = 200;
+        const dewStartTime = performance.now();
+        function updateDew(now) {
+          const elapsed = now - dewStartTime;
+          const progress = Math.min(elapsed / dewDuration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = dewTarget * eased;
+          dewEl.textContent = `${current.toFixed(1)}°C / ${(current * 1.8 + 32).toFixed(1)}°F`;
+          if (progress < 1) requestAnimationFrame(updateDew);
+        }
+        if (prefersReducedMotion.matches) {
+          dewEl.textContent = `${dewTarget.toFixed(1)}°C / ${(dewTarget * 1.8 + 32).toFixed(1)}°F`;
+        } else {
+          requestAnimationFrame(updateDew);
+        }
+
+        // Multiplier badge
+        document.getElementById('current-multiplier-badge').textContent = `x${m_pace.toFixed(3)} Penalty`;
+        const badgeEl = document.getElementById('current-multiplier-badge');
+        badgeEl.classList.remove('pulse-glow');
+        void badgeEl.offsetWidth;
+        badgeEl.classList.add('pulse-glow');
+
+        // Dew Point Category Label
+        const dewLabelEl = document.getElementById('dew-point-label');
+        if (t_dp < 10) {
+          dewLabelEl.textContent = "Very comfortable / Dry";
+          dewLabelEl.className = "block text-[10px] font-bold text-emerald-400";
+        } else if (t_dp < 15) {
+          dewLabelEl.textContent = "Comfortable baseline";
+          dewLabelEl.className = "block text-[10px] font-bold text-brand-accent";
+        } else if (t_dp < 18) {
+          dewLabelEl.textContent = "Humid / Sticky air";
+          dewLabelEl.className = "block text-[10px] font-bold text-amber-400";
+        } else if (t_dp < 21) {
+          dewLabelEl.textContent = "Very Sticky / Oppressive";
+          dewLabelEl.className = "block text-[10px] font-bold text-orange-400";
+        } else {
+          dewLabelEl.textContent = "Extreme humidity / Severe strain";
+          dewLabelEl.className = "block text-[10px] font-bold text-rose-400";
+        }
+
+        // Environmental Load Score display
+        const elsLabelEl = document.getElementById('wiv-label');
+        const metricTitleIndicator = document.getElementById('metric-title-indicator');
+        if (metricTitleIndicator) metricTitleIndicator.textContent = "Environmental Load";
+        animateCountUp(document.getElementById('wiv-val'), els, 200, 0);
+
+        const colorMap = { emerald: 'text-emerald-400', cyan: 'text-brand-accent', amber: 'text-amber-400', orange: 'text-orange-400', rose: 'text-rose-400' };
+        elsLabelEl.textContent = elsCategory;
+        elsLabelEl.className = `block text-[10px] font-bold ${colorMap[elsColor] || 'text-slate-400'}`;
+
+        // ELS breakdown display
+        const breakdownEl = document.getElementById('els-breakdown');
+        if (breakdownEl) {
+          const windSign = weather.wind > 0 ? '-' : '';
+          breakdownEl.innerHTML = `
+            <span class="text-orange-400">Heat +${weather.heat}</span>
+            <span class="text-amber-400">Humidity +${weather.humidity}</span>
+            <span class="text-cyan-400">Wind ${windSign}${weather.wind}</span>
+            <span class="text-yellow-400">Solar +${weather.solar}</span>
+          `;
+        }
+
+        // Advisory meter
+        document.getElementById('advisory-penalty-pct').textContent = els;
+        const progressBar = document.getElementById('advisory-progress-bar');
+        const levelLabel = document.getElementById('advisory-level-label');
+        progressBar.style.width = `${els}%`;
+        const barColors = { emerald: 'bg-emerald-400', cyan: 'bg-brand-accent', amber: 'bg-amber-400', orange: 'bg-orange-400', rose: 'bg-rose-500' };
+        const barColor = barColors[elsColor] || 'bg-brand-accent';
+        progressBar.className = `${barColor} h-full rounded-full transition-all duration-300`;
+        const labelColorMap = { emerald: 'text-emerald-400', cyan: 'text-brand-accent', amber: 'text-amber-400', orange: 'text-orange-400', rose: 'text-rose-400' };
+        levelLabel.textContent = elsCategory;
+        levelLabel.className = `block text-xs font-black ${labelColorMap[elsColor] || 'text-brand-accent'} mt-1 uppercase tracking-wide`;
+
+        // Coaching texts generator based on exact environment index
+        const isMetric = state.unit === 'metric';
+        const conversion = isMetric ? 1.0 : 1.609344;
+        const shiftUnit = isMetric ? 'kilometer' : 'mile';
+        const shiftUnitAbbr = isMetric ? 'sec/km' : 'sec/mi';
+        const shiftMin = Math.round((m_pace - 1) * 300 * conversion);
+        const shiftMax = Math.round((m_pace - 1) * 340 * conversion);
+        const tempString = isMetric ? `${t_dp.toFixed(0)}°C` : `${(t_dp * 1.8 + 32).toFixed(0)}°F`;
+
+        // Update the D3 chart description text dynamically
+        const chartDescEl = document.getElementById('chart-description-text');
+        if (chartDescEl) {
+          chartDescEl.textContent = isMetric
+            ? "Shows how many seconds per kilometer the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per kilometer."
+            : "Shows how many seconds per mile the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per mile.";
+        }
+
+        let pacingText = "Hold targets exactly. Your metabolic cost matches baseline standard. Pace, heart rate, and perceived exertion will align perfectly.";
+        let hydrationText = isMetric
+          ? "Drink according to thirsty feelings. Focus on 300-500ml hydration per hour if sweat is normal. Focus on sodium replacement after key efforts."
+          : "Drink according to thirsty feelings. Focus on 10-16 oz (300-500ml) hydration per hour if sweat is normal. Focus on sodium replacement after key efforts.";
+
+        if (els > 20 && els <= 40) {
+          pacingText = `The weather adds a modest metabolic toll. Slow your steady-state runs by roughly ${shiftMin} to ${shiftMax} seconds per ${shiftUnit}. Avoid chasing baseline threshold paces. Run by Relative Effort (RPE).`;
+          hydrationText = isMetric
+            ? `Increased sweat rates will trigger. Ensure electrolyte pre-hydration. Drink 500-750ml of water/electrolytes for each hour of running. Sweat evaporation rate is decent.`
+            : `Increased sweat rates will trigger. Ensure electrolyte pre-hydration. Drink 16-24 oz (500-750ml) of water/electrolytes for each hour of running. Sweat evaporation rate is decent.`;
+        } else if (els > 40 && els <= 60) {
+          pacingText = `HIGH STRAIN: Sweat is struggling to evaporate due to dew points near ${tempString}. Your heart rate will experience significant Cardiac Drift, rising continuously. De-escalate targets by ${shiftMin} to ${shiftMax} ${shiftUnitAbbr}. Split intervals into shorter segments with longer recoveries.`;
+          hydrationText = isMetric
+            ? `Sweat rates are heavy but cooling is inefficient. Electrolyte replacement is MANDATORY. Aim for 750-1000ml fluid/hr with 600-1000mg sodium. Monitor weight loss after runs.`
+            : `Sweat rates are heavy but cooling is inefficient. Electrolyte replacement is MANDATORY. Aim for 24-34 oz (750-1000ml) fluid/hr with 600-1000mg sodium. Monitor weight loss after runs.`;
+        } else if (els > 60) {
+          pacingText = `CRITICAL DANGER: Atmospheric cooling capability is nearly locked. Running baseline paces risks rapid heatstroke. Cut long distance efforts completely or move indoors. If training, slow down pace by at least ${shiftMin} ${shiftUnitAbbr} and ignore paces altogether. Focus strictly on maintaining a low, safe Heart Rate.`;
+          hydrationText = isMetric
+            ? `Sweat will drip off without cooling you. Maximum sweating capacity limit reached. Drink ice-slurry drinks before training to cool core temp. Strict electrolyte intake is critical. Cap workouts at 45 minutes max.`
+            : `Sweat will drip off without cooling you. Maximum sweating capacity limit reached. Drink ice-slurry drinks before training to cool core temp. Strict electrolyte intake is critical. Cap workouts at 45 minutes max.`;
+        }
+
+        document.getElementById('coaching-pacing').textContent = pacingText;
+        document.getElementById('coaching-hydration').textContent = hydrationText;
+
+        // Populate Recommendations Grid
+        const recsGrid = document.getElementById('recommendations-grid');
+        if (recsGrid) {
+          let recsHtml = '';
+          TRAINING_TYPES.forEach(type => {
+            const rec = getRecommendation(els, type.id);
+            const conf = getConfidence(els, type.id);
+            const recConfig = RECOMMENDATIONS[rec];
+            recsHtml += `
+              <div class="flex flex-col items-center text-center p-3 rounded-xl border ${recConfig.bgClass} transition-all duration-200">
+                <i data-lucide="${type.icon}" class="w-5 h-5 mb-1.5 opacity-80"></i>
+                <span class="text-[11px] font-black uppercase tracking-wide">${type.name}</span>
+                <span class="text-[10px] font-bold mt-1">${recConfig.label}</span>
+                <span class="text-[10px] font-mono mt-0.5 opacity-70">${conf}%</span>
+              </div>
+            `;
+          });
+          recsGrid.innerHTML = recsHtml;
+          lucide.createIcons({ nodes: recsGrid.querySelectorAll('[data-lucide]') });
+        }
+
+        // Populate Action Cards
+        const primaryRec = getRecommendation(els, 'easy');
+        const actions = generateActions(els, m_pace, 'your workout', primaryRec);
+        const actionsContainer = document.getElementById('actions-container');
+        const actionsList = document.getElementById('actions-list');
+        if (actionsContainer && actionsList && actions.length > 0) {
+          actionsContainer.style.display = '';
+          const iconMap = { pace: 'gauge', swap: 'refresh-cw', hydration: 'droplets', timing: 'clock', duration: 'timer' };
+          const colorMap = { pace: 'text-amber-400', swap: 'text-rose-400', hydration: 'text-cyan-400', timing: 'text-emerald-400', duration: 'text-orange-400' };
+          actionsList.innerHTML = actions.map(a => `
+            <div class="flex items-center gap-2 text-xs text-slate-300 font-medium">
+              <i data-lucide="${iconMap[a.type] || 'info'}" class="w-3.5 h-3.5 ${colorMap[a.type] || 'text-slate-400'} shrink-0"></i>
+              <span>${a.text}</span>
+            </div>
+          `).join('');
+          lucide.createIcons({ nodes: actionsList.querySelectorAll('[data-lucide]') });
+        } else if (actionsContainer) {
+          actionsContainer.style.display = 'none';
+        }
+
+        // Populate Progressive Disclosure "Why?" section
+        const setIf = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setIf('why-heat', `+${weather.heat}`);
+        setIf('why-humidity', `+${weather.humidity}`);
+        setIf('why-wind', `-${weather.wind}`);
+        setIf('why-solar', `+${weather.solar}`);
+        setIf('why-els', els);
+        const isM = state.unit === 'metric';
+        setIf('why-temp', isM ? `${tempC}°C` : `${(tempC * 1.8 + 32).toFixed(0)}°F`);
+        setIf('why-rh', `${rh}%`);
+        setIf('why-dp', isM ? `${t_dp.toFixed(1)}°C` : `${(t_dp * 1.8 + 32).toFixed(1)}°F`);
+        setIf('why-wind-val', `${state.windSpeedKmh} km/h`);
+        setIf('why-cloud', `${state.cloudCover}%`);
+        setIf('why-mpace', `x${m_pace.toFixed(3)}`);
+
+        // Populate Forecast Timeline
+        const forecastSection = document.getElementById('forecast-section');
+        const forecastTimeline = document.getElementById('forecast-timeline');
+        const bestTimeText = document.getElementById('best-time-text');
+        if (state.forecast && forecastTimeline && forecastSection) {
+          forecastSection.style.display = '';
+          const hours = state.forecast.time || [];
+          const temps = state.forecast.temperature_2m || [];
+          const rhs = state.forecast.relative_humidity_2m || [];
+          const winds = state.forecast.wind_speed_10m || [];
+          const clouds = state.forecast.cloud_cover || [];
+
+          const now = new Date();
+          const currentHour = now.getHours();
+
+          let bestHour = 0;
+          let bestELS = 100;
+          let timelineHtml = '';
+
+          for (let i = 0; i < Math.min(hours.length, 24); i++) {
+            const h = new Date(hours[i]).getHours();
+            const hrTemp = Math.round(temps[i] || 0);
+            const hrRh = Math.max(10, Math.min(100, Math.round(rhs[i] || 50)));
+            const hrWind = Math.max(0, Math.round(winds[i] || 0));
+            const hrCloud = Math.max(0, Math.min(100, Math.round(clouds[i] != null ? clouds[i] : 50)));
+            const hrWeather = calculateEnvironmentalLoad(hrTemp, hrRh, hrWind, hrCloud);
+            const isPast = h < currentHour;
+            const isNow = h === currentHour;
+
+            if (!isPast && hrWeather.els < bestELS) {
+              bestELS = hrWeather.els;
+              bestHour = h;
+            }
+
+            const colorMap = { emerald: 'bg-emerald-500', cyan: 'bg-cyan-500', amber: 'bg-amber-500', orange: 'bg-orange-500', rose: 'bg-rose-500' };
+            const barColor = colorMap[hrWeather.color] || 'bg-slate-500';
+            const opacity = isPast ? 'opacity-30' : isNow ? 'ring-1 ring-brand-accent' : '';
+            const barHeight = Math.max(4, hrWeather.els);
+
+            timelineHtml += `
+              <div class="flex flex-col items-center gap-1 ${opacity}" title="${h}:00 — ELS ${hrWeather.els} (${hrWeather.category})">
+                <div class="w-full bg-slate-900 rounded-sm relative" style="height: 40px;">
+                  <div class="${barColor} rounded-sm absolute bottom-0 w-full transition-all" style="height: ${barHeight}%;"></div>
+                </div>
+                <span class="text-[8px] font-mono font-bold ${isNow ? 'text-brand-accent' : 'text-slate-500'}">${h}h</span>
+              </div>
+            `;
+          }
+          forecastTimeline.innerHTML = timelineHtml;
+
+          const bestFormatted = bestHour.toString().padStart(2, '0') + ':00';
+          if (bestELS <= 20) {
+            bestTimeText.textContent = `Best time to run: ${bestFormatted} (ELS ${bestELS} — Ideal)`;
+            bestTimeText.className = 'text-[11px] font-bold text-emerald-400';
+          } else if (bestELS <= 40) {
+            bestTimeText.textContent = `Best time to run: ${bestFormatted} (ELS ${bestELS} — Warm)`;
+            bestTimeText.className = 'text-[11px] font-bold text-cyan-400';
+          } else {
+            bestTimeText.textContent = `Best time to run: ${bestFormatted} (ELS ${bestELS} — ${calculateEnvironmentalLoad(0,0,0,0).category})`;
+            bestTimeText.className = 'text-[11px] font-bold text-amber-400';
+          }
+        } else if (forecastSection) {
+          forecastSection.style.display = 'none';
+        }
+
+        // Nudge banner visibility (shown only when no race time entered)
+        const nudgeEl = document.getElementById('no-performance-nudge');
+        if (nudgeEl) nudgeEl.classList.toggle('hidden', hasPerformance);
+      }
+
+      // Phase 2 placeholder resets — used when no valid race time exists.
+      function resetPerformanceOutputs() {
+        lastComputedPaces = null;
+        renderD3PaceShiftChart(null);
+        document.getElementById('vdot-score').textContent = "--";
+        document.getElementById('runner-level').textContent = "Input Needed";
+        document.getElementById('runner-level').className = "inline-block px-2.5 py-1 bg-slate-800 text-slate-400 text-[10px] font-black tracking-wide rounded-lg border border-slate-700/80 self-center uppercase font-mono";
+        document.getElementById('vdot-description').textContent = "Start by entering your race distance and time above to see your VDOT level and get personalized pacing recommendations.";
+        document.getElementById('zones-table-body').innerHTML = `
+          <tr>
+            <td colspan="5" class="px-6 py-10 text-center text-slate-500 font-bold italic bg-[#121B2E]">
+              Please enter a valid race distance and race performance time to calculate target paces.
+            </td>
+          </tr>
+        `;
+        document.getElementById('zones-cards-container').innerHTML = `
+          <div class="py-10 text-center text-slate-500 font-bold italic">
+            Please enter a valid race distance and race performance time to calculate target paces.
+          </div>
+        `;
+        ['equiv-5k', 'equiv-10k', 'equiv-half', 'equiv-full'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '--:--'; });
+        ['equiv-5k-weather', 'equiv-10k-weather', 'equiv-half-weather', 'equiv-full-weather'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = 'Adj: --'; });
+        ['split-base-e', 'split-base-m', 'split-base-t', 'split-base-i', 'split-adj-e', 'split-adj-m', 'split-adj-t', 'split-adj-i'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '--:--'; });
+      }
+
       // Main Calculation & DOM Updater
       function recalculate() {
         // Computation cue
@@ -1794,20 +2077,21 @@
         const tempC = state.temperatureC;
         const rh = state.relativeHumidity;
         
-        // Secure check to avoid NaN and Zero Division
-        if (distance <= 0 || totalSeconds <= 0) {
-          lastComputedPaces = null;
-          renderD3PaceShiftChart(null);
-          document.getElementById('vdot-score').textContent = "--";
-          document.getElementById('runner-level').textContent = "Input Needed";
-          document.getElementById('runner-level').className = "inline-block px-2.5 py-1 bg-slate-800 text-slate-400 text-[10px] font-black tracking-wide rounded-lg border border-slate-700/80 self-center uppercase font-mono";
-          document.getElementById('zones-table-body').innerHTML = `
-            <tr>
-              <td colspan="5" class="px-6 py-10 text-center text-slate-500 font-bold italic bg-[#121B2E]">
-                Please enter a valid race distance and race performance time to calculate target paces.
-              </td>
-            </tr>
-          `;
+        // Phase 1 — weather & advice. Always rendered, even without a race time.
+        const weather = calculateEnvironmentalLoad(tempC, rh, state.windSpeedKmh, state.cloudCover);
+        const t_dp = weather.t_dp;
+        const m_pace = weather.m_pace;
+        const els = weather.els;
+        const elsCategory = weather.category;
+        const elsColor = weather.color;
+
+        const hasPerformance = distance > 0 && totalSeconds > 0;
+        renderWeatherAndAdvice(weather, t_dp, m_pace, els, elsCategory, elsColor, tempC, rh, hasPerformance);
+
+        // Phase 2 — performance outputs. Requires a valid race time.
+        if (!hasPerformance) {
+          resetPerformanceOutputs();
+          scheduleSaveState();
           return;
         }
 
@@ -1842,82 +2126,6 @@
         }
         document.getElementById('vdot-description').textContent = `${level.desc} Your calculated VDOT score of ${vdotDisplayVal} is optimized based on Jack Daniels' running formulas and represents your steady-state running potential.`;
 
-        // Calculate Environmental Load Score
-        const weather = calculateEnvironmentalLoad(tempC, rh, state.windSpeedKmh, state.cloudCover);
-        const t_dp = weather.t_dp;
-        const m_pace = weather.m_pace;
-        const els = weather.els;
-        const elsCategory = weather.category;
-        const elsColor = weather.color;
-
-        // Display Dew Point with animation
-        const dewEl = document.getElementById('dew-point-val');
-        const dewTarget = t_dp;
-        const dewDuration = 200;
-        const dewStartTime = performance.now();
-        function updateDew(now) {
-          const elapsed = now - dewStartTime;
-          const progress = Math.min(elapsed / dewDuration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const current = dewTarget * eased;
-          dewEl.textContent = `${current.toFixed(1)}°C / ${(current * 1.8 + 32).toFixed(1)}°F`;
-          if (progress < 1) requestAnimationFrame(updateDew);
-        }
-        if (prefersReducedMotion.matches) {
-          dewEl.textContent = `${dewTarget.toFixed(1)}°C / ${(dewTarget * 1.8 + 32).toFixed(1)}°F`;
-        } else {
-          requestAnimationFrame(updateDew);
-        }
-
-        // Multiplier badge
-        document.getElementById('current-multiplier-badge').textContent = `x${m_pace.toFixed(3)} Penalty`;
-        const badgeEl = document.getElementById('current-multiplier-badge');
-        badgeEl.classList.remove('pulse-glow');
-        void badgeEl.offsetWidth;
-        badgeEl.classList.add('pulse-glow');
-        
-        // Dew Point Category Label
-        const dewLabelEl = document.getElementById('dew-point-label');
-        if (t_dp < 10) {
-          dewLabelEl.textContent = "Very comfortable / Dry";
-          dewLabelEl.className = "block text-[10px] font-bold text-emerald-400";
-        } else if (t_dp < 15) {
-          dewLabelEl.textContent = "Comfortable baseline";
-          dewLabelEl.className = "block text-[10px] font-bold text-brand-accent";
-        } else if (t_dp < 18) {
-          dewLabelEl.textContent = "Humid / Sticky air";
-          dewLabelEl.className = "block text-[10px] font-bold text-amber-400";
-        } else if (t_dp < 21) {
-          dewLabelEl.textContent = "Very Sticky / Oppressive";
-          dewLabelEl.className = "block text-[10px] font-bold text-orange-400";
-        } else {
-          dewLabelEl.textContent = "Extreme humidity / Severe strain";
-          dewLabelEl.className = "block text-[10px] font-bold text-rose-400";
-        }
-
-        // Environmental Load Score display
-        const elsLabelEl = document.getElementById('wiv-label');
-        const metricTitleIndicator = document.getElementById('metric-title-indicator');
-        
-        if (metricTitleIndicator) metricTitleIndicator.textContent = "Environmental Load";
-        animateCountUp(document.getElementById('wiv-val'), els, 200, 0);
-
-        const colorMap = { emerald: 'text-emerald-400', cyan: 'text-brand-accent', amber: 'text-amber-400', orange: 'text-orange-400', rose: 'text-rose-400' };
-        elsLabelEl.textContent = elsCategory;
-        elsLabelEl.className = `block text-[10px] font-bold ${colorMap[elsColor] || 'text-slate-400'}`;
-
-        // Update ELS breakdown display
-        const breakdownEl = document.getElementById('els-breakdown');
-        if (breakdownEl) {
-          const windSign = weather.wind > 0 ? '-' : '';
-          breakdownEl.innerHTML = `
-            <span class="text-orange-400">Heat +${weather.heat}</span>
-            <span class="text-amber-400">Humidity +${weather.humidity}</span>
-            <span class="text-cyan-400">Wind ${windSign}${weather.wind}</span>
-            <span class="text-yellow-400">Solar +${weather.solar}</span>
-          `;
-        }
-
         // Calculate Equivalent race performance times and weather-degraded alternatives
         const equiv5kMin = getEquivTimeForVDOT(vdot, 5000);
         const equiv10kMin = getEquivTimeForVDOT(vdot, 10000);
@@ -1931,10 +2139,10 @@
         document.getElementById('equiv-full').textContent = durationToFormattedTime(equivFullMin * 60);
 
         // Populate Weather Adjusted equivalents
-        document.getElementById('equiv-5k-weather').textContent = `Adj: ${durationToFormattedTime(equiv5kMin * 60 * m_pace)}`;
-        document.getElementById('equiv-10k-weather').textContent = `Adj: ${durationToFormattedTime(equiv10kMin * 60 * m_pace)}`;
-        document.getElementById('equiv-half-weather').textContent = `Adj: ${durationToFormattedTime(equivHalfMin * 60 * m_pace)}`;
-        document.getElementById('equiv-full-weather').textContent = `Adj: ${durationToFormattedTime(equivFullMin * 60 * m_pace)}`;
+        document.getElementById('equiv-5k-weather').textContent = `Adj: ${durationToFormattedTime(equiv5kMin * 60 * getDistancePaceMultiplier(m_pace, 5000))}`;
+        document.getElementById('equiv-10k-weather').textContent = `Adj: ${durationToFormattedTime(equiv10kMin * 60 * getDistancePaceMultiplier(m_pace, 10000))}`;
+        document.getElementById('equiv-half-weather').textContent = `Adj: ${durationToFormattedTime(equivHalfMin * 60 * getDistancePaceMultiplier(m_pace, 21097.5))}`;
+        document.getElementById('equiv-full-weather').textContent = `Adj: ${durationToFormattedTime(equivFullMin * 60 * getDistancePaceMultiplier(m_pace, 42195))}`;
 
         // Calculate VDOT training zones side-by-side
         // Zones definitions with intensity bounds
@@ -2118,193 +2326,6 @@
 
         document.getElementById('zones-table-body').innerHTML = zonesHtml;
         document.getElementById('zones-cards-container').innerHTML = zonesCardsHtml;
-
-        // Actionable Coaching Advice System — ELS-based
-        document.getElementById('advisory-penalty-pct').textContent = els;
-        
-        // Progress Bar color and width (ELS 0-100)
-        const progressBar = document.getElementById('advisory-progress-bar');
-        const levelLabel = document.getElementById('advisory-level-label');
-        
-        progressBar.style.width = `${els}%`;
-        
-        const barColors = {
-          emerald: 'bg-emerald-400',
-          cyan: 'bg-brand-accent',
-          amber: 'bg-amber-400',
-          orange: 'bg-orange-400',
-          rose: 'bg-rose-500'
-        };
-        const barColor = barColors[elsColor] || 'bg-brand-accent';
-        progressBar.className = `${barColor} h-full rounded-full transition-all duration-300`;
-        
-        const labelColorMap = { emerald: 'text-emerald-400', cyan: 'text-brand-accent', amber: 'text-amber-400', orange: 'text-orange-400', rose: 'text-rose-400' };
-        levelLabel.textContent = elsCategory;
-        levelLabel.className = `block text-xs font-black ${labelColorMap[elsColor] || 'text-brand-accent'} mt-1 uppercase tracking-wide`;
-
-        // Coaching texts generator based on exact environment index
-        const isMetric = state.unit === 'metric';
-        const conversion = isMetric ? 1.0 : 1.609344;
-        const shiftUnit = isMetric ? 'kilometer' : 'mile';
-        const shiftUnitAbbr = isMetric ? 'sec/km' : 'sec/mi';
-        const shiftMin = Math.round((m_pace - 1) * 300 * conversion);
-        const shiftMax = Math.round((m_pace - 1) * 340 * conversion);
-        const tempString = isMetric ? `${t_dp.toFixed(0)}°C` : `${(t_dp * 1.8 + 32).toFixed(0)}°F`;
-
-        // Update the D3 chart description text dynamically
-        const chartDescEl = document.getElementById('chart-description-text');
-        if (chartDescEl) {
-          chartDescEl.textContent = isMetric
-            ? "Shows how many seconds per kilometer the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per kilometer."
-            : "Shows how many seconds per mile the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per mile.";
-        }
-
-        let pacingText = "Hold targets exactly. Your metabolic cost matches baseline standard. Pace, heart rate, and perceived exertion will align perfectly.";
-        let hydrationText = isMetric
-          ? "Drink according to thirsty feelings. Focus on 300-500ml hydration per hour if sweat is normal. Focus on sodium replacement after key efforts."
-          : "Drink according to thirsty feelings. Focus on 10-16 oz (300-500ml) hydration per hour if sweat is normal. Focus on sodium replacement after key efforts.";
-
-        if (els > 20 && els <= 40) {
-          pacingText = `The weather adds a modest metabolic toll. Slow your steady-state runs by roughly ${shiftMin} to ${shiftMax} seconds per ${shiftUnit}. Avoid chasing baseline threshold paces. Run by Relative Effort (RPE).`;
-          hydrationText = isMetric
-            ? `Increased sweat rates will trigger. Ensure electrolyte pre-hydration. Drink 500-750ml of water/electrolytes for each hour of running. Sweat evaporation rate is decent.`
-            : `Increased sweat rates will trigger. Ensure electrolyte pre-hydration. Drink 16-24 oz (500-750ml) of water/electrolytes for each hour of running. Sweat evaporation rate is decent.`;
-        } else if (els > 40 && els <= 60) {
-          pacingText = `HIGH STRAIN: Sweat is struggling to evaporate due to dew points near ${tempString}. Your heart rate will experience significant Cardiac Drift, rising continuously. De-escalate targets by ${shiftMin} to ${shiftMax} ${shiftUnitAbbr}. Split intervals into shorter segments with longer recoveries.`;
-          hydrationText = isMetric
-            ? `Sweat rates are heavy but cooling is inefficient. Electrolyte replacement is MANDATORY. Aim for 750-1000ml fluid/hr with 600-1000mg sodium. Monitor weight loss after runs.`
-            : `Sweat rates are heavy but cooling is inefficient. Electrolyte replacement is MANDATORY. Aim for 24-34 oz (750-1000ml) fluid/hr with 600-1000mg sodium. Monitor weight loss after runs.`;
-        } else if (els > 60) {
-          pacingText = `CRITICAL DANGER: Atmospheric cooling capability is nearly locked. Running baseline paces risks rapid heatstroke. Cut long distance efforts completely or move indoors. If training, slow down pace by at least ${shiftMin} ${shiftUnitAbbr} and ignore paces altogether. Focus strictly on maintaining a low, safe Heart Rate.`;
-          hydrationText = isMetric
-            ? `Sweat will drip off without cooling you. Maximum sweating capacity limit reached. Drink ice-slurry drinks before training to cool core temp. Strict electrolyte intake is critical. Cap workouts at 45 minutes max.`
-            : `Sweat will drip off without cooling you. Maximum sweating capacity limit reached. Drink ice-slurry drinks before training to cool core temp. Strict electrolyte intake is critical. Cap workouts at 45 minutes max.`;
-        }
-
-        document.getElementById('coaching-pacing').textContent = pacingText;
-        document.getElementById('coaching-hydration').textContent = hydrationText;
-
-        // Populate Recommendations Grid
-        const recsGrid = document.getElementById('recommendations-grid');
-        if (recsGrid) {
-          let recsHtml = '';
-          TRAINING_TYPES.forEach(type => {
-            const rec = getRecommendation(els, type.id);
-            const conf = getConfidence(els, type.id);
-            const recConfig = RECOMMENDATIONS[rec];
-            recsHtml += `
-              <div class="flex flex-col items-center text-center p-3 rounded-xl border ${recConfig.bgClass} transition-all duration-200">
-                <i data-lucide="${type.icon}" class="w-5 h-5 mb-1.5 opacity-80"></i>
-                <span class="text-[11px] font-black uppercase tracking-wide">${type.name}</span>
-                <span class="text-[10px] font-bold mt-1">${recConfig.label}</span>
-                <span class="text-[10px] font-mono mt-0.5 opacity-70">${conf}%</span>
-              </div>
-            `;
-          });
-          recsGrid.innerHTML = recsHtml;
-          lucide.createIcons({ nodes: recsGrid.querySelectorAll('[data-lucide]') });
-        }
-
-        // Populate Action Cards
-        const primaryRec = getRecommendation(els, 'easy');
-        const actions = generateActions(els, m_pace, 'your workout', primaryRec);
-        const actionsContainer = document.getElementById('actions-container');
-        const actionsList = document.getElementById('actions-list');
-        if (actionsContainer && actionsList && actions.length > 0) {
-          actionsContainer.style.display = '';
-          const iconMap = { pace: 'gauge', swap: 'refresh-cw', hydration: 'droplets', timing: 'clock', duration: 'timer' };
-          const colorMap = { pace: 'text-amber-400', swap: 'text-rose-400', hydration: 'text-cyan-400', timing: 'text-emerald-400', duration: 'text-orange-400' };
-          actionsList.innerHTML = actions.map(a => `
-            <div class="flex items-center gap-2 text-xs text-slate-300 font-medium">
-              <i data-lucide="${iconMap[a.type] || 'info'}" class="w-3.5 h-3.5 ${colorMap[a.type] || 'text-slate-400'} shrink-0"></i>
-              <span>${a.text}</span>
-            </div>
-          `).join('');
-          lucide.createIcons({ nodes: actionsList.querySelectorAll('[data-lucide]') });
-        } else if (actionsContainer) {
-          actionsContainer.style.display = 'none';
-        }
-
-        // Populate Progressive Disclosure "Why?" section
-        const setIf = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        setIf('why-heat', `+${weather.heat}`);
-        setIf('why-humidity', `+${weather.humidity}`);
-        setIf('why-wind', `-${weather.wind}`);
-        setIf('why-solar', `+${weather.solar}`);
-        setIf('why-els', els);
-        const isM = state.unit === 'metric';
-        setIf('why-temp', isM ? `${tempC}°C` : `${(tempC * 1.8 + 32).toFixed(0)}°F`);
-        setIf('why-rh', `${rh}%`);
-        setIf('why-dp', isM ? `${t_dp.toFixed(1)}°C` : `${(t_dp * 1.8 + 32).toFixed(1)}°F`);
-        setIf('why-wind-val', `${state.windSpeedKmh} km/h`);
-        setIf('why-cloud', `${state.cloudCover}%`);
-        setIf('why-mpace', `x${m_pace.toFixed(3)}`);
-
-        // Populate Forecast Timeline
-        const forecastSection = document.getElementById('forecast-section');
-        const forecastTimeline = document.getElementById('forecast-timeline');
-        const bestTimeText = document.getElementById('best-time-text');
-        if (state.forecast && forecastTimeline && forecastSection) {
-          forecastSection.style.display = '';
-          const hours = state.forecast.time || [];
-          const temps = state.forecast.temperature_2m || [];
-          const rhs = state.forecast.relative_humidity_2m || [];
-          const winds = state.forecast.wind_speed_10m || [];
-          const clouds = state.forecast.cloud_cover || [];
-
-          // Find current hour index
-          const now = new Date();
-          const currentHour = now.getHours();
-
-          let bestHour = 0;
-          let bestELS = 100;
-          let timelineHtml = '';
-
-          for (let i = 0; i < Math.min(hours.length, 24); i++) {
-            const h = new Date(hours[i]).getHours();
-            const hrTemp = Math.round(temps[i] || 0);
-            const hrRh = Math.max(10, Math.min(100, Math.round(rhs[i] || 50)));
-            const hrWind = Math.max(0, Math.round(winds[i] || 0));
-            const hrCloud = Math.max(0, Math.min(100, Math.round(clouds[i] != null ? clouds[i] : 50)));
-            const hrWeather = calculateEnvironmentalLoad(hrTemp, hrRh, hrWind, hrCloud);
-            const isPast = h < currentHour;
-            const isNow = h === currentHour;
-
-            if (!isPast && hrWeather.els < bestELS) {
-              bestELS = hrWeather.els;
-              bestHour = h;
-            }
-
-            const colorMap = { emerald: 'bg-emerald-500', cyan: 'bg-cyan-500', amber: 'bg-amber-500', orange: 'bg-orange-500', rose: 'bg-rose-500' };
-            const barColor = colorMap[hrWeather.color] || 'bg-slate-500';
-            const opacity = isPast ? 'opacity-30' : isNow ? 'ring-1 ring-brand-accent' : '';
-            const barHeight = Math.max(4, hrWeather.els);
-
-            timelineHtml += `
-              <div class="flex flex-col items-center gap-1 ${opacity}" title="${h}:00 — ELS ${hrWeather.els} (${hrWeather.category})">
-                <div class="w-full bg-slate-900 rounded-sm relative" style="height: 40px;">
-                  <div class="${barColor} rounded-sm absolute bottom-0 w-full transition-all" style="height: ${barHeight}%;"></div>
-                </div>
-                <span class="text-[8px] font-mono font-bold ${isNow ? 'text-brand-accent' : 'text-slate-500'}">${h}h</span>
-              </div>
-            `;
-          }
-          forecastTimeline.innerHTML = timelineHtml;
-
-          const bestFormatted = bestHour.toString().padStart(2, '0') + ':00';
-          if (bestELS <= 20) {
-            bestTimeText.textContent = `Best time to run: ${bestFormatted} (ELS ${bestELS} — Ideal)`;
-            bestTimeText.className = 'text-[11px] font-bold text-emerald-400';
-          } else if (bestELS <= 40) {
-            bestTimeText.textContent = `Best time to run: ${bestFormatted} (ELS ${bestELS} — Warm)`;
-            bestTimeText.className = 'text-[11px] font-bold text-cyan-400';
-          } else {
-            bestTimeText.textContent = `Best time to run: ${bestFormatted} (ELS ${bestELS} — ${calculateEnvironmentalLoad(0,0,0,0).category})`;
-            bestTimeText.className = 'text-[11px] font-bold text-amber-400';
-          }
-        } else if (forecastSection) {
-          forecastSection.style.display = 'none';
-        }
 
         // Populate Split Table
         const splitDist = state.splitDistance;
