@@ -1,6 +1,6 @@
 # JTBD Fixes Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Fix the three highest-severity JTBD gaps: weather-first advice without a race time, a working PWA, and distance-aware heat degradation for predicted race times.
 
@@ -43,7 +43,7 @@
 **Interfaces:**
 - Produces: `getDistancePaceMultiplier(m_pace, distanceMeters) → number` (4-decimal multiplier). Anchors: 5000m→0.50, 10000m→0.70, 21097.5m→0.90, 42195m→1.15, linear interpolation between, clamped at ends. Returns `1 + (m_pace − 1) × weight`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Create `tests/distance-multiplier.test.js`:
 
@@ -103,12 +103,12 @@ describe('getDistancePaceMultiplier', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/distance-multiplier.test.js`
 Expected: FAIL with `[Error] "getDistancePaceMultiplier is not a function"` (export missing).
 
-- [ ] **Step 3: Write minimal implementation**
+- [x] **Step 3: Write minimal implementation**
 
 Append to the end of `src/engine.js`:
 
@@ -144,17 +144,17 @@ export function getDistancePaceMultiplier(m_pace, distanceMeters) {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/distance-multiplier.test.js`
 Expected: 10/10 PASS.
 
-- [ ] **Step 5: Run full suite**
+- [x] **Step 5: Run full suite**
 
 Run: `npm run test`
 Expected: 58 tests pass (48 existing + 10 new).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/engine.js tests/distance-multiplier.test.js
@@ -172,7 +172,7 @@ git commit -m "feat(engine): add distance-aware race-time multiplier with tests"
 - Consumes: nothing from this plan (mirrors Task 1's engine function)
 - Produces: `getDistancePaceMultiplier(m_pace, distanceMeters)` available in the inline script scope for Task 4
 
-- [ ] **Step 1: Insert the mirrored function**
+- [x] **Step 1: Insert the mirrored function**
 
 After the `getConfidence` function (line 1436), insert:
 
@@ -205,17 +205,17 @@ After the `getConfidence` function (line 1436), insert:
       }
 ```
 
-- [ ] **Step 2: Verify syntax**
+- [x] **Step 2: Verify syntax**
 
 Run: `npm run build`
 Expected: build succeeds (no JS parse errors).
 
-- [ ] **Step 3: Run tests**
+- [x] **Step 3: Run tests**
 
 Run: `npm run test`
 Expected: 58 tests pass.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add index.html
@@ -235,7 +235,7 @@ git commit -m "feat(ui): mirror distance-aware race-time multiplier into app"
 **Interfaces:**
 - Produces: local PNGs at the exact paths `sw.js` precaches (`/thermapace/icon-192.png`, `/thermapace/icon-512.png`); `offline.html` added to precache so the offline fallback works.
 
-- [ ] **Step 1: Generate local icons**
+- [x] **Step 1: Generate local icons**
 
 Run this PowerShell (throwaway script — only the PNGs are committed; generate from repo root):
 
@@ -269,7 +269,7 @@ Get-ChildItem "public\icon-*.png" | Select-Object Name, Length
 
 Expected: two files, `icon-192.png` and `icon-512.png`, both non-zero length.
 
-- [ ] **Step 2: Point manifest icons at local files**
+- [x] **Step 2: Point manifest icons at local files**
 
 In `public/manifest.json`, replace the entire `icons` array (lines 15-34) with:
 
@@ -290,7 +290,7 @@ In `public/manifest.json`, replace the entire `icons` array (lines 15-34) with:
   ],
 ```
 
-- [ ] **Step 3: Precache the offline fallback**
+- [x] **Step 3: Precache the offline fallback**
 
 In `public/sw.js`, replace the `STATIC_ASSETS` array (lines 2-7) with:
 
@@ -304,18 +304,18 @@ const STATIC_ASSETS = [
 ];
 ```
 
-- [ ] **Step 4: Build and verify assets in dist**
+- [x] **Step 4: Build and verify assets in dist**
 
 Run: `npm run build`
 Expected: `dist/` contains `icon-192.png`, `icon-512.png`, `offline.html`, `sw.js`, `manifest.json`.
 
-- [ ] **Step 5: Verify service worker installs**
+- [x] **Step 5: Verify service worker installs**
 
 Run: `npm run preview` and open `http://localhost:4173/thermapace/` (Vite preview default port; check the terminal output for the actual URL).
 In DevTools → Application → Service Workers: the worker must register WITHOUT a red/errored status. Then DevTools → Network → set Offline, reload → the `offline.html` page renders.
 If preview is on a different port, use the URL printed by the command.
 
-- [ ] **Step 6: Stop the preview server** (Ctrl+C) and commit
+- [x] **Step 6: Stop the preview server** (Ctrl+C) and commit
 
 ```bash
 git add public/icon-192.png public/icon-512.png public/manifest.json public/sw.js
@@ -338,7 +338,7 @@ git commit -m "fix(pwa): add local icons and precache offline.html so SW install
   - `resetPerformanceOutputs()` — resets VDOT-dependent outputs to placeholders
   - New `recalculate()` that always runs Phase 1 and gates Phase 2 on a valid race time
 
-- [ ] **Step 1: Add the nudge banner HTML**
+- [x] **Step 1: Add the nudge banner HTML**
 
 In the Coach tab, immediately after the opening `<div id="tab-content-insights" ...>` (line 698, before the `<!-- FULL WIDTH: Dynamic Coaching Advisory ... -->` comment at line 700), insert:
 
@@ -352,7 +352,7 @@ In the Coach tab, immediately after the opening `<div id="tab-content-insights" 
       </div>
 ```
 
-- [ ] **Step 2: Add the two helper functions**
+- [x] **Step 2: Add the two helper functions**
 
 Immediately before the `// Main Calculation & DOM Updater` comment (line 1749, i.e. before `function recalculate() {` at line 1750), insert:
 
@@ -633,7 +633,7 @@ Immediately before the `// Main Calculation & DOM Updater` comment (line 1749, i
       }
 ```
 
-- [ ] **Step 3: Replace the empty-state guard**
+- [x] **Step 3: Replace the empty-state guard**
 
 Replace lines 1770-1779 (the comment `// Secure check to avoid NaN and Zero Division` plus the `if (distance <= 0 || totalSeconds <= 0) { ... }` block) with:
 
@@ -657,13 +657,13 @@ Replace lines 1770-1779 (the comment `// Secure check to avoid NaN and Zero Divi
         }
 ```
 
-- [ ] **Step 4: Delete the now-duplicated Phase 1 blocks**
+- [x] **Step 4: Delete the now-duplicated Phase 1 blocks**
 
 Delete lines 1818-1892 in full — the block from `// Calculate Environmental Load Score` (line 1818) through the ELS breakdown display `}` (line 1892). These were moved into `renderWeatherAndAdvice()` in Step 2; keeping them would compute the same DOM writes a second time. (The `weather`/`t_dp`/`m_pace`/`els` consts are already defined at the top of `recalculate()` now, so nothing downstream breaks.)
 
 Also delete lines 2095-2280 in full — the block from `// Actionable Coaching Advice System — ELS-based` (line 2095) through the forecast timeline `}` (line 2280). These were moved into `renderWeatherAndAdvice()` in Step 2.
 
-- [ ] **Step 5: Wire distance-aware multipliers into the predicted race times**
+- [x] **Step 5: Wire distance-aware multipliers into the predicted race times**
 
 Replace lines 1907-1910 (the four `document.getElementById('equiv-*-weather')...` lines) with:
 
@@ -674,12 +674,12 @@ Replace lines 1907-1910 (the four `document.getElementById('equiv-*-weather')...
         document.getElementById('equiv-full-weather').textContent = `Adj: ${durationToFormattedTime(equivFullMin * 60 * getDistancePaceMultiplier(m_pace, 42195))}`;
 ```
 
-- [ ] **Step 6: Verify the restructure is balanced**
+- [x] **Step 6: Verify the restructure is balanced**
 
 Run: `npm run build`
 Expected: build succeeds. Then search the file to confirm `renderWeatherAndAdvice(` is called exactly once (inside `recalculate()`), `resetPerformanceOutputs()` once, and there is exactly one `function recalculate()`.
 
-- [ ] **Step 7: Manual verification — empty state**
+- [x] **Step 7: Manual verification — empty state**
 
 Run: `npm run dev`, open `http://localhost:3000/thermapace/`. Clear localStorage (DevTools → Application → Local Storage → delete `vdot_pace_state`) and reload.
 
@@ -688,11 +688,11 @@ Run: `npm run dev`, open `http://localhost:3000/thermapace/`. Clear localStorage
 - Pacing tab shows the placeholder table/card and chart placeholder.
 - Enter 5K in 20:00 → nudge banner disappears; predicted times populate; all tabs behave as before.
 
-- [ ] **Step 8: Manual verification — distance-aware times**
+- [x] **Step 8: Manual verification — distance-aware times**
 
 Set weather to a hot/humid preset (e.g. Extreme Oppressive 38°C/85%). Compare `Adj:` values: the Full Marathon penalty must be visibly larger than the 5K penalty (e.g. 5K +~10s, Full +~1min+). The baseline zone paces must be unchanged vs. before this task.
 
-- [ ] **Step 9: Run tests and commit**
+- [x] **Step 9: Run tests and commit**
 
 Run: `npm run test`
 Expected: 58 tests pass.
@@ -713,7 +713,7 @@ git commit -m "feat(coach): render weather advice without a race time; distance-
 - Consumes: `switchTab` (line 2759), `state.activeTab` set by `loadState()`
 - Produces: first-visit/no-race-time users land on the Coach tab; `#no-performance-nudge-btn` jumps to Setup
 
-- [ ] **Step 1: Add smart landing**
+- [x] **Step 1: Add smart landing**
 
 Immediately after `const hasSavedState = loadState();` (line 2923), insert:
 
@@ -725,7 +725,7 @@ Immediately after `const hasSavedState = loadState();` (line 2923), insert:
       }
 ```
 
-- [ ] **Step 2: Wire the nudge button**
+- [x] **Step 2: Wire the nudge button**
 
 Immediately after the feedback-loop listener block (the closing `}` of the `feedbackPanel.querySelectorAll(...)` forEach at ~line 2909, before `// Window resize debounced listener`), insert:
 
@@ -736,11 +736,11 @@ Immediately after the feedback-loop listener block (the closing `}` of the `feed
       }
 ```
 
-- [ ] **Step 3: Manual verification**
+- [x] **Step 3: Manual verification**
 
 Run: `npm run dev`. Clear localStorage, reload → app opens on the **Coach** tab with weather-only guidance and the nudge visible. Click "Go to Setup" → Setup tab opens. Enter a race time → reload → app opens on the last-used tab (smart landing no longer forces Coach).
 
-- [ ] **Step 4: Run tests and commit**
+- [x] **Step 4: Run tests and commit**
 
 Run: `npm run test`
 Expected: 58 tests pass.
