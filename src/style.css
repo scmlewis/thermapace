@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif';
+  --font-display: 'Outfit', 'Inter', 'sans-serif';
+  --font-mono: 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace';
+
+  --color-brand-dark: #0A0E1A;
+  --color-brand-panel: #121B2E;
+  --color-brand-panelLight: #1B2640;
+  --color-brand-accent: #06B6D4;
+  --color-brand-accentHover: #22D3EE;
+  --color-brand-amberAccent: #F97316;
+  --color-brand-roseAccent: #F43F5E;
+  --color-brand-emeraldAccent: #10B981;
+}

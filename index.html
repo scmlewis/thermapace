@@ -90,33 +90,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Outfit', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Outfit', 'Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            brand: {
-              dark: '#0A0E1A',
-              panel: '#121B2E',
-              panelLight: '#1B2640',
-              accent: '#06B6D4', // Glowing Electric Cyan
-              accentHover: '#22D3EE',
-              amberAccent: '#F97316',
-              roseAccent: '#F43F5E',
-              emeraldAccent: '#10B981'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS (compiled at build time by @tailwindcss/vite) -->
+  <link rel="stylesheet" href="/src/style.css">
 
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -680,7 +655,7 @@
                 </button>
               </div>
 
-              <span class="text-[10px] font-bold bg-slate-950 px-2.5 py-1.5 text-brand-amberAccent rounded-lg border border-brand-amberAccent/20 uppercase tracking-wider font-mono shadow-inner shrink-0 animate-pulse" id="current-multiplier-badge">x1.000 Penalty</span>
+              <span class="text-[10px] font-bold bg-slate-950 px-2.5 py-1.5 text-brand-amberAccent rounded-lg border border-brand-amberAccent/20 uppercase tracking-wider font-mono shadow-inner shrink-0" id="current-multiplier-badge">x1.000 Penalty</span>
             </div>
           </div>
 
@@ -738,7 +713,7 @@
             
             <div class="my-5 text-center">
               <span class="text-5xl font-black font-mono tracking-tighter text-white" id="advisory-penalty-pct">0</span>
-              <span class="block text-[11px] font-black text-brand-accent mt-1 uppercase font-mono tracking-wide animate-pulse" id="advisory-level-label">Ideal</span>
+              <span class="block text-[11px] font-black text-brand-accent mt-1 uppercase font-mono tracking-wide" id="advisory-level-label">Ideal</span>
             </div>
 
             <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden shadow-inner border border-slate-800/50">
@@ -1534,9 +1509,19 @@
         return `${minutes}:${seconds.toString().padStart(2, '0')}`;
       }
 
-      // Animated number count-up helper
+      // Respect the OS "reduce motion" setting for JS-driven animations
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Animated number count-up helper (cancelable + reduced-motion aware)
+      let countUpRafId = null;
       function animateCountUp(element, targetValue, duration, decimals) {
         if (!element || !Number.isFinite(targetValue)) return;
+        const finalText = targetValue.toFixed(decimals);
+        if (prefersReducedMotion.matches) {
+          element.textContent = finalText;
+          return;
+        }
+        if (countUpRafId) cancelAnimationFrame(countUpRafId);
         const startValue = parseFloat(element.textContent) || 0;
         const startTime = performance.now();
 
@@ -1548,83 +1533,46 @@
           const current = startValue + (targetValue - startValue) * eased;
           element.textContent = current.toFixed(decimals);
           if (progress < 1) {
-            requestAnimationFrame(update);
+            countUpRafId = requestAnimationFrame(update);
+          } else {
+            element.textContent = finalText;
+            countUpRafId = null;
           }
         }
-        requestAnimationFrame(update);
+        countUpRafId = requestAnimationFrame(update);
       }
 
-      // D3.js Pace Shift Bar Chart
-      function renderD3PaceShiftChart(computedPaces) {
-        const placeholder = document.getElementById('chart-placeholder');
-        const chartDiv = document.getElementById('d3-pace-shift-chart');
-        
-        if (!computedPaces || Object.keys(computedPaces).length === 0) {
-          if (placeholder) placeholder.classList.remove('hidden');
-          if (chartDiv) chartDiv.classList.add('hidden');
-          return;
-        }
+      // D3.js Pace Shift Bar Chart — created once, updated in place (no destroy/rebuild)
+      const D3_ZONES_LIST = [
+        { name: "E-Pace", fullName: "Easy (E)", key: "Easy (E) Pace", color: "#6366f1" }, // indigo
+        { name: "M-Pace", fullName: "Marathon (M)", key: "Marathon (M) Pace", color: "#14b8a6" }, // teal
+        { name: "T-Pace", fullName: "Threshold (T)", key: "Threshold (T) Pace", color: "#f59e0b" }, // amber
+        { name: "I-Pace", fullName: "Interval (I)", key: "Interval (I) Pace", color: "#f43f5e" } // rose
+      ];
+      const D3_CHART_HEIGHT = 400;
+      const D3_MARGIN = { top: 25, right: 15, bottom: 30, left: 45 };
+      let d3Chart = null; // persistent chart state
 
-        if (placeholder) placeholder.classList.add('hidden');
-        if (chartDiv) chartDiv.classList.remove('hidden');
+      function createD3PaceShiftChart(containerWidth) {
+        const width = containerWidth - D3_MARGIN.left - D3_MARGIN.right;
+        const height = D3_CHART_HEIGHT - D3_MARGIN.top - D3_MARGIN.bottom;
 
-        // Clear existing SVG/Chart
-        chartDiv.innerHTML = "";
-
-        // Prepare data with shortened display names and descriptive full names
-        const zonesList = [
-          { name: "E-Pace", fullName: "Easy (E)", key: "Easy (E) Pace", color: "#6366f1" }, // indigo
-          { name: "M-Pace", fullName: "Marathon (M)", key: "Marathon (M) Pace", color: "#14b8a6" }, // teal
-          { name: "T-Pace", fullName: "Threshold (T)", key: "Threshold (T) Pace", color: "#f59e0b" }, // amber
-          { name: "I-Pace", fullName: "Interval (I)", key: "Interval (I) Pace", color: "#f43f5e" } // rose
-        ];
-
-        const isMetric = state.unit === 'metric';
-        const data = zonesList.map(z => {
-          const paces = computedPaces[z.key];
-          let shift = 0;
-          if (paces) {
-            const conversion = isMetric ? 1.0 : 1.609344;
-            shift = Math.round((paces.adjAvg - paces.baseAvg) * conversion);
-          }
-          return {
-            name: z.name,
-            fullName: z.fullName,
-            shift: Math.max(0, shift), // ensure non-negative shift
-            color: z.color
-          };
-        });
-
-        // Set up dimensions
-        const margin = { top: 25, right: 15, bottom: 30, left: 45 };
-        const containerWidth = chartDiv.clientWidth || 350;
-        const width = containerWidth - margin.left - margin.right;
-        const height = 400 - margin.top - margin.bottom;
-
-        // Create SVG
         const svg = d3.select("#d3-pace-shift-chart")
           .append("svg")
           .attr("width", containerWidth)
-          .attr("height", 400)
+          .attr("height", D3_CHART_HEIGHT)
           .append("g")
-          .attr("transform", `translate(${margin.left},${margin.top})`);
+          .attr("transform", `translate(${D3_MARGIN.left},${D3_MARGIN.top})`);
 
-        // Scales
-        const x = d3.scaleBand()
-          .domain(data.map(d => d.name))
-          .range([0, width])
-          .padding(0.4);
+        const x = d3.scaleBand().range([0, width]).padding(0.4);
+        const y = d3.scaleLinear().range([height, 0]);
 
-        // Max shift calculation (minimum of 15s to look nice even with low impact)
-        const maxShift = d3.max(data, d => d.shift) || 0;
-        const yMax = Math.max(15, Math.ceil(maxShift / 5) * 5 + 5);
+        svg.append("g")
+          .attr("class", "x-axis")
+          .attr("transform", `translate(0,${height})`);
+        svg.append("g").attr("class", "y-axis");
 
-        const y = d3.scaleLinear()
-          .domain([0, yMax])
-          .nice()
-          .range([height, 0]);
-
-        // Tooltip div (absolute positioning)
+        // Tooltip div (absolute positioning) — created once, lives outside the SVG
         let tooltip = d3.select("#d3-tooltip");
         if (tooltip.empty()) {
           tooltip = d3.select("body").append("div")
@@ -1644,9 +1592,38 @@
             .style("font-family", "Inter, sans-serif");
         }
 
-        // Add X-axis
-        svg.append("g")
-          .attr("transform", `translate(0,${height})`)
+        d3Chart = { svg, x, y, width, height, containerWidth, tooltip };
+        return d3Chart;
+      }
+
+      function updateD3PaceShiftChart(computedPaces) {
+        if (!d3Chart) return;
+        const { svg, x, y, width, height, tooltip } = d3Chart;
+        const isMetric = state.unit === 'metric';
+        const data = D3_ZONES_LIST.map(z => {
+          const paces = computedPaces[z.key];
+          let shift = 0;
+          if (paces) {
+            const conversion = isMetric ? 1.0 : 1.609344;
+            shift = Math.round((paces.adjAvg - paces.baseAvg) * conversion);
+          }
+          return {
+            name: z.name,
+            fullName: z.fullName,
+            shift: Math.max(0, shift), // ensure non-negative shift
+            color: z.color
+          };
+        });
+
+        x.domain(data.map(d => d.name));
+
+        // Max shift calculation (minimum of 15s to look nice even with low impact)
+        const maxShift = d3.max(data, d => d.shift) || 0;
+        const yMax = Math.max(15, Math.ceil(maxShift / 5) * 5 + 5);
+        y.domain([0, yMax]).nice();
+
+        // X-axis
+        svg.select(".x-axis")
           .call(d3.axisBottom(x).tickSize(0))
           .call(g => g.select(".domain").attr("stroke", "#334155"))
           .selectAll("text")
@@ -1654,8 +1631,8 @@
           .style("fill", "#94a3b8")
           .attr("dy", "10px");
 
-        // Add Y-axis gridlines
-        svg.append("g")
+        // Y-axis gridlines
+        svg.select(".y-axis")
           .call(d3.axisLeft(y).ticks(4).tickFormat(d => `${d}s`))
           .call(g => g.select(".domain").attr("stroke", "#334155"))
           .call(g => g.selectAll(".tick line")
@@ -1665,10 +1642,11 @@
           .attr("class", "text-[10px] font-semibold text-slate-400 font-mono")
           .style("fill", "#94a3b8");
 
-        // Add bars with hover actions and entering transition
-        svg.selectAll(".bar")
-          .data(data)
-          .enter()
+        // Bars — data-joined update (no destroy/rebuild)
+        const bars = svg.selectAll(".bar").data(data, d => d.name);
+        bars.exit().remove();
+
+        const barsEnter = bars.enter()
           .append("rect")
           .attr("class", "bar transition-all duration-150 cursor-pointer")
           .attr("x", d => x(d.name))
@@ -1685,7 +1663,7 @@
             tooltip.style("visibility", "visible")
               .html(`
                 <div class="font-bold">${d.fullName} Zone</div>
-                <div class="text-orange-400 mt-0.5">Pace Shift: +${d.shift} ${isMetric ? 's/km' : 's/mi'}</div>
+                <div class="text-orange-400 mt-0.5">Pace Shift: +${d.shift} ${state.unit === 'metric' ? 's/km' : 's/mi'}</div>
               `);
           })
           .on("mousemove", function(event) {
@@ -1698,26 +1676,73 @@
               .style("opacity", "1.0")
               .attr("stroke", "none");
             tooltip.style("visibility", "hidden");
-          })
-          .transition()
-          .duration(700)
-          .attr("y", d => y(d.shift))
-          .attr("height", d => height - y(d.shift));
+          });
 
-        // Add exact value labels on top of the bars with entering transition
-        svg.selectAll(".label")
-          .data(data)
-          .enter()
+        const mergedBars = bars.merge(barsEnter)
+          .attr("x", d => x(d.name))
+          .attr("width", x.bandwidth());
+
+        if (prefersReducedMotion.matches) {
+          mergedBars
+            .attr("y", d => y(d.shift))
+            .attr("height", d => height - y(d.shift));
+        } else {
+          mergedBars
+            .transition()
+            .duration(700)
+            .attr("y", d => y(d.shift))
+            .attr("height", d => height - y(d.shift));
+        }
+
+        // Value labels on top of the bars — data-joined update
+        const labels = svg.selectAll(".label").data(data, d => d.name);
+        labels.exit().remove();
+
+        const labelsEnter = labels.enter()
           .append("text")
           .attr("class", "label font-mono font-bold text-[10px]")
           .attr("text-anchor", "middle")
           .attr("x", d => x(d.name) + x.bandwidth() / 2)
           .attr("y", height) // start animation from baseline
-          .style("fill", d => d.color)
-          .text(d => d.shift > 0 ? `+${d.shift}s` : "Ideal")
-          .transition()
-          .duration(700)
-          .attr("y", d => y(d.shift) - 6);
+          .style("fill", d => d.color);
+
+        const mergedLabels = labels.merge(labelsEnter)
+          .attr("x", d => x(d.name) + x.bandwidth() / 2)
+          .text(d => d.shift > 0 ? `+${d.shift}s` : "Ideal");
+
+        if (prefersReducedMotion.matches) {
+          mergedLabels.attr("y", d => y(d.shift) - 6);
+        } else {
+          mergedLabels
+            .transition()
+            .duration(700)
+            .attr("y", d => y(d.shift) - 6);
+        }
+      }
+
+      function renderD3PaceShiftChart(computedPaces) {
+        const placeholder = document.getElementById('chart-placeholder');
+        const chartDiv = document.getElementById('d3-pace-shift-chart');
+
+        if (!computedPaces || Object.keys(computedPaces).length === 0) {
+          if (placeholder) placeholder.classList.remove('hidden');
+          if (chartDiv) chartDiv.classList.add('hidden');
+          if (chartDiv) chartDiv.innerHTML = "";
+          d3Chart = null;
+          return;
+        }
+
+        if (placeholder) placeholder.classList.add('hidden');
+        if (chartDiv) chartDiv.classList.remove('hidden');
+
+        // Rebuild only when the container width changed (e.g. window resize / tab switch)
+        const containerWidth = chartDiv.clientWidth || 350;
+        if (d3Chart && Math.abs(d3Chart.containerWidth - containerWidth) > 1) {
+          chartDiv.innerHTML = "";
+          d3Chart = null;
+        }
+        if (!d3Chart) createD3PaceShiftChart(containerWidth);
+        updateD3PaceShiftChart(computedPaces);
       }
 
       // Main Calculation & DOM Updater
@@ -1785,7 +1810,7 @@
         } else if (vdot < 65) {
           runnerLevelEl.className = "inline-block px-2.5 py-1 bg-brand-accent/10 text-brand-accent text-[10px] font-black tracking-wide rounded-lg border border-brand-accent/25 self-center uppercase font-mono shadow-md shadow-brand-accent/5";
         } else {
-          runnerLevelEl.className = "inline-block px-2.5 py-1 bg-rose-500/10 text-rose-400 text-[10px] font-black tracking-wide rounded-lg border border-rose-500/20 self-center uppercase font-mono animate-pulse";
+          runnerLevelEl.className = "inline-block px-2.5 py-1 bg-rose-500/10 text-rose-400 text-[10px] font-black tracking-wide rounded-lg border border-rose-500/20 self-center uppercase font-mono";
         }
         document.getElementById('vdot-description').textContent = `${level.desc} Your calculated VDOT score of ${vdotDisplayVal} is optimized based on Jack Daniels' running formulas and represents your steady-state running potential.`;
 
@@ -1810,7 +1835,11 @@
           dewEl.textContent = `${current.toFixed(1)}°C / ${(current * 1.8 + 32).toFixed(1)}°F`;
           if (progress < 1) requestAnimationFrame(updateDew);
         }
-        requestAnimationFrame(updateDew);
+        if (prefersReducedMotion.matches) {
+          dewEl.textContent = `${dewTarget.toFixed(1)}°C / ${(dewTarget * 1.8 + 32).toFixed(1)}°F`;
+        } else {
+          requestAnimationFrame(updateDew);
+        }
 
         // Multiplier badge
         document.getElementById('current-multiplier-badge').textContent = `x${m_pace.toFixed(3)} Penalty`;
@@ -2079,7 +2108,7 @@
           rose: 'bg-rose-500'
         };
         const barColor = barColors[elsColor] || 'bg-brand-accent';
-        progressBar.className = `${barColor} h-full rounded-full transition-all duration-300${els > 80 ? ' animate-pulse' : ''}`;
+        progressBar.className = `${barColor} h-full rounded-full transition-all duration-300`;
         
         const labelColorMap = { emerald: 'text-emerald-400', cyan: 'text-brand-accent', amber: 'text-amber-400', orange: 'text-orange-400', rose: 'text-rose-400' };
         levelLabel.textContent = elsCategory;
@@ -2278,9 +2307,39 @@
         lastComputedPaces = computedPaces;
         renderD3PaceShiftChart(computedPaces);
 
-        // Auto-persist state
-        saveState();
+        // Auto-persist state (debounced — sliders fire many recalcs per second)
+        scheduleSaveState();
       }
+
+      // rAF-throttled recalc: slider 'input' events fire up to 240Hz, but a full
+      // recompute only needs to happen once per painted frame.
+      let recalcScheduled = false;
+      function scheduleRecalculate() {
+        if (recalcScheduled) return;
+        recalcScheduled = true;
+        requestAnimationFrame(() => {
+          recalcScheduled = false;
+          recalculate();
+        });
+      }
+
+      // Debounced localStorage persistence to avoid a sync write per slider tick.
+      let saveTimeout = null;
+      let saveDirty = false;
+      function scheduleSaveState() {
+        saveDirty = true;
+        if (saveTimeout) clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(() => {
+          saveDirty = false;
+          saveState();
+        }, 300);
+      }
+      window.addEventListener('pagehide', () => {
+        if (saveDirty) {
+          if (saveTimeout) clearTimeout(saveTimeout);
+          saveState();
+        }
+      });
 
       // Event Listeners setup
       // UI Highlighting Helpers for Presets
@@ -2327,7 +2386,7 @@
         
         updateDistanceHelper(meters);
         updateDistancePresetsUI(meters);
-        recalculate();
+        scheduleRecalculate();
       });
 
       function updateDistanceHelper(meters) {
@@ -2346,7 +2405,7 @@
           state.hours = parseInt(document.getElementById('time-hours').value) || 0;
           state.minutes = parseInt(document.getElementById('time-minutes').value) || 0;
           state.seconds = parseInt(document.getElementById('time-seconds').value) || 0;
-          recalculate();
+          scheduleRecalculate();
         });
       });
 
@@ -2378,7 +2437,7 @@
         
         updateTempSliderDisplay(temp);
         updateWeatherPresetsUI(temp, state.relativeHumidity);
-        recalculate();
+        scheduleRecalculate();
       });
 
       function updateTempSliderDisplay(temp) {
@@ -2394,7 +2453,7 @@
 
         updateHumiditySliderDisplay(rh);
         updateWeatherPresetsUI(state.temperatureC, rh);
-        recalculate();
+        scheduleRecalculate();
       });
 
       function updateHumiditySliderDisplay(rh) {
@@ -2407,7 +2466,7 @@
         const wind = parseInt(e.target.value);
         state.windSpeedKmh = wind;
         document.getElementById('wind-display').textContent = `${wind} km/h`;
-        recalculate();
+        scheduleRecalculate();
       });
 
       // Cloud Cover Slider events
@@ -2416,7 +2475,7 @@
         const cloud = parseInt(e.target.value);
         state.cloudCover = cloud;
         document.getElementById('cloud-display').textContent = `${cloud}%`;
-        recalculate();
+        scheduleRecalculate();
       });
 
 // Heat Tolerance buttons
