@@ -1435,6 +1435,33 @@
         return Math.min(95, Math.round(55 + minDist * 80));
       }
 
+      // ── Duplicated in src/engine.js for testing ── keep both in sync ──
+      function getDistancePaceMultiplier(m_pace, distanceMeters) {
+        const anchors = [
+          { d: 5000, w: 0.5 },
+          { d: 10000, w: 0.7 },
+          { d: 21097.5, w: 0.9 },
+          { d: 42195, w: 1.15 }
+        ];
+        let weight;
+        if (distanceMeters <= anchors[0].d) {
+          weight = anchors[0].w;
+        } else if (distanceMeters >= anchors[anchors.length - 1].d) {
+          weight = anchors[anchors.length - 1].w;
+        } else {
+          for (let i = 1; i < anchors.length; i++) {
+            const a = anchors[i - 1];
+            const b = anchors[i];
+            if (distanceMeters <= b.d) {
+              const t = (distanceMeters - a.d) / (b.d - a.d);
+              weight = a.w + t * (b.w - a.w);
+              break;
+            }
+          }
+        }
+        return Math.round((1 + (m_pace - 1) * weight) * 10000) / 10000;
+      }
+
       function generateActions(els, m_pace, trainingType, recommendation) {
         const actions = [];
         const conversion = state.unit === 'metric' ? 1.0 : 1.609344;
