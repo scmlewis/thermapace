@@ -1512,8 +1512,8 @@
       // Respect the OS "reduce motion" setting for JS-driven animations
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      // Animated number count-up helper (cancelable + reduced-motion aware)
-      let countUpRafId = null;
+      // Animated number count-up helper (cancelable per element + reduced-motion aware)
+      const countUpRafIds = new Map();
       function animateCountUp(element, targetValue, duration, decimals) {
         if (!element || !Number.isFinite(targetValue)) return;
         const finalText = targetValue.toFixed(decimals);
@@ -1521,7 +1521,8 @@
           element.textContent = finalText;
           return;
         }
-        if (countUpRafId) cancelAnimationFrame(countUpRafId);
+        const existing = countUpRafIds.get(element);
+        if (existing) cancelAnimationFrame(existing);
         const startValue = parseFloat(element.textContent) || 0;
         const startTime = performance.now();
 
@@ -1533,13 +1534,13 @@
           const current = startValue + (targetValue - startValue) * eased;
           element.textContent = current.toFixed(decimals);
           if (progress < 1) {
-            countUpRafId = requestAnimationFrame(update);
+            countUpRafIds.set(element, requestAnimationFrame(update));
           } else {
             element.textContent = finalText;
-            countUpRafId = null;
+            countUpRafIds.delete(element);
           }
         }
-        countUpRafId = requestAnimationFrame(update);
+        countUpRafIds.set(element, requestAnimationFrame(update));
       }
 
       // D3.js Pace Shift Bar Chart — created once, updated in place (no destroy/rebuild)
