@@ -377,6 +377,39 @@
       animation: resetSpin 400ms ease-out;
     }
 
+    /* Tooltip on hover — use with [data-tip] attribute */
+    [data-tip] {
+      position: relative;
+      cursor: help;
+    }
+    [data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      background: #0F172A;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #CBD5E1;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 150ms ease;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      max-width: 220px;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+    }
+    [data-tip]:hover::after {
+      opacity: 1;
+    }
+
     /* iPhone notch safe-area insets */
     body {
       padding-top: env(safe-area-inset-top);
@@ -523,7 +556,7 @@
                    <h2 class="text-lg font-black text-white tracking-tight">Physiological Profile</h2>
                    <span class="inline-block px-2.5 py-0.5 bg-brand-accent/10 text-brand-accent text-xs font-bold rounded-full border border-brand-accent/20 self-center uppercase font-mono" id="runner-level">Get started</span>
                  </div>
-                 <p class="text-xs text-slate-300 font-medium leading-relaxed" id="vdot-description">
+                  <p class="text-xs text-slate-300 font-medium leading-relaxed" id="vdot-description" data-tip="VDOT is a score from Jack Daniels' running formulas that represents your steady-state running potential based on a recent race performance.">
                   Start by entering your race distance and time above to see your VDOT level and get personalized pacing recommendations.
                 </p>
                </div>
@@ -627,7 +660,7 @@
             <div>
               <button type="button" id="advanced-weather-toggle" class="flex items-center gap-2 w-full text-left cursor-pointer bg-transparent border-none p-0 hover:opacity-80 transition" aria-expanded="false" aria-controls="advanced-weather-panel">
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" id="advanced-weather-chevron"></i>
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Advanced Conditions</span>
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Wind & Cloud</span>
               </button>
               <div class="flex flex-col gap-4 mt-3 hidden" id="advanced-weather-panel">
                 <!-- Wind Speed Slider -->
@@ -747,7 +780,7 @@
           </div>
           
           <p class="text-xs text-slate-300 font-medium leading-relaxed" id="chart-description-text">
-            Shows how many seconds per kilometer the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per kilometer.
+            Seconds per km the heat adds to each pace zone.
           </p>
 
           <!-- Chart Container -->
@@ -896,18 +929,20 @@
                     <span class="w-2 h-2 rounded-full bg-brand-accent shrink-0 shadow-sm shadow-brand-accent/50"></span>
                     Pacing Strategy
                   </h4>
-                  <p class="text-slate-300 leading-relaxed font-medium" id="coaching-pacing">
-                    Standard baseline conditions. Focus on holding target pace limits. No compensation necessary.
-                  </p>
+                  <div id="coaching-pacing">
+                    <p class="text-slate-300 font-bold">Hold targets exactly.</p>
+                    <p class="text-slate-400 mt-1">No compensation necessary.</p>
+                  </div>
                 </div>
                 <div class="space-y-2">
                   <h4 class="font-bold text-white flex items-center gap-1.5 uppercase tracking-wide text-xs">
                     <span class="w-2 h-2 rounded-full bg-brand-accent shrink-0 shadow-sm shadow-brand-accent/50"></span>
-                    Hydration & Evaporative Cooling
+                    Hydration
                   </h4>
-                  <p class="text-slate-300 leading-relaxed font-medium" id="coaching-hydration">
-                    Normal fluid intake rules apply. Drink 400-600ml of fluids per hour of exercise depending on size.
-                  </p>
+                  <div id="coaching-hydration">
+                    <p class="text-slate-300 font-bold">Normal fluid intake.</p>
+                    <p class="text-slate-400 mt-1">300-500ml/hr, sodium after key efforts.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1007,7 +1042,7 @@
                 <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
                 <span class="text-xs font-bold text-white" id="best-time-text">Best time to run: --</span>
               </div>
-              <div class="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-12 gap-1.5" id="forecast-timeline">
+              <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1 sm:gap-1.5" id="forecast-timeline">
                 <!-- Populated by JS -->
               </div>
             </div>
@@ -1018,13 +1053,15 @@
       <!-- FULL WIDTH: Dynamic Track & Split Calculator (collapsible) -->
       <section class="lg:col-span-12">
         <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl transition-all duration-300 hover:border-slate-700/50">
-          <button type="button" class="splits-toggle flex items-center gap-2.5 w-full p-5 sm:p-6 pb-0 cursor-pointer bg-transparent border-none text-left hover:opacity-80 transition" aria-expanded="false">
-            <i data-lucide="repeat" class="w-4 h-4 text-brand-accent"></i>
-            <div class="flex-1">
-              <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest">Track Splits</h2>
-              <p class="text-xs text-slate-400 font-medium mt-0.5">Project target laps based on today's weather conditions.</p>
+          <button type="button" class="splits-toggle flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-2.5 w-full p-5 sm:p-6 pb-0 cursor-pointer bg-transparent border-none text-left hover:opacity-80 transition" aria-expanded="false">
+            <div class="flex items-center gap-2.5 flex-1 min-w-0">
+              <i data-lucide="repeat" class="w-4 h-4 text-brand-accent shrink-0"></i>
+              <div class="min-w-0">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest">Track Splits</h2>
+                <p class="text-xs text-slate-400 font-medium mt-0.5 hidden sm:block">Project target laps based on today's weather conditions.</p>
+              </div>
             </div>
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-3 shrink-0 ml-6 sm:ml-0">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Target:</span>
                 <span class="text-sm font-black text-brand-accent font-mono" id="split-dist-display">1000m</span>
@@ -2105,30 +2142,30 @@
         const chartDescEl = document.getElementById('chart-description-text');
         if (chartDescEl) {
           chartDescEl.textContent = isMetric
-            ? "Shows how many seconds per kilometer the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per kilometer."
-            : "Shows how many seconds per mile the heat adds to each training pace. Slower paces accumulate a larger time penalty because they spend more time in the heat per mile.";
+            ? "Seconds per km the heat adds to each pace zone."
+            : "Seconds per mile the heat adds to each pace zone.";
         }
 
-        let pacingText = "Hold targets exactly. Your metabolic cost matches baseline standard. Pace, heart rate, and perceived exertion will align perfectly.";
+        let pacingText = '<p class="text-slate-300 font-bold">Hold targets exactly.</p><p class="text-slate-400 mt-1">No compensation necessary.</p>';
         let hydrationText = isMetric
-          ? "Drink according to thirsty feelings. Focus on 300-500ml hydration per hour if sweat is normal. Focus on sodium replacement after key efforts."
-          : "Drink according to thirsty feelings. Focus on 10-16 oz (300-500ml) hydration per hour if sweat is normal. Focus on sodium replacement after key efforts.";
+          ? '<p class="text-slate-300 font-bold">Normal fluid intake.</p><p class="text-slate-400 mt-1">300-500ml/hr, sodium after key efforts.</p>'
+          : '<p class="text-slate-300 font-bold">Normal fluid intake.</p><p class="text-slate-400 mt-1">10-16 oz (300-500ml)/hr, sodium after key efforts.</p>';
 
         if (els > 20 && els <= 40) {
-          pacingText = `The weather adds a modest metabolic toll. Slow your steady-state runs by roughly ${shiftMin} to ${shiftMax} seconds per ${shiftUnit}. Avoid chasing baseline threshold paces. Run by Relative Effort (RPE).`;
+          pacingText = `<p class="text-slate-300 font-bold">Slow steady-state by ${shiftMin}-${shiftMax} sec/${shiftUnitAbbr}.</p><p class="text-slate-400 mt-1">Run by effort (RPE), not pace targets.</p>`;
           hydrationText = isMetric
-            ? `Increased sweat rates will trigger. Ensure electrolyte pre-hydration. Drink 500-750ml of water/electrolytes for each hour of running. Sweat evaporation rate is decent.`
-            : `Increased sweat rates will trigger. Ensure electrolyte pre-hydration. Drink 16-24 oz (500-750ml) of water/electrolytes for each hour of running. Sweat evaporation rate is decent.`;
+            ? `<p class="text-slate-300 font-bold">500-750ml/hr with electrolytes.</p><p class="text-slate-400 mt-1">Pre-hydrate, sodium mandatory.</p>`
+            : `<p class="text-slate-300 font-bold">16-24 oz (500-750ml)/hr with electrolytes.</p><p class="text-slate-400 mt-1">Pre-hydrate, sodium mandatory.</p>`;
         } else if (els > 40 && els <= 60) {
-          pacingText = `HIGH STRAIN: Sweat is struggling to evaporate due to dew points near ${tempString}. Your heart rate will experience significant Cardiac Drift, rising continuously. De-escalate targets by ${shiftMin} to ${shiftMax} ${shiftUnitAbbr}. Split intervals into shorter segments with longer recoveries.`;
+          pacingText = `<p class="text-amber-400 font-bold">HIGH STRAIN — de-escalate by ${shiftMin}-${shiftMax} ${shiftUnitAbbr}.</p><p class="text-slate-400 mt-1">Split intervals into shorter segments. Run by RPE only.</p>`;
           hydrationText = isMetric
-            ? `Sweat rates are heavy but cooling is inefficient. Electrolyte replacement is MANDATORY. Aim for 750-1000ml fluid/hr with 600-1000mg sodium. Monitor weight loss after runs.`
-            : `Sweat rates are heavy but cooling is inefficient. Electrolyte replacement is MANDATORY. Aim for 24-34 oz (750-1000ml) fluid/hr with 600-1000mg sodium. Monitor weight loss after runs.`;
+            ? `<p class="text-amber-400 font-bold">750-1000ml/hr, 600-1000mg sodium.</p><p class="text-slate-400 mt-1">Electrolyte replacement mandatory. Monitor weight loss.</p>`
+            : `<p class="text-amber-400 font-bold">24-34 oz (750-1000ml)/hr, 600-1000mg sodium.</p><p class="text-slate-400 mt-1">Electrolyte replacement mandatory. Monitor weight loss.</p>`;
         } else if (els > 60) {
-          pacingText = `CRITICAL DANGER: Atmospheric cooling capability is nearly locked. Running baseline paces risks rapid heatstroke. Cut long distance efforts completely or move indoors. If training, slow down pace by at least ${shiftMin} ${shiftUnitAbbr} and ignore paces altogether. Focus strictly on maintaining a low, safe Heart Rate.`;
+          pacingText = `<p class="text-rose-400 font-bold">DANGER — ignore paces entirely.</p><p class="text-slate-400 mt-1">Move indoors or cap at 45 min. HR-only training.</p>`;
           hydrationText = isMetric
-            ? `Sweat will drip off without cooling you. Maximum sweating capacity limit reached. Drink ice-slurry drinks before training to cool core temp. Strict electrolyte intake is critical. Cap workouts at 45 minutes max.`
-            : `Sweat will drip off without cooling you. Maximum sweating capacity limit reached. Drink ice-slurry drinks before training to cool core temp. Strict electrolyte intake is critical. Cap workouts at 45 minutes max.`;
+            ? `<p class="text-rose-400 font-bold">Ice-slurry pre-cooling, strict electrolytes.</p><p class="text-slate-400 mt-1">Max sweat capacity reached. 45 min workout cap.</p>`
+            : `<p class="text-rose-400 font-bold">Ice-slurry pre-cooling, strict electrolytes.</p><p class="text-slate-400 mt-1">Max sweat capacity reached. 45 min workout cap.</p>`;
         }
 
         document.getElementById('coaching-pacing').textContent = pacingText;
@@ -2230,11 +2267,11 @@
             const barHeight = Math.max(4, hrWeather.els);
 
             timelineHtml += `
-              <div class="flex flex-col items-center gap-1 ${opacity}" title="${h}:00 — ELS ${hrWeather.els} (${hrWeather.category})">
-                <div class="w-full bg-slate-900 rounded-sm relative" style="height: 40px;">
+              <div class="flex flex-col items-center gap-0.5 sm:gap-1 ${opacity}" title="${h}:00 — ELS ${hrWeather.els} (${hrWeather.category})">
+                <div class="w-full bg-slate-900 rounded-sm relative h-7 sm:h-10">
                   <div class="${barColor} rounded-sm absolute bottom-0 w-full transition-all" style="height: ${barHeight}%;"></div>
                 </div>
-                <span class="text-xs font-mono font-bold ${isNow ? 'text-brand-accent' : 'text-slate-400'}">${h}h</span>
+                <span class="text-[10px] sm:text-xs font-mono font-bold ${isNow ? 'text-brand-accent' : 'text-slate-400'}">${h}h</span>
               </div>
             `;
           }
@@ -2353,7 +2390,7 @@
         } else {
           runnerLevelEl.className = "inline-block px-2.5 py-1 bg-rose-500/10 text-rose-400 text-xs font-black tracking-wide rounded-lg border border-rose-500/20 self-center uppercase font-mono";
         }
-        document.getElementById('vdot-description').textContent = `${level.desc} Your calculated VDOT score of ${vdotDisplayVal} is optimized based on Jack Daniels' running formulas and represents your steady-state running potential.`;
+        document.getElementById('vdot-description').textContent = `${level.desc}`;
 
         // Calculate Equivalent race performance times and weather-degraded alternatives
         const equiv5kMin = getEquivTimeForVDOT(vdot, 5000);
@@ -2493,8 +2530,7 @@
           zonesHtml += `
             <tr class="hover:bg-slate-800/40 border-b border-slate-700 transition duration-100 animate-update" style="animation-delay: ${index * 40}ms">
               <td class="px-5 py-3.5">
-                <span class="block font-black text-white text-[13px]">${zone.name}</span>
-                <span class="block text-xs text-slate-400 font-medium leading-relaxed mt-0.5 max-w-sm">${zone.purpose}</span>
+                <span class="block font-black text-white text-[13px]" data-tip="${zone.purpose}">${zone.name}</span>
               </td>
               <td class="px-4 py-3.5 text-center font-mono font-black text-slate-300 bg-slate-900/20">${Math.round(zone.pMin*100)}% - ${Math.round(zone.pMax*100)}%</td>
               <td class="px-4 py-3.5 text-right font-mono font-extrabold text-slate-100">${baselineStr}</td>
@@ -2521,7 +2557,7 @@
               <!-- Card Header -->
               <div class="flex items-start justify-between">
                 <div>
-                  <h4 class="text-xs font-black text-white tracking-wide">${zone.name}</h4>
+                  <h4 class="text-xs font-black text-white tracking-wide" data-tip="${zone.purpose}">${zone.name}</h4>
                   <p class="text-xs text-slate-400 font-bold font-mono mt-0.5 uppercase">${Math.round(zone.pMin*100)}% - ${Math.round(zone.pMax*100)}% VO2Max</p>
                 </div>
                 <span class="${shiftBadgeClass}">
@@ -2547,8 +2583,6 @@
                 </div>
               </div>
 
-              <!-- Card Purpose -->
-              <p class="text-xs text-slate-400 leading-relaxed font-medium">${zone.purpose}</p>
             </div>
           `;
         });
