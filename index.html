@@ -2168,8 +2168,8 @@
             : `<p class="text-rose-400 font-bold">Ice-slurry pre-cooling, strict electrolytes.</p><p class="text-slate-400 mt-1">Max sweat capacity reached. 45 min workout cap.</p>`;
         }
 
-        document.getElementById('coaching-pacing').textContent = pacingText;
-        document.getElementById('coaching-hydration').textContent = hydrationText;
+        document.getElementById('coaching-pacing').innerHTML = pacingText;
+        document.getElementById('coaching-hydration').innerHTML = hydrationText;
 
         // Populate Recommendations Grid
         const recsGrid = document.getElementById('recommendations-grid');
