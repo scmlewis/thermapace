@@ -14,7 +14,7 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/thermapace/icon.svg",
+      "src": "/thermapace/icon-app.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
