@@ -1345,12 +1345,27 @@
       function toggleCollapsible(panel, chevron, show) {
         if (!panel) return;
         if (show) {
-          panel.classList.remove('hidden', 'collapsed');
+          // Remove hidden first so scrollHeight can be measured
+          panel.classList.remove('hidden');
+          // Force layout so scrollHeight is accurate
+          panel.offsetHeight;
+          const height = panel.scrollHeight;
+          panel.classList.remove('collapsed');
           panel.classList.add('expanded');
-          // Measure natural height
-          panel.style.maxHeight = panel.scrollHeight + 'px';
+          panel.style.maxHeight = height + 'px';
           if (chevron) chevron.style.transform = 'rotate(180deg)';
+          // After transition, remove fixed height so content can reflow
+          const onEnd = () => {
+            if (panel.classList.contains('expanded')) {
+              panel.style.maxHeight = 'none';
+            }
+            panel.removeEventListener('transitionend', onEnd);
+          };
+          panel.addEventListener('transitionend', onEnd);
         } else {
+          // Set explicit height first so transition can animate from current
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          panel.offsetHeight; // force layout
           panel.classList.remove('expanded');
           panel.classList.add('collapsed');
           panel.style.maxHeight = '0px';
@@ -3094,10 +3109,9 @@
       if (presetsToggle && presetsContainer && presetsChevron) {
         presetsContainer.classList.add('collapsible-content', 'collapsed');
         presetsContainer.style.maxHeight = '0px';
-        presetsContainer.classList.add('hidden');
         presetsToggle.addEventListener('click', () => {
-          const isHidden = presetsContainer.classList.contains('hidden') || presetsContainer.classList.contains('collapsed');
-          toggleCollapsible(presetsContainer, presetsChevron, isHidden);
+          const isCollapsed = presetsContainer.classList.contains('collapsed');
+          toggleCollapsible(presetsContainer, presetsChevron, isCollapsed);
         });
       }
 
@@ -3108,11 +3122,10 @@
       if (advancedToggle && advancedPanel && advancedChevron) {
         advancedPanel.classList.add('collapsible-content', 'collapsed');
         advancedPanel.style.maxHeight = '0px';
-        advancedPanel.classList.add('hidden');
         advancedToggle.addEventListener('click', () => {
-          const isHidden = advancedPanel.classList.contains('hidden') || advancedPanel.classList.contains('collapsed');
-          toggleCollapsible(advancedPanel, advancedChevron, isHidden);
-          advancedToggle.setAttribute('aria-expanded', isHidden);
+          const isCollapsed = advancedPanel.classList.contains('collapsed');
+          toggleCollapsible(advancedPanel, advancedChevron, isCollapsed);
+          advancedToggle.setAttribute('aria-expanded', isCollapsed);
         });
       }
 
@@ -3122,7 +3135,7 @@
       const whyChevron = whyToggle ? whyToggle.querySelector('.why-chevron') : null;
       if (whyToggle && whyPanel) {
         whyToggle.addEventListener('click', () => {
-          const isCollapsed = whyPanel.classList.contains('collapsed') || whyPanel.classList.contains('hidden');
+          const isCollapsed = whyPanel.classList.contains('collapsed');
           toggleCollapsible(whyPanel, whyChevron, isCollapsed);
           whyToggle.setAttribute('aria-expanded', isCollapsed);
         });
@@ -3134,7 +3147,7 @@
       const forecastChevron = document.querySelector('.forecast-chevron');
       if (forecastToggle && forecastPanel) {
         forecastToggle.addEventListener('click', () => {
-          const isCollapsed = forecastPanel.classList.contains('collapsed') || forecastPanel.classList.contains('hidden');
+          const isCollapsed = forecastPanel.classList.contains('collapsed');
           toggleCollapsible(forecastPanel, forecastChevron, isCollapsed);
           forecastToggle.setAttribute('aria-expanded', isCollapsed);
         });
@@ -3146,7 +3159,7 @@
       const splitsChevron = document.querySelector('.splits-chevron');
       if (splitsToggle && splitsPanel) {
         splitsToggle.addEventListener('click', () => {
-          const isCollapsed = splitsPanel.classList.contains('collapsed') || splitsPanel.classList.contains('hidden');
+          const isCollapsed = splitsPanel.classList.contains('collapsed');
           toggleCollapsible(splitsPanel, splitsChevron, isCollapsed);
           splitsToggle.setAttribute('aria-expanded', isCollapsed);
         });
