@@ -14,6 +14,12 @@
   "prefer_related_applications": false,
   "icons": [
     {
+      "src": "/thermapace/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "/thermapace/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="thermalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0891B2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="heatGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F97316;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F43F5E;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="256" fill="#0A0E1A"/>
+  
+  <!-- Main cyan circle -->
+  <circle cx="256" cy="256" r="220" fill="url(#thermalGrad)"/>
+  
+  <!-- Abstract performance gauge/meter -->
+  <g transform="translate(256, 280)">
+    <!-- Gauge arc background -->
+    <path d="M -100,-20 A 100,100 0 0,1 100,-20" 
+          stroke="white" 
+          stroke-width="12" 
+          fill="none" 
+          stroke-linecap="round"
+          opacity="0.3"/>
+    
+    <!-- Gauge fill (representing ELS score) -->
+    <path d="M -80,-15 A 80,80 0 0,1 60,-25" 
+          stroke="url(#heatGrad)" 
+          stroke-width="12" 
+          fill="none" 
+          stroke-linecap="round"/>
+    
+    <!-- Gauge needle -->
+    <line x1="0" y1="0" x2="50" y2="-60" 
+          stroke="white" 
+          stroke-width="4" 
+          stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="8" fill="white"/>
+  </g>
+  
+  <!-- Speed/motion lines -->
+  <g stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <line x1="150" y1="180" x2="100" y2="180"/>
+    <line x1="160" y1="210" x2="110" y2="210"/>
+    <line x1="155" y1="240" x2="105" y2="240"/>
+  </g>
+  
+  <!-- Thermal waves -->
+  <g stroke="#F97316" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M 370,150 Q 385,130 400,150 Q 415,170 430,150"/>
+    <path d="M 385,180 Q 400,160 415,180 Q 430,200 445,180"/>
+    <path d="M 400,210 Q 415,190 430,210 Q 445,230 460,210"/>
+  </g>
+  
+  <!-- Center icon - stylized "T" for ThermaPace -->
+  <g transform="translate(256, 160)">
+    <rect x="-30" y="-40" width="60" height="8" rx="4" fill="white"/>
+    <rect x="-4" y="-40" width="8" height="50" rx="4" fill="white"/>
+  </g>
+</svg>
