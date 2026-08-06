@@ -67,6 +67,10 @@
     .btn:hover {
       background: #22D3EE;
     }
+    .btn:focus-visible {
+      outline: 2px solid #06B6D4;
+      outline-offset: 2px;
+    }
     .stale-warning {
       margin-top: 1rem;
       font-size: 0.75rem;
@@ -88,7 +92,7 @@
     </div>
     <h1>You're Offline</h1>
     <p>ThermaPace needs an internet connection to fetch current weather data and provide accurate training recommendations.</p>
-    <button class="btn" onclick="location.reload()">Try Again</button>
+    <button class="btn" onclick="location.reload()" aria-label="Retry loading the app">Try Again</button>
     <p class="stale-warning">Last-known conditions may be shown if previously cached.</p>
   </div>
 </body>

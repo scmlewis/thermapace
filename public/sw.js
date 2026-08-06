@@ -8,9 +8,9 @@ const STATIC_ASSETS = [
 ];
 
 const CDN_ASSETS = [
-  'https://unpkg.com/lucide@latest',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap',
-  'https://cdn.jsdelivr.net/npm/d3@7'
+  'https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap',
+  'https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js'
 ];
 
 const WEATHER_CACHE = 'thermapace-weather-v1';

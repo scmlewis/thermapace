@@ -6,7 +6,7 @@
   "scope": "/thermapace/",
   "display": "standalone",
   "background_color": "#0A0E1A",
-  "theme_color": "#06B6D4",
+  "theme_color": "#0A0E1A",
   "orientation": "any",
   "categories": ["fitness", "health", "weather", "sports", "utilities"],
   "lang": "en-US",
@@ -26,13 +26,5 @@
       "purpose": "any maskable"
     }
   ],
-  "screenshots": [
-    {
-      "src": "https://scmlewis.github.io/thermapace/",
-      "sizes": "1280x800",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "ThermaPace VDOT — Main Dashboard"
-    }
-  ]
+  "screenshots": []
 }
