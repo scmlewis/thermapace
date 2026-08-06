@@ -301,6 +301,82 @@
       font-family: 'Inter', sans-serif;
     }
 
+    /* === Micro-interaction Transitions === */
+
+    /* Button selection transitions — smooth bg/color/border/shadow on state change */
+    #distance-presets button,
+    #heat-tolerance-group button,
+    #weather-presets button {
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 100ms ease;
+    }
+
+    /* Floating nav button active transition */
+    #floating-bottom-nav button {
+      transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 100ms ease;
+    }
+
+    /* Collapsible content — smooth height open/close */
+    .collapsible-content {
+      overflow: hidden;
+      transition: max-height 250ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
+    }
+    .collapsible-content.collapsed {
+      max-height: 0 !important;
+      opacity: 0;
+    }
+    .collapsible-content.expanded {
+      opacity: 1;
+    }
+
+    /* Chevron rotation on expand/collapse */
+    .chevron-icon {
+      transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Staggered card entrance */
+    @keyframes cardSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .stagger-card {
+      animation: cardSlideUp 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* ELS progress bar shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .progress-shimmer {
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    /* Copy button success feedback */
+    @keyframes copyPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .copy-success {
+      animation: copyPop 300ms ease-out;
+    }
+
+    /* Reset button spin */
+    @keyframes resetSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    .reset-spin {
+      animation: resetSpin 400ms ease-out;
+    }
+
     /* iPhone notch safe-area insets */
     body {
       padding-top: env(safe-area-inset-top);
@@ -787,7 +863,7 @@
             </div>
 
             <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden shadow-inner border border-slate-800/50">
-              <div id="advisory-progress-bar" class="bg-gradient-to-r from-emerald-500 to-brand-accent h-full rounded-full transition-all duration-350" style="width: 0%"></div>
+              <div id="advisory-progress-bar" class="bg-gradient-to-r from-emerald-500 via-brand-accent to-emerald-500 h-full rounded-full transition-all duration-300 progress-shimmer" style="width: 0%"></div>
             </div>
             
             <div class="flex justify-between text-xs font-bold text-slate-400 mt-2 font-mono">
@@ -1258,6 +1334,31 @@
           });
         }
         recalculate();
+      }
+
+      // Collapsible animation helper — smooth height open/close
+      function toggleCollapsible(panel, chevron, show) {
+        if (!panel) return;
+        if (show) {
+          panel.classList.remove('hidden', 'collapsed');
+          panel.classList.add('expanded');
+          // Measure natural height
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          if (chevron) chevron.style.transform = 'rotate(180deg)';
+        } else {
+          panel.classList.remove('expanded');
+          panel.classList.add('collapsed');
+          panel.style.maxHeight = '0px';
+          if (chevron) chevron.style.transform = 'rotate(0deg)';
+          // After transition, hide for real
+          const onEnd = () => {
+            if (panel.classList.contains('collapsed')) {
+              panel.classList.add('hidden');
+            }
+            panel.removeEventListener('transitionend', onEnd);
+          };
+          panel.addEventListener('transitionend', onEnd);
+        }
       }
 
       // LocalStorage Persistence Helpers
@@ -2017,12 +2118,12 @@
         const recsGrid = document.getElementById('recommendations-grid');
         if (recsGrid) {
           let recsHtml = '';
-          TRAINING_TYPES.forEach(type => {
+          TRAINING_TYPES.forEach((type, index) => {
             const rec = getRecommendation(els, type.id);
             const conf = getConfidence(els, type.id);
             const recConfig = RECOMMENDATIONS[rec];
             recsHtml += `
-              <div class="flex flex-col items-center text-center p-3 rounded-xl border ${recConfig.bgClass} transition-all duration-200">
+              <div class="stagger-card flex flex-col items-center text-center p-3 rounded-xl border ${recConfig.bgClass} transition-all duration-200" style="animation-delay: ${index * 60}ms">
                 <i data-lucide="${type.icon}" class="w-5 h-5 mb-1.5 opacity-80"></i>
                 <span class="text-xs font-black uppercase tracking-wide">${type.name}</span>
                 <span class="text-xs font-bold mt-1">${recConfig.label}</span>
@@ -2499,7 +2600,16 @@
       });
 
       // Reset All button
-      document.getElementById('reset-all-btn').addEventListener('click', resetAllInputs);
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        // Spin the icon
+        const icon = document.querySelector('#reset-all-btn i');
+        if (icon) {
+          icon.classList.remove('reset-spin');
+          void icon.offsetWidth;
+          icon.classList.add('reset-spin');
+        }
+        resetAllInputs();
+      });
 
       // Event Listeners setup
       // UI Highlighting Helpers for Presets
@@ -2977,9 +3087,12 @@
       const presetsContainer = document.getElementById('weather-presets');
       const presetsChevron = document.getElementById('weather-presets-chevron');
       if (presetsToggle && presetsContainer && presetsChevron) {
+        presetsContainer.classList.add('collapsible-content', 'collapsed');
+        presetsContainer.style.maxHeight = '0px';
+        presetsContainer.classList.add('hidden');
         presetsToggle.addEventListener('click', () => {
-          const isHidden = presetsContainer.classList.toggle('hidden');
-          presetsChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+          const isHidden = presetsContainer.classList.contains('hidden') || presetsContainer.classList.contains('collapsed');
+          toggleCollapsible(presetsContainer, presetsChevron, isHidden);
         });
       }
 
@@ -2988,10 +3101,13 @@
       const advancedPanel = document.getElementById('advanced-weather-panel');
       const advancedChevron = document.getElementById('advanced-weather-chevron');
       if (advancedToggle && advancedPanel && advancedChevron) {
+        advancedPanel.classList.add('collapsible-content', 'collapsed');
+        advancedPanel.style.maxHeight = '0px';
+        advancedPanel.classList.add('hidden');
         advancedToggle.addEventListener('click', () => {
-          const isHidden = advancedPanel.classList.toggle('hidden');
-          advancedChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
-          advancedToggle.setAttribute('aria-expanded', !isHidden);
+          const isHidden = advancedPanel.classList.contains('hidden') || advancedPanel.classList.contains('collapsed');
+          toggleCollapsible(advancedPanel, advancedChevron, isHidden);
+          advancedToggle.setAttribute('aria-expanded', isHidden);
         });
       }
 
@@ -3018,11 +3134,13 @@
 
         navigator.clipboard.writeText(shareText).then(() => {
           const btn = document.getElementById('copy-clipboard-btn');
+          btn.classList.add('copy-success');
           const originalHTML = btn.innerHTML;
           btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i><span class="text-emerald-600">Copied!</span>`;
           lucide.createIcons();
           setTimeout(() => {
             btn.innerHTML = originalHTML;
+            btn.classList.remove('copy-success');
             lucide.createIcons();
           }, 2000);
         }).catch(err => {
