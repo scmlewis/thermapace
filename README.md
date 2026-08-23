@@ -23,6 +23,12 @@
 
 ---
 
+---
+
+## Why this exists
+
+Most pace calculators pretend weather doesn't exist. ThermaPace takes today's heat, humidity and temperature and tells you how much to slow down — turning a generic VDOT number into a training decision you'd actually make before a run.
+
 ## What It Does
 
 ThermaPace answers one question: **"Given today's environmental conditions, what should I do differently during today's run?"**
@@ -177,3 +183,6 @@ The Environmental Load Score is a humidity-dominant model inspired by **WBGT (We
 ## License
 
 Apache 2.0
+---
+
+If this saved you time or gave you an idea, a ⭐ on the repo is appreciated — it helps others find it.
