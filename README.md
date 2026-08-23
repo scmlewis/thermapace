@@ -29,14 +29,6 @@
 
 Most pace calculators pretend weather doesn't exist. ThermaPace takes today's heat, humidity and temperature and tells you how much to slow down — turning a generic VDOT number into a training decision you'd actually make before a run.
 
-## What It Does
-
-ThermaPace answers one question: **"Given today's environmental conditions, what should I do differently during today's run?"**
-
-It calculates precise training paces using the **Jack Daniels VDOT system** and adjusts them via a WBGT-inspired **Environmental Load Score** that models how temperature, humidity, wind, and solar radiation affect thermoregulation during exercise.
-
-Built for runners who train and race in varying climates — from cool morning intervals to sweltering afternoon long runs.
-
 ## Features
 
 ### Environmental Load Score (ELS)
@@ -154,6 +146,14 @@ thermapace/
 ├── vite.config.ts
 └── tsconfig.json
 ```
+
+## What It Does
+
+ThermaPace answers one question: **"Given today's environmental conditions, what should I do differently during today's run?"**
+
+It calculates precise training paces using the **Jack Daniels VDOT system** and adjusts them via a WBGT-inspired **Environmental Load Score** that models how temperature, humidity, wind, and solar radiation affect thermoregulation during exercise.
+
+Built for runners who train and race in varying climates — from cool morning intervals to sweltering afternoon long runs.
 
 ## Core Engine
 
