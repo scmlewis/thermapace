@@ -1270,7 +1270,18 @@
   </div>
 
   <!-- DYNAMIC CORE MODULES (Vanilla JS Architecture) -->
-  <script>
+  <script type="module">
+    // Shared, unit-tested logic lives in src/ (single source of truth; tests import the same files).
+    import {
+      calculateEnvironmentalLoad, TRAINING_TYPES, getRecommendation, getConfidence,
+      getDistancePaceMultiplier, generateActions, getVO2Cost, getDropFactor,
+      getEquivTimeForVDOT, calculateVDOT, getEasyPaceSecPerKm, getVelocityFromVO2
+    } from './src/engine.js';
+    import {
+      getAQICategory, getAQIHealthNote, getRunnerLevel, paceToMileFormattedString,
+      formatPaceNoUnit, durationToFormattedTime
+    } from './src/format.js';
+
     document.addEventListener('DOMContentLoaded', () => {
       // Initialize Lucide Icons
       lucide.createIcons();
@@ -1466,26 +1477,6 @@
         return false;
       }
 
-      function getAQICategory(aqi) {
-        if (aqi === null || aqi === undefined) return { category: 'AQI unavailable', color: 'text-slate-400' };
-        if (aqi <= 50) return { category: 'Good', color: 'text-emerald-400' };
-        if (aqi <= 100) return { category: 'Moderate', color: 'text-yellow-400' };
-        if (aqi <= 150) return { category: 'Unhealthy for Sensitive', color: 'text-orange-400' };
-        if (aqi <= 200) return { category: 'Unhealthy', color: 'text-red-400' };
-        if (aqi <= 300) return { category: 'Very Unhealthy', color: 'text-purple-400' };
-        return { category: 'Hazardous', color: 'text-rose-500' };
-      }
-
-      function getAQIHealthNote(aqi) {
-        if (aqi === null || aqi === undefined) return '';
-        if (aqi <= 50) return 'Safe for all training';
-        if (aqi <= 100) return 'Generally safe';
-        if (aqi <= 150) return 'Sensitive groups caution';
-        if (aqi <= 200) return 'Reduce intensity';
-        if (aqi <= 300) return 'Avoid outdoor training';
-        return 'Stay indoors';
-      }
-
       function updateAQIDisplay() {
         const aqiVal = document.getElementById('aqi-val');
         const aqiLabel = document.getElementById('aqi-label');
@@ -1512,182 +1503,6 @@
 
       // VDOT Core Mathematical Equations
       // VO2 Cost = -4.60 + 0.182258 * v + 0.000104 * v^2
-      function getVO2Cost(v) {
-        return -4.60 + 0.182258 * v + 0.000104 * v * v;
-      }
-
-      // Drop Factor g = 0.2989558 * e^(-0.1932605 * t) + 0.1894393 * e^(-0.012778 * t) + 0.8
-      function getDropFactor(t) {
-        return 0.2989558 * Math.exp(-0.1932605 * t) + 0.1894393 * Math.exp(-0.012778 * t) + 0.8;
-      }
-
-      // Reverse VDOT to speed (velocity in m/min)
-      // Solve: 0.000104 * v^2 + 0.182258 * v - (4.60 + VO2) = 0
-      function getVelocityFromVO2(vo2) {
-        const a = 0.000104;
-        const b = 0.182258;
-        const c = -(4.60 + vo2);
-        const discriminant = b * b - 4 * a * c;
-        if (discriminant < 0) return 0;
-        return (-b + Math.sqrt(discriminant)) / (2 * a);
-      }
-
-      // Dynamic Binary Search for Equivalent Times given VDOT
-      function getEquivTimeForVDOT(vdot, distanceMeters) {
-        let tMin = 0.5; // 30s minimum
-        let tMax = 600.0; // 10h maximum
-        
-        for (let i = 0; i < 25; i++) {
-          const t = (tMin + tMax) / 2;
-          const v = distanceMeters / t;
-          const vo2 = getVO2Cost(v);
-          const g = getDropFactor(t);
-          const computedVDOT = vo2 / g;
-          
-          if (computedVDOT > vdot) {
-            tMin = t; // too fast, needs longer time
-          } else {
-            tMax = t; // too slow, needs shorter time
-          }
-        }
-        return (tMin + tMax) / 2;
-      }
-
-      // Environmental Load Calculator
-      // Computes a 0-100 score from environmental factors.
-      // Each factor has a bounded contribution. Wind cools (subtracts).
-      // ── Duplicated in src/engine.js for testing ── keep both in sync ──
-      //
-      // ENVIRONMENTAL LOAD SCORE (ELS) — 0 to 100
-      //
-      // Methodology: humidity-dominant model inspired by WBGT (Wet Bulb Globe
-      // Temperature), the international standard for athletic heat stress used
-      // by OSHA, NCAA, ACSM, and World Athletics.  WBGT weights humidity at
-      // 70%, solar+wind at ~20%, and dry-bulb temperature at ~10%.  We adapt
-      // these proportions for a running decision engine that needs finer
-      // granularity than a simple safety flag.
-      //
-      // Components:
-      //   Humidity  0-50   Dew-point driven — the dominant factor in how
-      //                     effectively the body can cool itself via sweating.
-      //   Heat      0-30   Air temperature contribution — important but
-      //                     secondary to humidity's effect on evaporative cooling.
-      //   Solar     0-10   Clear-sky radiation load — modified by cloud cover.
-      //                     Matters most when it's already hot and humid.
-      //   Wind      0-10   Cooling benefit (subtracted) — convective heat
-      //                     loss.  Real but with diminishing returns.
-      //
-      // Category thresholds are calibrated against WBGT research on marathon
-      // performance (Ely et al. 2007) and ACSM activity-restriction flags.
-      //
-      function calculateEnvironmentalLoad(tempC, rh, windSpeedKmh, cloudCover) {
-        // Dew point (Magnus-Tetens)
-        const gamma = (17.625 * tempC) / (243.04 + tempC) + Math.log(rh / 100);
-        const t_dp = (243.04 * gamma) / (17.625 - gamma);
-
-        // ── Humidity Score (0-50): dew-point contribution ──
-        // Dew point is an absolute measure of moisture in the air.
-        // Higher dew point → harder for sweat to evaporate → more strain.
-        // This is the dominant factor because evaporative cooling is the
-        // body's primary heat-dissipation mechanism during exercise.
-        let humidity = 0;
-        if (t_dp <= 10) {
-          humidity = 0;
-        } else if (t_dp <= 15) {
-          humidity = (t_dp - 10) * 2.0;        // 0-10
-        } else if (t_dp <= 20) {
-          humidity = 10 + (t_dp - 15) * 4.0;   // 10-30
-        } else if (t_dp <= 25) {
-          humidity = 30 + (t_dp - 20) * 3.0;   // 30-45
-        } else {
-          humidity = 45 + Math.min(5, (t_dp - 25) * 1.0); // 45-50
-        }
-        humidity = Math.min(50, Math.max(0, humidity));
-
-        // ── Heat Score (0-30): air temperature contribution ──
-        // Non-linear: impact accelerates above 25°C where thermoregulatory
-        // strain increases sharply.
-        let heat = 0;
-        if (tempC <= 10) {
-          heat = 0;
-        } else if (tempC <= 20) {
-          heat = (tempC - 10) * 0.5;          // 0-5
-        } else if (tempC <= 25) {
-          heat = 5 + (tempC - 20) * 1.0;      // 5-10
-        } else if (tempC <= 30) {
-          heat = 10 + (tempC - 25) * 2.0;     // 10-20
-        } else if (tempC <= 35) {
-          heat = 20 + (tempC - 30) * 2.0;     // 20-30
-        } else {
-          heat = 30;
-        }
-        heat = Math.min(30, Math.max(0, heat));
-
-        // ── Solar Load (0-10): clear-sky radiation ──
-        // Direct sunlight adds radiant heat.  Cloud cover reduces this.
-        // In WBGT this is part of the globe temperature (Tg) at 20% weight.
-        const cloud = cloudCover != null ? cloudCover : 50;
-        const solar = Math.round(((100 - cloud) / 100) * 10);
-
-        // ── Wind Benefit (0-10): convective cooling (subtracted) ──
-        // Wind accelerates heat loss from the skin.  Effect plateaus at
-        // higher speeds.  In WBGT this is also part of the globe temperature.
-        const wind = Math.min(10, Math.max(0, (windSpeedKmh || 0) * 0.5));
-
-        // ── Total ELS ──
-        const els = Math.round(Math.max(0, Math.min(100, humidity + heat + solar - wind)));
-
-        // ── Category ──
-        // Thresholds calibrated against WBGT research on marathon performance
-        // (Ely et al. 2007) and ACSM/NATA activity-restriction flags:
-        //   WBGT <18°C ≈ ELS 0-20   →  Ideal (no restrictions)
-        //   WBGT 18-23°C ≈ ELS 20-40 →  Warm (monitor, minor adjustments)
-        //   WBGT 23-28°C ≈ ELS 40-60 →  Demandable (pace reduction needed)
-        //   WBGT 28-32°C ≈ ELS 60-80 →  High Stress (significant modification)
-        //   WBGT >32°C ≈ ELS 80-100  →  Extreme (avoid intense training)
-        let category, color;
-        if (els <= 20)       { category = "Ideal";       color = "emerald"; }
-        else if (els <= 40)  { category = "Warm";        color = "cyan"; }
-        else if (els <= 60)  { category = "Demanding";   color = "amber"; }
-        else if (els <= 80)  { category = "High Stress"; color = "orange"; }
-        else                 { category = "Extreme";     color = "rose"; }
-
-        // Pace multiplier derived from ELS (for backwards compatibility)
-        let m_pace = 1.0;
-        if (els <= 20) {
-          m_pace = 1.0;
-        } else if (els <= 40) {
-          m_pace = 1.0 + 0.001 * (els - 20);
-        } else if (els <= 60) {
-          m_pace = 1.02 + 0.0025 * (els - 40);
-        } else if (els <= 80) {
-          m_pace = 1.07 + 0.004 * (els - 60);
-        } else {
-          m_pace = 1.15 + 0.005 * (els - 80);
-        }
-
-        return {
-          els,
-          category,
-          color,
-          t_dp,
-          heat: Math.round(heat),
-          humidity: Math.round(humidity),
-          wind: Math.round(wind),
-          solar,
-          m_pace
-        };
-      }
-
-      // Decision Engine — training-type-specific recommendations
-      const TRAINING_TYPES = [
-        { id: 'easy',      name: 'Easy Run',           sensitivity: 0.6, maxELS: 85, icon: 'heart' },
-        { id: 'long',      name: 'Long Run',           sensitivity: 0.8, maxELS: 75, icon: 'route' },
-        { id: 'marathon',  name: 'Marathon Pace',      sensitivity: 0.9, maxELS: 65, icon: 'timer' },
-        { id: 'threshold', name: 'Threshold Workout',  sensitivity: 1.0, maxELS: 55, icon: 'zap' },
-        { id: 'intervals', name: 'Interval Training',  sensitivity: 1.2, maxELS: 45, icon: 'flame' }
-      ];
-
       const RECOMMENDATIONS = {
         recommended: { label: 'Recommended', color: 'emerald', bgClass: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' },
         acceptable:  { label: 'Acceptable',  color: 'cyan',    bgClass: 'bg-brand-accent/10 border-brand-accent/30 text-brand-accent' },
@@ -1695,135 +1510,6 @@
         avoid:       { label: 'Avoid Today',  color: 'rose',    bgClass: 'bg-rose-500/10 border-rose-500/30 text-rose-400' }
       };
 
-      // ── Duplicated in src/engine.js for testing (engine.js takes heatTolerance as 3rd param) ──
-      function getRecommendation(els, trainingType) {
-        const config = TRAINING_TYPES.find(t => t.id === trainingType);
-        if (!config) return 'acceptable';
-        // Adjust threshold based on heat tolerance
-        const tolShift = state.heatTolerance === 'low' ? -8 : state.heatTolerance === 'high' ? 8 : 0;
-        const adjustedMax = config.maxELS + tolShift;
-        if (els <= adjustedMax * 0.55) return 'recommended';
-        if (els <= adjustedMax * 0.75) return 'acceptable';
-        if (els <= adjustedMax) return 'modify';
-        return 'avoid';
-      }
-
-      // ── Duplicated in src/engine.js for testing ──
-      function getConfidence(els, trainingType) {
-        const config = TRAINING_TYPES.find(t => t.id === trainingType);
-        if (!config) return 70;
-        const max = config.maxELS;
-        const ratio = els / max;
-        const boundaries = [0, 0.55, 0.75, 1.0];
-        let minDist = 1;
-        for (const b of boundaries) {
-          minDist = Math.min(minDist, Math.abs(ratio - b));
-        }
-        return Math.min(95, Math.round(55 + minDist * 80));
-      }
-
-      // ── Duplicated in src/engine.js for testing ── keep both in sync ──
-      function getDistancePaceMultiplier(m_pace, distanceMeters) {
-        const anchors = [
-          { d: 5000, w: 0.5 },
-          { d: 10000, w: 0.7 },
-          { d: 21097.5, w: 0.9 },
-          { d: 42195, w: 1.15 }
-        ];
-        let weight;
-        if (distanceMeters <= anchors[0].d) {
-          weight = anchors[0].w;
-        } else if (distanceMeters >= anchors[anchors.length - 1].d) {
-          weight = anchors[anchors.length - 1].w;
-        } else {
-          for (let i = 1; i < anchors.length; i++) {
-            const a = anchors[i - 1];
-            const b = anchors[i];
-            if (distanceMeters <= b.d) {
-              const t = (distanceMeters - a.d) / (b.d - a.d);
-              weight = a.w + t * (b.w - a.w);
-              break;
-            }
-          }
-        }
-        return Math.round((1 + (m_pace - 1) * weight) * 10000) / 10000;
-      }
-
-      function generateActions(els, m_pace, trainingType, recommendation) {
-        const actions = [];
-        const conversion = state.unit === 'metric' ? 1.0 : 1.609344;
-        const unit = state.unit === 'metric' ? 'sec/km' : 'sec/mi';
-
-        if (recommendation === 'modify') {
-          const shift = Math.round((m_pace - 1) * 300 * conversion);
-          actions.push({ text: `Slow your ${trainingType} pace by +${shift} ${unit}`, type: 'pace' });
-        }
-        if (recommendation === 'avoid') {
-          actions.push({ text: `Swap ${trainingType} to an Easy Run today. Resume tomorrow if conditions improve.`, type: 'swap' });
-        }
-        if (els > 30) {
-          actions.push({ text: 'Increase fluid intake by 500ml during run', type: 'hydration' });
-        }
-        if (els > 50) {
-          actions.push({ text: 'Run early morning or late evening when temperatures drop', type: 'timing' });
-        }
-        if (els > 65) {
-          actions.push({ text: 'Cap workout at 45 minutes maximum', type: 'duration' });
-        }
-        return actions;
-      }
-
-      // Runner Levels classifications based on VDOT score
-      function getRunnerLevel(vdot) {
-        if (vdot < 35) return { name: "Beginner", desc: "Building general conditioning and aerobic foundations." };
-        if (vdot < 45) return { name: "Intermediate / Recreational", desc: "Healthy fitness profile, participating in regional races." };
-        if (vdot < 55) return { name: "Advanced Local Racer", desc: "High cardiovascular fitness. Highly structured training profiles." };
-        if (vdot < 65) return { name: "Regional Class Competitor", desc: "Substantial training logs, competitive age group racer." };
-        if (vdot < 75) return { name: "National / Elite Candidate", desc: "Exceptional aerobic capacities. Competing on regional & national podiums." };
-        return { name: "International Elite / Olympic Tier", desc: "World-class physiology, extreme running economy efficiency." };
-      }
-
-      // Pace conversion formatting helpers
-      function paceToMileFormattedString(secPerKm) {
-        if (isNaN(secPerKm) || !isFinite(secPerKm) || secPerKm <= 0) return "--:--";
-        const secPerMile = secPerKm * 1.609344;
-        let min = Math.floor(secPerMile / 60);
-        let sec = Math.round(secPerMile % 60);
-        if (sec === 60) { sec = 0; min++; }
-        return `${min}:${sec.toString().padStart(2, '0')} /mi`;
-      }
-
-      function formatPaceNoUnit(secPerKm, targetUnit) {
-        if (isNaN(secPerKm) || !isFinite(secPerKm) || secPerKm <= 0) return "--:--";
-        if (targetUnit === 'metric') {
-          let min = Math.floor(secPerKm / 60);
-          let sec = Math.round(secPerKm % 60);
-          if (sec === 60) { sec = 0; min++; }
-          return `${min}:${sec.toString().padStart(2, '0')}`;
-        } else {
-          const secPerMile = secPerKm * 1.609344;
-          let min = Math.floor(secPerMile / 60);
-          let sec = Math.round(secPerMile % 60);
-          if (sec === 60) { sec = 0; min++; }
-          return `${min}:${sec.toString().padStart(2, '0')}`;
-        }
-      }
-
-      function durationToFormattedTime(totalSeconds) {
-        if (isNaN(totalSeconds) || !isFinite(totalSeconds) || totalSeconds <= 0) return "--:--";
-        const hours = Math.floor(totalSeconds / 3600);
-        const remSecs = totalSeconds % 3600;
-        let minutes = Math.floor(remSecs / 60);
-        let seconds = Math.round(remSecs % 60);
-        if (seconds === 60) { seconds = 0; minutes++; }
-        
-        if (hours > 0) {
-          return `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-        }
-        return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-      }
-
-      // Respect the OS "reduce motion" setting for JS-driven animations
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       // Animated number count-up helper (cancelable per element + reduced-motion aware)
@@ -2050,7 +1736,7 @@
 
       // Phase 1 — weather & advice rendering. Runs on every recalc, even without a
       // race time, because every Coach-tab readout depends only on ELS + heat tolerance.
-      function renderWeatherAndAdvice(weather, t_dp, m_pace, els, elsCategory, elsColor, tempC, rh, hasPerformance) {
+      function renderWeatherAndAdvice(weather, t_dp, m_pace, els, elsCategory, elsColor, tempC, rh, hasPerformance, easyPaceSecPerKm) {
         // Dew Point display with animation
         const dewEl = document.getElementById('dew-point-val');
         const dewTarget = t_dp;
@@ -2177,7 +1863,7 @@
         if (recsGrid) {
           let recsHtml = '';
           TRAINING_TYPES.forEach((type, index) => {
-            const rec = getRecommendation(els, type.id);
+            const rec = getRecommendation(els, type.id, state.heatTolerance);
             const conf = getConfidence(els, type.id);
             const recConfig = RECOMMENDATIONS[rec];
             recsHtml += `
@@ -2194,8 +1880,8 @@
         }
 
         // Populate Action Cards
-        const primaryRec = getRecommendation(els, 'easy');
-        const actions = generateActions(els, m_pace, 'your workout', primaryRec);
+        const primaryRec = getRecommendation(els, 'easy', state.heatTolerance);
+        const actions = generateActions(els, m_pace, 'your workout', primaryRec, easyPaceSecPerKm, state.unit);
         const actionsContainer = document.getElementById('actions-container');
         const actionsList = document.getElementById('actions-list');
         if (actionsContainer && actionsList && actions.length > 0) {
@@ -2353,7 +2039,9 @@
         const elsColor = weather.color;
 
         const hasPerformance = distance > 0 && totalSeconds > 0;
-        renderWeatherAndAdvice(weather, t_dp, m_pace, els, elsCategory, elsColor, tempC, rh, hasPerformance);
+        // Easy-zone pace (needs a race time) scales the advice; null when unknown.
+        const easyPaceSecPerKm = hasPerformance ? getEasyPaceSecPerKm(calculateVDOT(distance, totalMinutes)) : null;
+        renderWeatherAndAdvice(weather, t_dp, m_pace, els, elsCategory, elsColor, tempC, rh, hasPerformance, easyPaceSecPerKm);
 
         // Phase 2 — performance outputs. Requires a valid race time.
         if (!hasPerformance) {

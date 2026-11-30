@@ -4,17 +4,19 @@ import {
   getRecommendation,
   getConfidence,
   getDistancePaceMultiplier,
+  getEasyPaceSecPerKm,
+  calculateVDOT,
   TRAINING_TYPES
 } from '../src/engine.js';
 
 // Integration tests: full pipeline from environmental conditions to final recommendation
 
+// Uses the same VDOT → easy-pace → weather-penalty chain as the app.
 function computePaceForVDOT(vdot, distanceMeters, tempC, rh, windSpeedKmh, cloudCover) {
   const elsResult = calculateEnvironmentalLoad(tempC, rh, windSpeedKmh, cloudCover);
   const m_pace = elsResult.m_pace;
   const distMultiplier = getDistancePaceMultiplier(m_pace, distanceMeters);
-  // Base pace from VDOT (seconds per km) — simplified approximation
-  const basePace = 300; // placeholder: real calculation would use getEquivTimeForVDOT
+  const basePace = getEasyPaceSecPerKm(vdot);
   return {
     els: elsResult.els,
     category: elsResult.category,
@@ -23,6 +25,26 @@ function computePaceForVDOT(vdot, distanceMeters, tempC, rh, windSpeedKmh, cloud
     adjustedPace: basePace * distMultiplier
   };
 }
+
+describe('VDOT → easy pace chain', () => {
+  it('a faster runner has a faster easy pace', () => {
+    const slow = getEasyPaceSecPerKm(40);
+    const fast = getEasyPaceSecPerKm(60);
+    expect(fast).toBeLessThan(slow);
+  });
+
+  it('calculateVDOT of a 20:00 5K is in the expected Daniels range (~49-50)', () => {
+    const vdot = calculateVDOT(5000, 20);
+    expect(vdot).toBeGreaterThan(48.5);
+    expect(vdot).toBeLessThan(50.5);
+  });
+
+  it('adjusted pace is slower than base pace in heat', () => {
+    const r = computePaceForVDOT(50, 10000, 32, 70, 0, 20);
+    expect(r.adjustedPace).toBeGreaterThan(getEasyPaceSecPerKm(50));
+  });
+});
+
 
 describe('Full Pipeline: Environmental → Recommendation', () => {
   it('cool conditions yield recommended for easy runs', () => {

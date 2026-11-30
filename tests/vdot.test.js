@@ -1,44 +1,5 @@
 import { describe, it, expect } from 'vitest';
-
-// VDOT helper functions extracted from index.html for unit testing
-// These implement Jack Daniels' VDOT physiology model
-
-function getVO2Cost(v) {
-  return -4.60 + 0.182258 * v + 0.000104 * v * v;
-}
-
-function getDropFactor(t) {
-  return 0.2989558 * Math.exp(-0.1932605 * t) + 0.1894393 * Math.exp(-0.012778 * t) + 0.8;
-}
-
-function getVelocityFromVO2(vo2) {
-  const a = 0.000104;
-  const b = 0.182258;
-  const c = -(4.60 + vo2);
-  const discriminant = b * b - 4 * a * c;
-  if (discriminant < 0) return 0;
-  return (-b + Math.sqrt(discriminant)) / (2 * a);
-}
-
-function getEquivTimeForVDOT(vdot, distanceMeters) {
-  let tMin = 0.5;
-  let tMax = 600.0;
-
-  for (let i = 0; i < 25; i++) {
-    const t = (tMin + tMax) / 2;
-    const v = distanceMeters / t;
-    const vo2 = getVO2Cost(v);
-    const g = getDropFactor(t);
-    const computedVDOT = vo2 / g;
-
-    if (computedVDOT > vdot) {
-      tMin = t;
-    } else {
-      tMax = t;
-    }
-  }
-  return (tMin + tMax) / 2;
-}
+import { getVO2Cost, getDropFactor, getVelocityFromVO2, getEquivTimeForVDOT } from '../src/engine.js';
 
 describe('getVO2Cost', () => {
   it('returns negative VO2 for zero velocity', () => {

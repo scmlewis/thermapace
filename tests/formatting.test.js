@@ -1,45 +1,5 @@
 import { describe, it, expect } from 'vitest';
-
-// Pace and duration formatting functions extracted from index.html
-
-function paceToMileFormattedString(secPerKm) {
-  if (isNaN(secPerKm) || !isFinite(secPerKm) || secPerKm <= 0) return '--:--';
-  const secPerMile = secPerKm * 1.609344;
-  let min = Math.floor(secPerMile / 60);
-  let sec = Math.round(secPerMile % 60);
-  if (sec === 60) { sec = 0; min++; }
-  return `${min}:${sec.toString().padStart(2, '0')} /mi`;
-}
-
-function formatPaceNoUnit(secPerKm, targetUnit) {
-  if (isNaN(secPerKm) || !isFinite(secPerKm) || secPerKm <= 0) return '--:--';
-  if (targetUnit === 'metric') {
-    let min = Math.floor(secPerKm / 60);
-    let sec = Math.round(secPerKm % 60);
-    if (sec === 60) { sec = 0; min++; }
-    return `${min}:${sec.toString().padStart(2, '0')}`;
-  } else {
-    const secPerMile = secPerKm * 1.609344;
-    let min = Math.floor(secPerMile / 60);
-    let sec = Math.round(secPerMile % 60);
-    if (sec === 60) { sec = 0; min++; }
-    return `${min}:${sec.toString().padStart(2, '0')}`;
-  }
-}
-
-function durationToFormattedTime(totalSeconds) {
-  if (isNaN(totalSeconds) || !isFinite(totalSeconds) || totalSeconds <= 0) return '--:--';
-  const hours = Math.floor(totalSeconds / 3600);
-  const remSecs = totalSeconds % 3600;
-  let minutes = Math.floor(remSecs / 60);
-  let seconds = Math.round(remSecs % 60);
-  if (seconds === 60) { seconds = 0; minutes++; }
-
-  if (hours > 0) {
-    return `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-  }
-  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-}
+import { paceToMileFormattedString, formatPaceNoUnit, durationToFormattedTime } from '../src/format.js';
 
 describe('paceToMileFormattedString', () => {
   it('returns --:-- for NaN', () => {

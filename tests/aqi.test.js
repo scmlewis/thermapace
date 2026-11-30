@@ -1,35 +1,13 @@
 import { describe, it, expect } from 'vitest';
-
-// AQI functions extracted from index.html for unit testing
-// These mirror the inline implementations in the app
-
-function getAQICategory(aqi) {
-  if (aqi === null || aqi === undefined) return { category: 'AQI unavailable', color: 'text-slate-500' };
-  if (aqi <= 50) return { category: 'Good', color: 'text-emerald-400' };
-  if (aqi <= 100) return { category: 'Moderate', color: 'text-yellow-400' };
-  if (aqi <= 150) return { category: 'Unhealthy for Sensitive', color: 'text-orange-400' };
-  if (aqi <= 200) return { category: 'Unhealthy', color: 'text-red-400' };
-  if (aqi <= 300) return { category: 'Very Unhealthy', color: 'text-purple-400' };
-  return { category: 'Hazardous', color: 'text-rose-500' };
-}
-
-function getAQIHealthNote(aqi) {
-  if (aqi === null || aqi === undefined) return '';
-  if (aqi <= 50) return 'Safe for all training';
-  if (aqi <= 100) return 'Generally safe';
-  if (aqi <= 150) return 'Sensitive groups caution';
-  if (aqi <= 200) return 'Reduce intensity';
-  if (aqi <= 300) return 'Avoid outdoor training';
-  return 'Stay indoors';
-}
+import { getAQICategory, getAQIHealthNote } from '../src/format.js';
 
 describe('getAQICategory', () => {
   it('returns unavailable for null', () => {
-    expect(getAQICategory(null)).toEqual({ category: 'AQI unavailable', color: 'text-slate-500' });
+    expect(getAQICategory(null)).toEqual({ category: 'AQI unavailable', color: 'text-slate-400' });
   });
 
   it('returns unavailable for undefined', () => {
-    expect(getAQICategory(undefined)).toEqual({ category: 'AQI unavailable', color: 'text-slate-500' });
+    expect(getAQICategory(undefined)).toEqual({ category: 'AQI unavailable', color: 'text-slate-400' });
   });
 
   it('returns Good for AQI 0', () => {

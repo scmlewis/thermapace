@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thermapace-v2-cache-v1';
+const CACHE_NAME = 'thermapace-v2-cache-v2';
 const STATIC_ASSETS = [
   '/thermapace/',
   '/thermapace/index.html',
@@ -58,9 +58,33 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // App shell (navigations and HTML): network-first, so a new deploy reaches
+  // returning users on the next load instead of being pinned to a stale index.html.
+  if (url.origin === self.location.origin &&
+      (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/thermapace/')) {
+    event.respondWith(networkFirstNavigation(request));
+    return;
+  }
+
   // Static assets: cache-first
   event.respondWith(cacheFirst(request));
 });
+
+async function networkFirstNavigation(request) {
+  try {
+    const response = await fetch(request);
+    if (response.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch (e) {
+    const cached = (await caches.match(request)) || (await caches.match('/thermapace/index.html'));
+    if (cached) return cached;
+    const offline = await caches.match('/thermapace/offline.html');
+    return offline || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+  }
+}
 
 async function cacheFirst(request) {
   const cached = await caches.match(request);
