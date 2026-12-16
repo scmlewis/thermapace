@@ -1,0 +1,90 @@
+// Tree-shaken Lucide icon registry — zero external CDN runtime dependency.
+import {
+  createIcons,
+  Activity,
+  AlertTriangle,
+  Award,
+  BarChart3,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  Copy,
+  Droplets,
+  Flame,
+  Gauge,
+  Heart,
+  HelpCircle,
+  Info,
+  Layers,
+  ListChecks,
+  MapPin,
+  MessageCircle,
+  Moon,
+  Pin,
+  RefreshCw,
+  Repeat,
+  RotateCcw,
+  Route,
+  Search,
+  Share2,
+  Sliders,
+  Sun,
+  Target,
+  Thermometer,
+  Timer,
+  Trash2,
+  WifiOff,
+  Wind,
+  X,
+  Zap
+} from 'lucide';
+
+const APP_ICONS = {
+  Activity,
+  AlertTriangle,
+  Award,
+  BarChart3,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  Copy,
+  Droplets,
+  Flame,
+  Gauge,
+  Heart,
+  HelpCircle,
+  Info,
+  Layers,
+  ListChecks,
+  MapPin,
+  MessageCircle,
+  Moon,
+  Pin,
+  RefreshCw,
+  Repeat,
+  RotateCcw,
+  Route,
+  Search,
+  Share2,
+  Sliders,
+  Sun,
+  Target,
+  Thermometer,
+  Timer,
+  Trash2,
+  WifiOff,
+  Wind,
+  X,
+  Zap
+};
+
+export function renderIcons(root?: Document | Element): void {
+  if (root && root instanceof Element) {
+    // Only hydrate icons inside the target subtree to avoid full-DOM rescans
+    createIcons({ icons: APP_ICONS, root });
+  } else {
+    createIcons({ icons: APP_ICONS });
+  }
+}

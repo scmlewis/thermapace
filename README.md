@@ -9,9 +9,8 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript ES6+" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-    <img src="https://img.shields.io/badge/D3.js-7-F9A03C?logo=d3.js&logoColor=white" alt="D3.js 7" />
     <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6" />
     <img src="https://img.shields.io/badge/Vitest-4-729B1B?logo=vitest&logoColor=white" alt="Vitest" />
     <img src="https://img.shields.io/badge/PWA-Ready-5A0FC8" alt="PWA Ready" />
@@ -59,17 +58,16 @@ Five categories: **Ideal** · **Warm** · **Demanding** · **High Stress** · **
 - **Heat Tolerance Setting** — Low / Medium / High adjusts recommendation thresholds
 
 ### Pacing Tab
-- **D3.js Pace Shift Chart** — animated bar chart showing seconds-per-km penalty per training zone
-- **Training Zone Grid** — baseline vs. weather-adjusted paces with pace/speed toggle
-- **Metric/Imperial Toggle** — switch between km and miles
+- **Native SVG Pace Shift Chart** — zero-dependency, keyboard-accessible bar chart showing seconds-per-km/mi penalty across all 5 training zones
+- **Training Zone Grid** — baseline vs. weather-adjusted paces for **Easy (E), Marathon (M), Threshold (T), Interval (I), and Repetition (R)** zones with pace/speed toggle
+- **Global Metric/Imperial Toggle** — switch between km/°C/km/h and mi/°F/mph from the top header (or press `U`)
 
-### Insights Tab
-- **ELS Meter** — animated score display with color-coded progress bar and factor breakdown
-- **Coaching Strategy** — dynamic pacing and hydration advice based on current ELS
-- **Training Recommendations Grid** — 5 cards with recommendation level and confidence per training type
-- **Progressive Disclosure** — expand "Why?" to see raw conditions and calculation breakdown
-- **Hourly Forecast Timeline** — ELS per hour with best-time-to-run recommendation (appears after weather sync)
-- **Track Split Calculator** — per-zone lap times for 400m, 800m, 1km, 1 mile, and 5km intervals
+### Coach Tab
+- **ELS Meter & AQI Overrides** — animated score display with factor breakdown, nighttime solar awareness, and Air Quality Index safety overrides
+- **Selectable Training Recommendations** — click any of the 5 workout cards to tailor Suggested Actions and highlight the matching Track Split zone
+- **Interactive Hourly Forecast** — click any hour bar to simulate its weather & paces across the app, with city-timezone-accurate best-window detection
+- **Scenario Comparison & Share Links** — pin up to 3 scenarios side-by-side and share configurations via compact URL parameters
+- **Track Split Calculator** — per-zone lap times for 200m, 400m, 800m, 1km, 1 mile, and 5km intervals
 
 ### Personalisation
 - **Feedback Loop** — rate each recommendation (Too conservative / Just right / Too aggressive); pattern analysis after 10+ entries suggests heat tolerance adjustments
@@ -84,11 +82,11 @@ Five categories: **Ideal** · **Warm** · **Demanding** · **High Stress** · **
 
 | Layer | Technology |
 |-------|-----------|
-| UI | Vanilla JavaScript (ES6+), Tailwind CSS 4, Lucide Icons |
-| Visualization | D3.js 7 |
+| UI | Modular TypeScript (strict), Tailwind CSS 4, Bundled Lucide Icons |
+| Visualization | Native Responsive Accessible SVG Chart (zero external JS CDNs) |
 | Fonts | Inter, JetBrains Mono, Outfit |
 | Dev Server | Vite 6 |
-| Testing | Vitest (20 tests) |
+| Testing | Vitest + happy-dom (unit & DOM integration tests) |
 | Weather Data | Open-Meteo API (free, no key required) |
 | Geolocation | Browser Geolocation API |
 | PWA | Service Worker with cache-first static / network-first weather |
@@ -121,27 +119,36 @@ The app runs at `http://localhost:3000/thermapace/`.
 | `npm run dev` | Start development server (port 3000) |
 | `npm run build` | Build for production to `dist/` |
 | `npm run preview` | Preview production build locally |
-| `npm run test` | Run unit tests (Vitest) |
+| `npm run typecheck` | Run strict TypeScript check (`tsc --noEmit`) |
+| `npm run test` | Run unit & DOM integration tests (Vitest) |
 | `npm run test:watch` | Run tests in watch mode |
 
 ## Project Structure
 
 ```
 thermapace/
-├── index.html                 — Single-page application (~2800 lines)
+├── index.html                 — Clean semantic HTML shell (~500 lines)
 ├── src/
-│   └── engine.js              — Core calculation engine (ELS + Decision Engine)
-├── tests/
-│   ├── els.test.js            — 12 Environmental Load Score tests
-│   └── decision-engine.test.js — 8 Decision Engine tests
+│   ├── main.ts                — App controller, events, shortcuts, PWA lifecycle
+│   ├── engine.ts              — Core VDOT, ELS, AQI, forecast & decision engine
+│   ├── format.ts              — Pace, duration, wind, temp & AQI formatters
+│   ├── state.ts               — Typed state, persistence, URL share & scenarios
+│   ├── weather.ts             — Open-Meteo geocoding, forecast & AQI client
+│   ├── icons.ts               — Tree-shaken local Lucide icon registry
+│   ├── style.css              — Tailwind CSS 4 theme & custom styles
+│   └── ui/
+│       ├── chart.ts           — Zero-dependency accessible SVG pace-shift chart
+│       ├── components.ts      — Collapsibles, cancelable tweens, toasts, focus trap
+│       └── render.ts          — Tab renderers, interactive forecast & compare UI
+├── tests/                     — Unit & happy-dom integration test suites
 ├── public/
 │   ├── manifest.json          — PWA manifest
-│   ├── sw.js                  — Service worker (cache-first static, network-first weather)
+│   ├── sw.js                  — Service worker (network-first app shell & weather/AQI)
 │   ├── offline.html           — Offline fallback page
 │   ├── robots.txt             — Search engine directives
 │   └── sitemap.xml            — Site map
 ├── .github/workflows/
-│   └── deploy.yml             — GitHub Actions CI/CD pipeline
+│   └── deploy.yml             — GitHub Actions CI/CD (typecheck, test, build, deploy)
 ├── package.json
 ├── vite.config.ts
 └── tsconfig.json

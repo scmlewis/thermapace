@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thermapace-v2-cache-v2';
+const CACHE_NAME = 'thermapace-v3-cache-v1';
 const STATIC_ASSETS = [
   '/thermapace/',
   '/thermapace/index.html',
@@ -8,9 +8,7 @@ const STATIC_ASSETS = [
 ];
 
 const CDN_ASSETS = [
-  'https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap',
-  'https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js'
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap'
 ];
 
 const WEATHER_CACHE = 'thermapace-weather-v1';
@@ -40,8 +38,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Weather API: network-first with short cache
-  if (url.hostname === 'api.open-meteo.com') {
+  // Weather & Air Quality APIs: network-first with short cache
+  if (url.hostname === 'api.open-meteo.com' || url.hostname === 'air-quality-api.open-meteo.com') {
     event.respondWith(networkFirstWithTimestamp(request, WEATHER_CACHE, WEATHER_CACHE_DURATION));
     return;
   }
