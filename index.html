@@ -3,46 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ThermaPace VDOT — Weather-Adjusted Running Pace Calculator | Free VDOT Training Tool</title>
+  <title>ThermaPace VDOT: Weather-Adjusted Running Pace Calculator</title>
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="ThermaPace VDOT is a free online pace calculator that adjusts training paces for real-world weather conditions. Get personalized running plans based on temperature, humidity, wind, solar radiation, and air quality using Jack Daniels' VDOT formulas.">
-  <meta name="keywords" content="VDOT calculator, running pace calculator, weather adjusted paces, thermal performance, marathon training, half marathon training, 5K training, 10K training, running calculator, heat index, WBGT, athletic performance, Jack Daniels running formula, pace adjustment, running in heat, running in humidity">
+  <meta name="description" content="ThermaPace VDOT is a free online pace calculator that adjusts training paces for real-world weather and air quality conditions using Jack Daniels' VDOT formulas and a WBGT-inspired Environmental Load Score.">
+  <meta name="keywords" content="VDOT calculator, running pace calculator, weather adjusted paces, thermal performance, marathon training, half marathon training, 5K training, 10K training, WBGT, Jack Daniels running formula">
   <meta name="author" content="scmlewis">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="revisit-after" content="7 days">
-  <meta name="language" content="English">
   <link rel="canonical" href="https://scmlewis.github.io/thermapace/">
   <link rel="alternate" hreflang="en" href="https://scmlewis.github.io/thermapace/">
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://scmlewis.github.io/thermapace/">
-  <meta property="og:title" content="ThermaPace VDOT — Weather-Adjusted Running Pace Calculator">
-  <meta property="og:description" content="Free online pace calculator that adjusts training paces for real-world weather conditions using Jack Daniels' VDOT formulas and a WBGT-inspired Environmental Load Score.">
+  <meta property="og:title" content="ThermaPace VDOT: Weather-Adjusted Running Pace Calculator">
+  <meta property="og:description" content="Adjust your VDOT training paces for real-world heat, humidity, wind, solar load, and air quality.">
   <meta property="og:image" content="https://scmlewis.github.io/thermapace/icon-512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="ThermaPace VDOT — Thermal Athletic Performance Engine">
   <meta property="og:site_name" content="ThermaPace VDOT">
-  <meta property="og:locale" content="en_US">
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://scmlewis.github.io/thermapace/">
-  <meta name="twitter:title" content="ThermaPace VDOT — Weather-Adjusted Running Pace Calculator">
-  <meta name="twitter:description" content="Free online pace calculator that adjusts training paces for real-world weather conditions using Jack Daniels' VDOT formulas.">
+  <meta name="twitter:title" content="ThermaPace VDOT: Weather-Adjusted Running Pace Calculator">
+  <meta name="twitter:description" content="Adjust your VDOT training paces for real-world heat, humidity, wind, solar load, and air quality.">
   <meta name="twitter:image" content="https://scmlewis.github.io/thermapace/icon-512.png">
-  <meta name="twitter:image:alt" content="ThermaPace VDOT — Thermal Athletic Performance Engine">
-  <meta name="twitter:site" content="@scmlewis">
-
-  <!-- Google Site Verification -->
   <meta name="google-site-verification" content="google51450cda2c92fe0b">
-
-  <!-- Additional Meta Tags -->
-  <meta name="application-name" content="ThermaPace VDOT">
-  <meta name="apple-mobile-web-app-title" content="ThermaPace">
-  <meta name="format-detection" content="telephone=no">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -51,33 +33,17 @@
     "@type": "WebApplication",
     "name": "ThermaPace VDOT",
     "url": "https://scmlewis.github.io/thermapace/",
-    "description": "Free online pace calculator that adjusts training paces for real-world weather conditions using Jack Daniels' VDOT formulas.",
+    "description": "Free online pace calculator that adjusts training paces for real-world weather and air quality conditions using Jack Daniels' VDOT formulas.",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Web Browser",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "scmlewis",
-      "url": "https://github.com/scmlewis"
-    },
-    "featureList": [
-      "VDOT calculator",
-      "Weather-adjusted pacing",
-      "Environmental Load Score",
-      "Air Quality advisory",
-      "Interactive hourly forecast",
-      "Scenario comparison"
-    ]
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "scmlewis", "url": "https://github.com/scmlewis" }
   }
   </script>
 
   <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0A0E1A">
+  <meta name="theme-color" content="#0A0B0E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -87,351 +53,365 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/thermapace/icon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/thermapace/icon-192.png">
 
-  <!-- Fonts -->
+  <!-- Typography: DM Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Preconnect / DNS Prefetch for Open-Meteo -->
+  <!-- Preconnect Open-Meteo -->
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
-  <link rel="dns-prefetch" href="https://api.open-meteo.com">
   <link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com">
   <link rel="dns-prefetch" href="https://air-quality-api.open-meteo.com">
 
-  <!-- Stylesheet (compiled at build time by @tailwindcss/vite) -->
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="/src/style.css">
 </head>
-<body class="bg-brand-dark text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-accent/30 selection:text-white">
+<body class="bg-[#0A0B0E] text-[#F2F4F8] font-sans min-h-[100dvh] flex flex-col">
 
   <!-- Skip to main content -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-accent focus:text-brand-dark focus:font-bold focus:text-sm focus:shadow-lg">Skip to content</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-3.5 focus:py-2 focus:rounded-lg focus:bg-brand-accent focus:text-[#0A0B0E] focus:font-semibold focus:text-xs">Skip to content</a>
 
-  <!-- Top Application Header -->
-  <header class="bg-brand-panel/95 backdrop-blur-md text-white border-b border-slate-800/80 sticky top-0 z-50 px-4 sm:px-6 py-3 shadow-xl">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <img src="/thermapace/icon-192.png" alt="ThermaPace" class="w-9 h-9 shrink-0 rounded-lg">
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-black text-white tracking-tight uppercase truncate">
-            ThermaPace VDOT
-          </h1>
-          <p class="text-xs text-slate-400 font-medium hidden md:block">
-            Thermal Pacing &amp; Physiological Performance Engine
-          </p>
-        </div>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-[#0A0B0E]/92 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="/thermapace/icon-192.png" alt="ThermaPace" class="w-7 h-7 shrink-0 rounded-md">
+        <h1 class="text-[15px] font-semibold tracking-[-0.02em] text-white truncate">ThermaPace</h1>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <!-- Global Metric / Imperial Toggle -->
-        <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800/80" data-unit-toggle aria-label="Unit system">
-          <button type="button" data-unit="metric" aria-pressed="true" class="btn-press px-2.5 py-1 text-xs font-black uppercase tracking-wider rounded-md bg-brand-accent text-brand-dark transition duration-150 shadow-sm cursor-pointer border-none" title="Metric (km, °C, km/h) — Shortcut: U">
-            KM
-          </button>
-          <button type="button" data-unit="imperial" aria-pressed="false" class="btn-press px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md text-slate-400 hover:text-slate-200 transition duration-150 cursor-pointer border border-transparent bg-transparent" title="Imperial (mi, °F, mph) — Shortcut: U">
-            MI
-          </button>
+      <!-- Desktop Segmented Navigation -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#111318] border border-white/[0.07]" role="tablist" aria-label="Primary navigation">
+        <button type="button" id="tab-config" data-tab="config" role="tab" aria-selected="true" aria-controls="tab-content-config"
+          class="btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium cursor-pointer border-none">
+          <i data-lucide="sliders" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Race Setup</span>
+        </button>
+        <button type="button" id="tab-paces" data-tab="paces" role="tab" aria-selected="false" aria-controls="tab-content-paces"
+          class="btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium cursor-pointer border-none">
+          <i data-lucide="activity" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Pacing</span>
+        </button>
+        <button type="button" id="tab-insights" data-tab="insights" role="tab" aria-selected="false" aria-controls="tab-content-insights"
+          class="btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium cursor-pointer border-none">
+          <i data-lucide="award" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Coach</span>
+        </button>
+      </nav>
+
+      <!-- Global Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="inline-flex rounded-lg bg-[#111318] p-0.5 border border-white/[0.08]" data-unit-toggle aria-label="Unit system">
+          <button type="button" data-unit="metric" aria-pressed="true" class="btn-press px-2.5 py-1 text-xs font-semibold rounded-md cursor-pointer border-none" title="Metric (km, °C, km/h). Shortcut: U">KM</button>
+          <button type="button" data-unit="imperial" aria-pressed="false" class="btn-press px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer border-none" title="Imperial (mi, °F, mph). Shortcut: U">MI</button>
         </div>
 
         <a href="https://github.com/scmlewis/thermapace" target="_blank" rel="noopener noreferrer"
-           class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-           title="Source Code" aria-label="View source code on GitHub">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+           class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition"
+           title="Source code on GitHub" aria-label="View source code on GitHub">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
             <path d="M9 18c-4.51 2-5-2-7-2"/>
           </svg>
         </a>
         <button type="button" id="about-btn"
-           class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
-           title="About & Shortcuts" aria-label="About ThermaPace and keyboard shortcuts">
-          <i data-lucide="info" class="w-5 h-5"></i>
+           class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+           title="About & keyboard shortcuts" aria-label="About ThermaPace and keyboard shortcuts">
+          <i data-lucide="info" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Offline Status Banner -->
-  <div id="offline-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-center text-xs font-semibold text-amber-300 flex items-center justify-center gap-2">
-    <i data-lucide="wifi-off" class="w-3.5 h-3.5 shrink-0"></i>
-    <span>Offline mode — calculations work locally; live weather sync requires a connection.</span>
+  <!-- Live Telemetry Strip (persistent across all tabs) -->
+  <div id="telemetry-strip" class="border-b border-white/[0.06] bg-[#0D0F13]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 text-xs">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tabular-nums">
+        <span class="flex items-center gap-1.5">
+          <span class="text-zinc-500 font-sans">VDOT</span>
+          <strong id="telemetry-vdot" class="text-white font-semibold">n/a</strong>
+        </span>
+        <span class="hidden sm:inline text-white/[0.12]">|</span>
+        <span class="flex items-center gap-1.5">
+          <span class="text-zinc-500 font-sans">Conditions</span>
+          <strong id="telemetry-weather" class="text-zinc-200 font-medium">15°C · 50%</strong>
+        </span>
+        <span class="hidden sm:inline text-white/[0.12]">|</span>
+        <span class="flex items-center gap-1.5">
+          <span class="text-zinc-500 font-sans">ELS</span>
+          <strong id="telemetry-els" class="text-emerald-400 font-semibold">0 · Ideal</strong>
+        </span>
+        <span class="hidden md:inline text-white/[0.12]">|</span>
+        <span class="hidden md:flex items-center gap-1.5">
+          <span class="text-zinc-500 font-sans">Penalty</span>
+          <strong id="telemetry-penalty" class="text-amber-400 font-medium">x1.000</strong>
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="pin-scenario-btn" class="btn-press flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border border-white/[0.1] text-zinc-300 hover:text-white hover:border-white/[0.2] bg-white/[0.03] transition cursor-pointer" title="Pin current conditions & paces for side-by-side comparison">
+          <i data-lucide="pin" class="w-3 h-3 text-brand-accent"></i>
+          <span>Compare <span id="scenarios-count" class="font-mono text-zinc-400">0/3</span></span>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- Main Content Dashboard -->
-  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-5 lg:p-8 pb-32 sm:pb-32 lg:pb-24 flex flex-col gap-6">
+  <!-- Offline Status Banner -->
+  <div id="offline-banner" class="hidden bg-amber-500/10 border-b border-amber-500/25 px-4 py-2 text-center text-xs font-medium text-amber-300 flex items-center justify-center gap-2">
+    <i data-lucide="wifi-off" class="w-3.5 h-3.5 shrink-0"></i>
+    <span>Offline mode. Calculations work locally, while live weather sync requires a connection.</span>
+  </div>
 
-    <!-- Forecast Simulation Banner (shown when clicking an hourly forecast bar) -->
-    <div id="forecast-preview-banner" class="hidden flex items-center justify-between gap-3 bg-brand-accent/15 border border-brand-accent/40 rounded-xl px-4 py-2.5">
-      <div class="flex items-center gap-2 text-xs font-bold text-brand-accent min-w-0">
+  <!-- Main Workspace -->
+  <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12 flex flex-col gap-6">
+
+    <!-- Forecast Simulation Banner -->
+    <div id="forecast-preview-banner" class="hidden flex items-center justify-between gap-3 bg-brand-accent/10 border border-brand-accent/30 rounded-xl px-4 py-2.5">
+      <div class="flex items-center gap-2 text-xs font-medium text-brand-accent min-w-0">
         <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
         <span id="forecast-preview-label" class="truncate">Simulating forecast hour</span>
       </div>
-      <button type="button" id="forecast-preview-reset" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-brand-accent text-brand-dark font-black text-xs cursor-pointer hover:bg-brand-accentHover transition">
-        Return to Live
+      <button type="button" id="forecast-preview-reset" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-brand-accent text-[#0A0B0E] font-semibold text-xs cursor-pointer hover:bg-brand-accentHover transition">
+        Return to live
       </button>
     </div>
 
-    <!-- TAB 1 CONTENT: Race Setup & Environment -->
+    <!-- TAB 1: Race Setup & Environment -->
     <div id="tab-content-config" role="tabpanel" aria-labelledby="tab-config" class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
 
-      <!-- LEFT PANEL: Race Performance / VDOT -->
-      <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800/80">
-              <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+      <!-- LEFT COLUMN: Race Performance & VDOT -->
+      <section class="lg:col-span-6 flex flex-col">
+        <div class="surface-panel p-5 sm:p-6 flex-1 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between pb-4 border-b border-white/[0.07]">
+              <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white flex items-center gap-2">
                 <i data-lucide="target" class="w-4 h-4 text-brand-accent"></i>
-                Race Performance
+                <span>Race performance</span>
               </h2>
-              <div class="flex items-center gap-1.5">
-                <button type="button" id="pin-scenario-btn" class="btn-press flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-lg border border-brand-accent/30 text-brand-accent bg-brand-accent/10 hover:bg-brand-accent/20 transition cursor-pointer" title="Pin current conditions & paces for side-by-side comparison">
-                  <i data-lucide="pin" class="w-3 h-3"></i>
-                  Compare (<span id="scenarios-count">0/3</span>)
-                </button>
-                <button type="button" id="reset-all-btn" class="btn-press flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-lg border border-slate-700/60 text-slate-400 hover:text-white hover:border-slate-600 transition cursor-pointer" title="Reset all inputs to defaults">
-                  <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-                  Reset
-                </button>
+              <button type="button" id="reset-all-btn" class="btn-press flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md text-zinc-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer" title="Reset all inputs to defaults">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <!-- Distance Presets -->
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-2">Distance</label>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="distance-presets">
+                <button type="button" data-meters="1609.34" aria-label="Set distance to 1 Mile" class="btn-press px-2 py-2 text-center text-xs font-medium rounded-lg bg-[#161920] hover:bg-[#1E222B] text-zinc-200 border border-white/[0.07] cursor-pointer">1 Mi</button>
+                <button type="button" data-meters="5000" aria-label="Set distance to 5 Kilometers" class="btn-press px-2 py-2 text-center text-xs font-semibold rounded-lg bg-brand-accent text-[#0A0B0E] border-none cursor-pointer">5K</button>
+                <button type="button" data-meters="10000" aria-label="Set distance to 10 Kilometers" class="btn-press px-2 py-2 text-center text-xs font-medium rounded-lg bg-[#161920] hover:bg-[#1E222B] text-zinc-200 border border-white/[0.07] cursor-pointer">10K</button>
+                <button type="button" data-meters="21097.5" aria-label="Set distance to Half Marathon" class="btn-press px-2 py-2 text-center text-xs font-medium rounded-lg bg-[#161920] hover:bg-[#1E222B] text-zinc-200 border border-white/[0.07] cursor-pointer">Half</button>
+                <button type="button" data-meters="42195" aria-label="Set distance to Full Marathon" class="btn-press px-2 py-2 text-center text-xs font-medium rounded-lg bg-[#161920] hover:bg-[#1E222B] text-zinc-200 border border-white/[0.07] cursor-pointer">Marathon</button>
               </div>
             </div>
 
-            <div class="flex flex-col gap-5">
-              <!-- Distance Presets -->
+            <!-- Custom Distance -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Distance Presets</label>
-                <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="distance-presets">
-                  <button type="button" data-meters="1609.34" aria-label="Set distance to 1 Mile" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">1 Mi</button>
-                  <button type="button" data-meters="5000" aria-label="Set distance to 5 Kilometers" class="btn-press px-1.5 py-2.5 text-center text-xs font-black rounded-lg bg-brand-accent text-brand-dark transition border-none shadow-md shadow-brand-accent/10 cursor-pointer">5K</button>
-                  <button type="button" data-meters="10000" aria-label="Set distance to 10 Kilometers" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">10K</button>
-                  <button type="button" data-meters="21097.5" aria-label="Set distance to Half Marathon" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">Half</button>
-                  <button type="button" data-meters="42195" aria-label="Set distance to Full Marathon" class="btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight hover:bg-slate-800 text-slate-200 transition border border-slate-700/40 cursor-pointer hover:border-slate-600/60">Marathon</button>
+                <label for="custom-distance" class="block text-xs font-medium text-zinc-400 mb-1.5">Custom distance (meters)</label>
+                <div class="relative">
+                  <input type="number" id="custom-distance" min="1" max="500000" value="5000" class="w-full pl-3 pr-8 py-2 text-sm font-medium font-mono rounded-lg bg-[#161920] border border-white/[0.08] text-white focus:outline-none focus:border-brand-accent transition">
+                  <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs text-zinc-500 font-mono">m</span>
                 </div>
               </div>
-
-              <!-- Custom Distance Entry -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label for="custom-distance" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Custom Distance (meters)</label>
-                  <div class="relative rounded-lg shadow-inner">
-                    <input type="number" id="custom-distance" min="1" max="500000" value="5000" class="w-full pl-3 pr-8 py-2.5 text-sm font-bold font-mono rounded-lg bg-brand-panelLight border border-slate-700/60 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-brand-accent">
-                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs text-slate-400 font-bold font-mono">m</div>
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">In Miles / Km</label>
-                  <div class="py-3 px-3.5 text-xs bg-slate-900/60 rounded-lg border border-slate-800/80 font-bold text-slate-400 font-mono" id="distance-helper">
-                    5.00 km (3.11 miles)
-                  </div>
+              <div>
+                <span class="block text-xs font-medium text-zinc-400 mb-1.5">Equivalent</span>
+                <div class="py-2.5 px-3 text-xs rounded-lg bg-[#0D0F13] border border-white/[0.06] font-mono text-zinc-300" id="distance-helper">
+                  5.00 km (3.11 miles)
                 </div>
               </div>
+            </div>
 
-              <!-- Race Time Entry -->
-              <div>
-                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Race Performance Time (HH:MM:SS)</label>
-                <div class="grid grid-cols-3 gap-2">
-                  <div>
-                    <label for="time-hours" class="block text-xs font-bold text-slate-400 uppercase mb-1">Hours</label>
-                    <input type="number" id="time-hours" min="0" max="99" value="0" class="w-full text-center py-2.5 text-sm font-bold font-mono rounded-lg bg-brand-panelLight border border-slate-700/60 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                  </div>
-                  <div>
-                    <label for="time-minutes" class="block text-xs font-bold text-slate-400 uppercase mb-1">Minutes</label>
-                    <input type="number" id="time-minutes" min="0" max="59" value="0" class="w-full text-center py-2.5 text-sm font-bold font-mono rounded-lg bg-brand-panelLight border border-slate-700/60 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                  </div>
-                  <div>
-                    <label for="time-seconds" class="block text-xs font-bold text-slate-400 uppercase mb-1">Seconds</label>
-                    <input type="number" id="time-seconds" min="0" max="59" value="0" class="w-full text-center py-2.5 text-sm font-bold font-mono rounded-lg bg-brand-panelLight border border-slate-700/60 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                  </div>
+            <!-- Race Time Entry -->
+            <div>
+              <span class="block text-xs font-medium text-zinc-400 mb-2">Finish time</span>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label for="time-hours" class="block text-[11px] text-zinc-500 mb-1">Hours</label>
+                  <input type="number" id="time-hours" min="0" max="99" value="0" class="w-full text-center py-2 text-sm font-medium font-mono rounded-lg bg-[#161920] border border-white/[0.08] text-white focus:outline-none focus:border-brand-accent transition">
+                </div>
+                <div>
+                  <label for="time-minutes" class="block text-[11px] text-zinc-500 mb-1">Minutes</label>
+                  <input type="number" id="time-minutes" min="0" max="59" value="0" class="w-full text-center py-2 text-sm font-medium font-mono rounded-lg bg-[#161920] border border-white/[0.08] text-white focus:outline-none focus:border-brand-accent transition">
+                </div>
+                <div>
+                  <label for="time-seconds" class="block text-[11px] text-zinc-500 mb-1">Seconds</label>
+                  <input type="number" id="time-seconds" min="0" max="59" value="0" class="w-full text-center py-2 text-sm font-medium font-mono rounded-lg bg-[#161920] border border-white/[0.08] text-white focus:outline-none focus:border-brand-accent transition">
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- VDOT Score & Profile -->
-          <div class="border-t border-slate-800/60 pt-5 mt-5">
-            <div class="flex flex-col sm:flex-row items-center gap-5 bg-slate-900/40 border border-slate-800/60 rounded-xl p-5 shadow-inner">
-              <div class="relative flex items-center justify-center w-24 h-24 bg-gradient-to-tr from-brand-accent to-blue-600 rounded-full shadow-lg shrink-0 shadow-brand-accent/20" id="vdot-circle">
-                <div class="absolute inset-1.5 bg-brand-panel rounded-full flex flex-col items-center justify-center text-center">
-                  <span class="text-3xl font-black text-brand-accent font-mono tracking-tighter" id="vdot-score">--</span>
-                  <span class="text-xs font-bold text-slate-400 tracking-wider uppercase -mt-1" tabindex="0" data-tip="Jack Daniels' VDOT score represents your aerobic running fitness from a recent race.">VDOT</span>
-                </div>
+          <!-- Editorial VDOT Readout -->
+          <div class="pt-5 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="flex items-baseline gap-2.5 shrink-0" id="vdot-circle">
+              <span class="text-4xl font-semibold tracking-[-0.03em] text-brand-accent font-mono tabular-nums" id="vdot-score">0</span>
+              <span class="text-xs font-medium text-zinc-400" tabindex="0" data-tip="Jack Daniels' VDOT score represents your aerobic running fitness from a recent race.">VDOT</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="inline-block px-2 py-0.5 bg-white/[0.05] text-zinc-300 text-xs font-medium rounded-md border border-white/[0.08]" id="runner-level">Input needed</span>
               </div>
-              <div class="text-center sm:text-left flex-1">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-1.5 justify-center sm:justify-start">
-                  <h2 class="text-lg font-black text-white tracking-tight">Physiological Profile</h2>
-                  <span class="inline-block px-2.5 py-0.5 bg-brand-accent/10 text-brand-accent text-xs font-bold rounded-full border border-brand-accent/20 self-center uppercase font-mono" id="runner-level">Get started</span>
-                </div>
-                <p class="text-xs text-slate-300 font-medium leading-relaxed" id="vdot-description">
-                  Start by entering your race distance and time above to see your VDOT level and get personalized pacing recommendations.
-                </p>
-              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed max-w-[52ch]" id="vdot-description">
+                Enter a recent race distance and finish time above to compute your VDOT and adjusted training paces.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT PANEL: Weather & Thermal Engine -->
-      <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex-1">
-          <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800/80">
-            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-              <i data-lucide="thermometer" class="w-4 h-4 text-brand-amberAccent"></i>
-              Weather Conditions
-            </h2>
-          </div>
-
+      <!-- RIGHT COLUMN: Weather & Thermal Engine -->
+      <section class="lg:col-span-6 flex flex-col">
+        <div class="surface-panel p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
           <div class="flex flex-col gap-5">
-            <!-- Smart Weather Sync with Autocomplete & Retry -->
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5 flex flex-col gap-2.5 shadow-inner">
-              <div class="flex items-center justify-between gap-2">
-                <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Smart Weather Sync</span>
-                <div class="flex items-center gap-2 min-w-0">
-                  <span id="weather-status" class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wide truncate">No location set</span>
-                  <button type="button" id="weather-retry-btn" class="hidden px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:text-white text-[10px] font-bold uppercase cursor-pointer">
-                    Retry
-                  </button>
-                </div>
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.07]">
+              <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white flex items-center gap-2">
+                <i data-lucide="thermometer" class="w-4 h-4 text-amber-400"></i>
+                <span>Weather conditions</span>
+              </h2>
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="weather-status" class="text-xs font-mono text-zinc-400 truncate max-w-[180px] sm:max-w-[230px]">No location set</span>
+                <button type="button" id="weather-retry-btn" class="hidden px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:text-white text-xs font-medium cursor-pointer">
+                  Retry
+                </button>
               </div>
+            </div>
+
+            <!-- City Search & GPS -->
+            <div class="flex flex-col gap-2">
               <div class="flex gap-2 relative">
                 <div class="relative flex-1">
-                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500">
                     <i data-lucide="search" class="w-3.5 h-3.5"></i>
                   </span>
-                  <input type="text" id="weather-location-input" autocomplete="off" placeholder="Search City (e.g. Chamonix) — /" aria-label="Search city for live weather" class="w-full pl-9 pr-3 py-2 text-xs font-bold rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent transition">
-                  <!-- Autocomplete Dropdown -->
-                  <div id="weather-autocomplete" role="listbox" aria-label="City suggestions" class="hidden absolute left-0 right-0 top-full mt-1 z-40 bg-slate-950 border border-slate-700/80 rounded-lg shadow-2xl overflow-hidden divide-y divide-slate-800/80"></div>
+                  <input type="text" id="weather-location-input" autocomplete="off" placeholder="Search city (e.g. Chamonix), press /" aria-label="Search city for live weather" class="w-full pl-9 pr-3 py-2 text-xs font-medium rounded-lg bg-[#161920] border border-white/[0.08] text-white placeholder-zinc-500 focus:outline-none focus:border-brand-accent transition">
+                  <div id="weather-autocomplete" role="listbox" aria-label="City suggestions" class="hidden absolute left-0 right-0 top-full mt-1 z-40 bg-[#161920] border border-white/[0.12] rounded-lg shadow-2xl overflow-hidden divide-y divide-white/[0.06]"></div>
                 </div>
-                <button type="button" id="weather-search-btn" class="btn-press px-3 py-2 bg-brand-panelLight hover:bg-slate-800 border border-slate-700/60 text-slate-200 hover:text-white rounded-lg transition text-xs font-bold cursor-pointer flex items-center justify-center">
+                <button type="button" id="weather-search-btn" class="btn-press px-3.5 py-2 bg-[#161920] hover:bg-[#1E222B] border border-white/[0.08] text-zinc-200 hover:text-white rounded-lg text-xs font-medium cursor-pointer">
                   Search
                 </button>
-                <button type="button" id="weather-gps-btn" class="btn-press px-3 py-2 bg-brand-accent/10 hover:bg-brand-accent/20 border border-brand-accent/20 text-brand-accent rounded-lg transition text-xs font-black cursor-pointer flex items-center gap-1.5" title="Get Current Location Weather" aria-label="Get weather from GPS location">
+                <button type="button" id="weather-gps-btn" class="btn-press px-3 py-2 bg-brand-accent/12 hover:bg-brand-accent/20 border border-brand-accent/25 text-brand-accent rounded-lg text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Use GPS location" aria-label="Get weather from GPS location">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline">GPS</span>
                 </button>
               </div>
-              <!-- Recent Cities Chips -->
-              <div id="recent-cities-bar" class="hidden flex flex-wrap items-center gap-1.5 pt-1"></div>
+              <div id="recent-cities-bar" class="hidden flex flex-wrap items-center gap-1.5"></div>
             </div>
 
-            <!-- Weather Presets (collapsed by default) -->
-            <div>
-              <button type="button" id="weather-presets-toggle" class="flex items-center gap-2 w-full text-left cursor-pointer bg-transparent border-none p-0 hover:opacity-80 transition" aria-expanded="false" aria-controls="weather-presets">
-                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" id="weather-presets-chevron"></i>
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Weather Presets</span>
-              </button>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 hidden" id="weather-presets">
-                <button type="button" data-temp="15" data-rh="50" aria-label="Apply Standard Baseline weather: 15°C, 50% humidity" class="px-3 py-2.5 text-left text-xs font-bold rounded-lg bg-brand-panelLight border border-brand-accent/20 text-brand-accent hover:bg-slate-800 transition flex items-center justify-between cursor-pointer">
-                  <span>Standard Baseline</span>
-                  <span class="font-mono text-xs opacity-90">15°C, 50%</span>
-                </button>
-                <button type="button" data-temp="30" data-rh="80" aria-label="Apply Subtropical Humid weather: 30°C, 80% humidity" class="px-3 py-2.5 text-left text-xs font-bold rounded-lg bg-brand-panelLight border border-slate-700/50 text-slate-200 hover:bg-slate-800 transition flex items-center justify-between cursor-pointer">
-                  <span>Subtropical Humid</span>
-                  <span class="font-mono text-xs opacity-90">30°C, 80%</span>
-                </button>
-                <button type="button" data-temp="35" data-rh="20" aria-label="Apply Desert Dry Heat weather: 35°C, 20% humidity" class="px-3 py-2.5 text-left text-xs font-bold rounded-lg bg-brand-panelLight border border-slate-700/50 text-slate-200 hover:bg-slate-800 transition flex items-center justify-between cursor-pointer">
-                  <span>Desert Dry Heat</span>
-                  <span class="font-mono text-xs opacity-90">35°C, 20%</span>
-                </button>
-                <button type="button" data-temp="38" data-rh="85" aria-label="Apply Extreme Oppressive weather: 38°C, 85% humidity" class="px-3 py-2.5 text-left text-xs font-bold rounded-lg bg-brand-panelLight border border-slate-700/50 text-slate-200 hover:bg-slate-800 transition flex items-center justify-between cursor-pointer">
-                  <span>Extreme Oppressive</span>
-                  <span class="font-mono text-xs opacity-90">38°C, 85%</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Ambient Temperature Slider -->
-            <div class="flex flex-col gap-2">
-              <div class="flex justify-between items-center">
-                <label for="temp-slider" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ambient Temperature</label>
-                <span class="text-xs font-bold text-brand-accent font-mono" id="temp-display">15°C / 59°F</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-slate-400 font-mono" id="temp-min-label">0°C</span>
-                <input type="range" id="temp-slider" min="0" max="50" value="15" aria-label="Ambient temperature" class="flex-1">
-                <span class="text-xs font-bold text-slate-400 font-mono" id="temp-max-label">50°C</span>
-              </div>
-            </div>
-
-            <!-- Relative Humidity Slider -->
-            <div class="flex flex-col gap-2">
-              <div class="flex justify-between items-center">
-                <label for="humidity-slider" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Relative Humidity</label>
-                <span class="text-xs font-bold text-brand-accent font-mono" id="humidity-display">50%</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-slate-400 font-mono">10%</span>
-                <input type="range" id="humidity-slider" min="10" max="100" value="50" aria-label="Relative humidity percentage" class="flex-1">
-                <span class="text-xs font-bold text-slate-400 font-mono">100%</span>
-              </div>
-            </div>
-
-            <!-- Wind & Cloud (collapsible) -->
-            <div>
-              <button type="button" id="advanced-weather-toggle" class="flex items-center gap-2 w-full text-left cursor-pointer bg-transparent border-none p-0 hover:opacity-80 transition" aria-expanded="false" aria-controls="advanced-weather-panel">
-                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" id="advanced-weather-chevron"></i>
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Wind &amp; Cloud</span>
-              </button>
-              <div class="flex flex-col gap-4 mt-3 hidden" id="advanced-weather-panel">
-                <div class="flex flex-col gap-2">
-                  <div class="flex justify-between items-center">
-                    <label for="wind-slider" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Wind Speed</label>
-                    <span class="text-xs font-bold text-cyan-400 font-mono" id="wind-display">0 km/h</span>
-                  </div>
-                  <div class="flex items-center gap-3">
-                    <span class="text-xs font-bold text-slate-400 font-mono" id="wind-min-label">0</span>
-                    <input type="range" id="wind-slider" min="0" max="60" value="0" aria-label="Wind speed" class="flex-1">
-                    <span class="text-xs font-bold text-slate-400 font-mono" id="wind-max-label">60</span>
-                  </div>
+            <!-- Sliders -->
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between items-center">
+                  <label for="temp-slider" class="text-xs font-medium text-zinc-400">Ambient temperature</label>
+                  <span class="text-xs font-medium text-white font-mono" id="temp-display">15°C / 59°F</span>
                 </div>
-                <div class="flex flex-col gap-2">
-                  <div class="flex justify-between items-center">
-                    <label for="cloud-slider" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Cloud Cover</label>
-                    <span class="text-xs font-bold text-yellow-400 font-mono" id="cloud-display">50%</span>
-                  </div>
-                  <div class="flex items-center gap-3">
-                    <span class="text-xs font-bold text-slate-400 font-mono">0%</span>
-                    <input type="range" id="cloud-slider" min="0" max="100" value="50" aria-label="Cloud cover percentage" class="flex-1">
-                    <span class="text-xs font-bold text-slate-400 font-mono">100%</span>
-                  </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-[11px] text-zinc-500 font-mono w-7" id="temp-min-label">0°C</span>
+                  <input type="range" id="temp-slider" min="0" max="50" value="15" aria-label="Ambient temperature" class="flex-1">
+                  <span class="text-[11px] text-zinc-500 font-mono w-8 text-right" id="temp-max-label">50°C</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between items-center">
+                  <label for="humidity-slider" class="text-xs font-medium text-zinc-400">Relative humidity</label>
+                  <span class="text-xs font-medium text-white font-mono" id="humidity-display">50%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-[11px] text-zinc-500 font-mono w-7">10%</span>
+                  <input type="range" id="humidity-slider" min="10" max="100" value="50" aria-label="Relative humidity percentage" class="flex-1">
+                  <span class="text-[11px] text-zinc-500 font-mono w-8 text-right">100%</span>
                 </div>
               </div>
             </div>
 
-            <!-- Calculated Ambient Indicators -->
-            <div class="bg-slate-900/50 border border-slate-800 rounded-lg p-3.5 grid grid-cols-3 gap-3 text-xs shadow-inner">
+            <!-- Progressive Disclosure Row: Presets & Wind/Cloud -->
+            <div class="flex flex-col gap-3 pt-1">
               <div>
-                <span class="block text-slate-400 font-bold text-[11px] mb-1.5 uppercase tracking-wider" tabindex="0" data-tip="Dew point measures absolute air moisture and directly drives sweat evaporation.">Dew Point</span>
-                <span class="font-extrabold font-mono text-white text-sm sm:text-base" id="dew-point-val">--</span>
-                <span class="block text-xs font-bold text-brand-accent mt-1" id="dew-point-label">Ideal comfort</span>
+                <button type="button" id="weather-presets-toggle" class="flex items-center gap-1.5 text-left cursor-pointer bg-transparent border-none p-0 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition" aria-expanded="false" aria-controls="weather-presets">
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="weather-presets-chevron"></i>
+                  <span>Weather presets</span>
+                </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5 hidden" id="weather-presets">
+                  <button type="button" data-temp="15" data-rh="50" class="px-3 py-2 text-left text-xs font-medium rounded-lg bg-[#161920] border border-white/[0.08] text-zinc-200 hover:border-white/[0.18] transition flex items-center justify-between cursor-pointer">
+                    <span>Standard baseline</span><span class="font-mono text-zinc-400">15°C · 50%</span>
+                  </button>
+                  <button type="button" data-temp="30" data-rh="80" class="px-3 py-2 text-left text-xs font-medium rounded-lg bg-[#161920] border border-white/[0.08] text-zinc-200 hover:border-white/[0.18] transition flex items-center justify-between cursor-pointer">
+                    <span>Subtropical humid</span><span class="font-mono text-zinc-400">30°C · 80%</span>
+                  </button>
+                  <button type="button" data-temp="35" data-rh="20" class="px-3 py-2 text-left text-xs font-medium rounded-lg bg-[#161920] border border-white/[0.08] text-zinc-200 hover:border-white/[0.18] transition flex items-center justify-between cursor-pointer">
+                    <span>Desert dry heat</span><span class="font-mono text-zinc-400">35°C · 20%</span>
+                  </button>
+                  <button type="button" data-temp="38" data-rh="85" class="px-3 py-2 text-left text-xs font-medium rounded-lg bg-[#161920] border border-white/[0.08] text-zinc-200 hover:border-white/[0.18] transition flex items-center justify-between cursor-pointer">
+                    <span>Extreme oppressive</span><span class="font-mono text-zinc-400">38°C · 85%</span>
+                  </button>
+                </div>
               </div>
+
               <div>
-                <span class="block text-slate-400 font-bold text-[11px] mb-1.5 uppercase tracking-wider" id="metric-title-indicator" tabindex="0" data-tip="WBGT-inspired 0–100 composite heat stress score combining dew point, air temp, solar radiation, and wind.">Environmental Load</span>
-                <span class="font-extrabold font-mono text-white text-sm sm:text-base" id="wiv-val">--</span>
-                <span class="block text-xs font-bold text-slate-400 mt-1" id="wiv-label">Ideal</span>
-              </div>
-              <div>
-                <span class="block text-slate-400 font-bold text-[11px] mb-1.5 uppercase tracking-wider" tabindex="0" data-tip="US Air Quality Index from Open-Meteo. Values above 150 override workout recommendations.">Air Quality</span>
-                <span class="font-extrabold font-mono text-white text-sm sm:text-base" id="aqi-val">--</span>
-                <span class="block text-xs font-bold text-slate-400 mt-1" id="aqi-label">AQI unavailable</span>
-                <span class="hidden block text-[10px] text-slate-400 font-medium mt-0.5" id="aqi-note"></span>
+                <button type="button" id="advanced-weather-toggle" class="flex items-center gap-1.5 text-left cursor-pointer bg-transparent border-none p-0 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition" aria-expanded="false" aria-controls="advanced-weather-panel">
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="advanced-weather-chevron"></i>
+                  <span>Wind &amp; cloud cover</span>
+                </button>
+                <div class="flex flex-col gap-3.5 mt-3 hidden" id="advanced-weather-panel">
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between items-center">
+                      <label for="wind-slider" class="text-xs font-medium text-zinc-400">Wind speed</label>
+                      <span class="text-xs font-medium text-zinc-200 font-mono" id="wind-display">0 km/h</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="text-[11px] text-zinc-500 font-mono w-7" id="wind-min-label">0</span>
+                      <input type="range" id="wind-slider" min="0" max="60" value="0" aria-label="Wind speed" class="flex-1">
+                      <span class="text-[11px] text-zinc-500 font-mono w-8 text-right" id="wind-max-label">60</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between items-center">
+                      <label for="cloud-slider" class="text-xs font-medium text-zinc-400">Cloud cover</label>
+                      <span class="text-xs font-medium text-zinc-200 font-mono" id="cloud-display">50%</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="text-[11px] text-zinc-500 font-mono w-7">0%</span>
+                      <input type="range" id="cloud-slider" min="0" max="100" value="50" aria-label="Cloud cover percentage" class="flex-1">
+                      <span class="text-[11px] text-zinc-500 font-mono w-8 text-right">100%</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Heat Tolerance Setting -->
-          <div class="mt-4 pt-3 border-t border-slate-800/50">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <!-- Ambient Readouts + Heat Tolerance -->
+          <div class="flex flex-col gap-4 pt-4 border-t border-white/[0.07]">
+            <div class="grid grid-cols-3 gap-4">
               <div>
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Heat Tolerance</span>
-                <span class="block text-xs text-slate-400 font-medium mt-0.5">Lower = more conservative pace adjustments</span>
+                <span class="block text-[11px] text-zinc-400 mb-1" tabindex="0" data-tip="Dew point measures absolute moisture in the air and governs sweat evaporation.">Dew point</span>
+                <span class="font-semibold font-mono text-white text-sm" id="dew-point-val">0.0°C</span>
+                <span class="block text-[11px] font-medium text-brand-accent mt-0.5" id="dew-point-label">Ideal comfort</span>
               </div>
-              <div class="flex gap-1.5" id="heat-tolerance-group" role="group" aria-label="Heat tolerance">
-                <button type="button" data-tol="low" aria-pressed="false" aria-label="Low heat tolerance" class="btn-press min-h-[36px] sm:min-h-[32px] px-3 py-1.5 text-xs font-bold rounded-md border border-slate-700 text-slate-400 hover:text-white transition cursor-pointer">
-                  Low
-                </button>
-                <button type="button" data-tol="medium" aria-pressed="true" aria-label="Medium heat tolerance" class="btn-press min-h-[36px] sm:min-h-[32px] px-3 py-1.5 text-xs font-black rounded-md border border-brand-accent/60 text-brand-accent bg-brand-accent/20 transition cursor-pointer">
-                  Med
-                </button>
-                <button type="button" data-tol="high" aria-pressed="false" aria-label="High heat tolerance" class="btn-press min-h-[36px] sm:min-h-[32px] px-3 py-1.5 text-xs font-bold rounded-md border border-slate-700 text-slate-400 hover:text-white transition cursor-pointer">
-                  High
-                </button>
+              <div>
+                <span class="block text-[11px] text-zinc-400 mb-1" id="metric-title-indicator" tabindex="0" data-tip="WBGT-inspired 0 to 100 composite heat stress score combining dew point, temperature, solar load, and wind.">Environmental load</span>
+                <span class="font-semibold font-mono text-white text-sm" id="wiv-val">0</span>
+                <span class="block text-[11px] font-medium text-zinc-400 mt-0.5" id="wiv-label">Ideal</span>
+              </div>
+              <div>
+                <span class="block text-[11px] text-zinc-400 mb-1" tabindex="0" data-tip="US Air Quality Index from Open-Meteo. Values above 150 override workout recommendations.">Air quality</span>
+                <span class="font-semibold font-mono text-white text-sm" id="aqi-val">n/a</span>
+                <span class="block text-[11px] font-medium text-zinc-400 mt-0.5" id="aqi-label">AQI unavailable</span>
+                <span class="hidden block text-[10px] text-zinc-500 mt-0.5" id="aqi-note"></span>
+              </div>
+            </div>
+
+            <div class="pt-3.5 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <span class="text-xs font-medium text-zinc-300">Heat tolerance</span>
+                <span class="block text-[11px] text-zinc-500">Lower shifts thresholds more conservatively</span>
+              </div>
+              <div class="inline-flex p-0.5 rounded-lg bg-[#0D0F13] border border-white/[0.07] self-start sm:self-auto" id="heat-tolerance-group" role="group" aria-label="Heat tolerance">
+                <button type="button" data-tol="low" aria-pressed="false" class="btn-press min-h-[34px] px-3 py-1 text-xs font-medium rounded-md cursor-pointer border-none">Low</button>
+                <button type="button" data-tol="medium" aria-pressed="true" class="btn-press min-h-[34px] px-3 py-1 text-xs font-semibold rounded-md cursor-pointer border-none">Med</button>
+                <button type="button" data-tol="high" aria-pressed="false" class="btn-press min-h-[34px] px-3 py-1 text-xs font-medium rounded-md cursor-pointer border-none">High</button>
               </div>
             </div>
           </div>
@@ -440,408 +420,362 @@
 
       <!-- FULL WIDTH: Predicted Race Times -->
       <section class="lg:col-span-12">
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50">
-          <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-800/80">
-            <i data-lucide="award" class="w-4 h-4 text-brand-accent"></i>
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Predicted Race Times</h3>
+        <div class="surface-panel p-5 sm:p-6">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.07]">
+            <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-white flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4 text-brand-accent"></i>
+              <span>Predicted race times</span>
+            </h3>
+            <span class="text-xs text-zinc-500">Distance-weighted thermal adjustment</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">5K</span>
-              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-5k">--:--</span>
-              <span class="block text-xs font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-5k-weather">Adj: --</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07]">
+            <div class="py-2 sm:py-0 sm:pr-5">
+              <span class="text-xs font-medium text-zinc-400">5K</span>
+              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-5k">00:00</span>
+              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-5k-weather">Adj: 00:00</span>
             </div>
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">10K</span>
-              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-10k">--:--</span>
-              <span class="block text-xs font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-10k-weather">Adj: --</span>
+            <div class="py-2 sm:py-0 sm:px-5">
+              <span class="text-xs font-medium text-zinc-400">10K</span>
+              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-10k">00:00</span>
+              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-10k-weather">Adj: 00:00</span>
             </div>
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">Half Marathon</span>
-              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-half">--:--</span>
-              <span class="block text-xs font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-half-weather">Adj: --</span>
+            <div class="py-2 sm:py-0 sm:px-5">
+              <span class="text-xs font-medium text-zinc-400">Half marathon</span>
+              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-half">00:00</span>
+              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-half-weather">Adj: 00:00</span>
             </div>
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 transition duration-200 hover:border-slate-700/30 hover:bg-slate-900/60 shadow-inner">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">Full Marathon</span>
-              <span class="block text-lg font-extrabold font-mono text-white mt-1" id="equiv-full">--:--</span>
-              <span class="block text-xs font-bold text-brand-amberAccent mt-1 font-mono" id="equiv-full-weather">Adj: --</span>
+            <div class="py-2 sm:py-0 sm:pl-5">
+              <span class="text-xs font-medium text-zinc-400">Full marathon</span>
+              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-full">00:00</span>
+              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-full-weather">Adj: 00:00</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- FULL WIDTH: Pinned Scenario Comparison (shown when 1+ scenarios pinned) -->
+      <!-- FULL WIDTH: Pinned Scenario Comparison -->
       <section class="lg:col-span-12 hidden" id="scenarios-section">
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl">
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800/80">
-            <div class="flex items-center gap-2">
+        <div class="surface-panel p-5 sm:p-6">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.07]">
+            <h3 class="text-[15px] font-semibold tracking-[-0.015em] text-white flex items-center gap-2">
               <i data-lucide="pin" class="w-4 h-4 text-brand-accent"></i>
-              <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Scenario Comparison</h3>
-            </div>
-            <span class="text-xs text-slate-400 font-mono">Side-by-side weather impact</span>
+              <span>Scenario comparison</span>
+            </h3>
+            <span class="text-xs text-zinc-500">Pinned weather &amp; pace snapshots</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="scenarios-grid"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="scenarios-grid"></div>
         </div>
       </section>
     </div>
 
-    <!-- TAB 2 CONTENT: Pacing & Chart -->
+    <!-- TAB 2: Pacing & Chart -->
     <div id="tab-content-paces" role="tabpanel" aria-labelledby="tab-paces" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
 
-      <!-- LEFT COLUMN: SVG Pace Shift Chart -->
-      <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 flex flex-col gap-4 flex-1">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-              <i data-lucide="bar-chart-3" class="w-4 h-4 text-brand-amberAccent"></i>
-              <span>Thermal Impact: Pace Shift Analysis</span>
-            </h3>
+      <!-- LEFT: Native SVG Pace Shift Chart (5 cols) -->
+      <section class="lg:col-span-5 flex flex-col">
+        <div class="surface-panel p-5 sm:p-6 flex flex-col gap-4 flex-1">
+          <div class="pb-3.5 border-b border-white/[0.07]">
+            <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i>
+              <span>Thermal pace shift</span>
+            </h2>
+            <p class="text-xs text-zinc-400 mt-1" id="chart-description-text">
+              Seconds per km the heat adds to each pace zone.
+            </p>
           </div>
 
-          <p class="text-xs text-slate-300 font-medium leading-relaxed" id="chart-description-text">
-            Seconds per km the heat adds to each pace zone.
-          </p>
-
-          <div class="relative w-full overflow-hidden bg-slate-900/50 rounded-xl border border-slate-800/80 p-3 sm:p-4 flex-1 flex items-center justify-center">
-            <div id="chart-placeholder" class="py-12 text-center text-slate-400 font-bold italic text-sm">
-              Enter a race time and set weather conditions to see how heat affects each pace zone.
+          <div class="flex-1 flex items-center justify-center min-h-[260px]">
+            <div id="chart-placeholder" class="py-10 text-center text-zinc-500 text-xs max-w-[34ch]">
+              Enter a race time on Race Setup to visualize heat penalties across all five zones.
             </div>
             <div id="pace-shift-chart" class="w-full hidden"></div>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT COLUMN: Training Zones Comparison Grid -->
-      <section class="lg:col-span-6 flex flex-col gap-6 h-full min-h-[480px]">
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl overflow-hidden flex flex-col shadow-xl hover:border-slate-700/50 transition-all duration-300 flex-1">
-          <div class="bg-slate-900/60 border-b border-slate-800 px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+      <!-- RIGHT: Training Zones Table / Cards (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col">
+        <div class="surface-panel overflow-hidden flex flex-col flex-1">
+          <div class="px-5 sm:px-6 py-4 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white flex items-center gap-2">
               <i data-lucide="activity" class="w-4 h-4 text-brand-accent"></i>
-              <span>Adjusted Paces by Zone</span>
-            </h3>
-            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-              <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800/60" id="view-mode-toggle">
-                <button type="button" data-mode="pace" aria-pressed="true" class="btn-press px-2.5 py-1.5 text-xs font-black uppercase tracking-wider rounded-md bg-brand-accent text-brand-dark transition duration-150 shadow-sm cursor-pointer border-none">
-                  Pace
-                </button>
-                <button type="button" data-mode="speed" aria-pressed="false" class="btn-press px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md text-slate-400 hover:text-slate-200 transition duration-150 cursor-pointer border border-transparent bg-transparent">
-                  Speed
-                </button>
+              <span>Adjusted paces by zone</span>
+            </h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-lg bg-[#0D0F13] p-0.5 border border-white/[0.07]" id="view-mode-toggle">
+                <button type="button" data-mode="pace" aria-pressed="true" class="btn-press px-2.5 py-1 text-xs font-semibold rounded-md cursor-pointer border-none">Pace</button>
+                <button type="button" data-mode="speed" aria-pressed="false" class="btn-press px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer border-none">Speed</button>
               </div>
-
-              <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800/60" id="unit-toggle" data-unit-toggle>
-                <button type="button" data-unit="metric" aria-pressed="true" class="btn-press px-2.5 py-1 text-xs font-black uppercase tracking-wider rounded-md bg-brand-accent text-brand-dark transition duration-150 shadow-sm cursor-pointer border-none">
-                  Metric
-                </button>
-                <button type="button" data-unit="imperial" aria-pressed="false" class="btn-press px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md text-slate-400 hover:text-slate-200 transition duration-150 cursor-pointer border border-transparent bg-transparent">
-                  Imperial
-                </button>
+              <div class="inline-flex rounded-lg bg-[#0D0F13] p-0.5 border border-white/[0.07]" id="unit-toggle" data-unit-toggle>
+                <button type="button" data-unit="metric" aria-pressed="true" class="btn-press px-2.5 py-1 text-xs font-semibold rounded-md cursor-pointer border-none">Metric</button>
+                <button type="button" data-unit="imperial" aria-pressed="false" class="btn-press px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer border-none">Imperial</button>
               </div>
-
-              <span class="text-xs font-bold bg-slate-950 px-2.5 py-1.5 text-brand-amberAccent rounded-lg border border-brand-amberAccent/20 uppercase tracking-wider font-mono shadow-inner shrink-0" id="current-multiplier-badge">x1.000 Penalty</span>
+              <span class="text-xs font-mono font-medium text-amber-400 px-2 py-1 rounded-md bg-amber-500/10 border border-amber-500/20" id="current-multiplier-badge">x1.000 Penalty</span>
             </div>
           </div>
 
-          <!-- Desktop Table View -->
-          <div class="hidden md:block overflow-x-auto">
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto flex-1">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-900/80 text-xs text-slate-400 font-black uppercase tracking-wider border-b border-slate-800/80">
-                  <th class="px-5 py-4 min-w-[180px]">Training Zone</th>
-                  <th class="px-4 py-4 text-center">VO2Max %</th>
-                  <th class="px-4 py-4 text-right" id="th-baseline">Baseline</th>
-                  <th class="px-4 py-4 text-right text-brand-amberAccent font-bold" id="th-adjusted">Adjusted</th>
-                  <th class="px-5 py-4 text-center" id="th-shift">Pace Shift</th>
+                <tr class="text-[11px] text-zinc-400 font-medium border-b border-white/[0.07] bg-[#0D0F13]/60">
+                  <th class="px-5 py-3">Zone</th>
+                  <th class="px-3 py-3 text-center">VO2Max</th>
+                  <th class="px-4 py-3 text-right" id="th-baseline">Baseline</th>
+                  <th class="px-4 py-3 text-right text-amber-400" id="th-adjusted">Adjusted</th>
+                  <th class="px-5 py-3 text-right" id="th-shift">Shift</th>
                 </tr>
               </thead>
-              <tbody id="zones-table-body" class="divide-y divide-slate-700 text-xs font-medium">
+              <tbody id="zones-table-body" class="divide-y divide-white/[0.06] text-xs">
                 <tr>
-                  <td colspan="5" class="px-6 py-10 text-center text-slate-400 font-bold italic bg-[#121B2E]">
-                    Provide performance inputs to generate VDOT training boundaries.
+                  <td colspan="5" class="px-6 py-10 text-center text-zinc-500">
+                    Provide performance inputs on Race Setup to generate VDOT training zones.
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <!-- Mobile Cards View -->
-          <div class="block md:hidden p-4 space-y-3 bg-[#0a0f1d]" id="zones-cards-container">
-            <div class="py-10 text-center text-slate-400 font-bold italic">
-              Provide performance inputs to generate VDOT training boundaries.
+          <!-- Mobile Cards -->
+          <div class="block md:hidden divide-y divide-white/[0.07]" id="zones-cards-container">
+            <div class="p-6 text-center text-zinc-500 text-xs">
+              Provide performance inputs on Race Setup to generate VDOT training zones.
             </div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- TAB 3 CONTENT: Coach, Forecast & Splits -->
+    <!-- TAB 3: Coach, Forecast & Splits -->
     <div id="tab-content-insights" role="tabpanel" aria-labelledby="tab-insights" class="hidden flex flex-col gap-6 w-full">
 
       <!-- Weather-first guidance nudge -->
       <div id="no-performance-nudge" class="hidden">
-        <div class="flex items-center justify-between gap-3 bg-brand-amberAccent/10 border border-brand-amberAccent/25 rounded-xl px-4 py-3">
-          <p class="text-xs text-slate-300 font-medium">No race time entered — showing weather-only guidance. Add a performance on Race Setup to unlock personalized paces.</p>
-          <button type="button" id="no-performance-nudge-btn" class="btn-press shrink-0 px-3 py-2 bg-brand-amberAccent/20 hover:bg-brand-amberAccent/30 text-brand-amberAccent border border-brand-amberAccent/30 rounded-lg text-xs font-black transition cursor-pointer">Go to Setup</button>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-500/[0.08] border border-amber-500/25 rounded-xl px-4 py-3">
+          <p class="text-xs text-zinc-200 leading-relaxed">Showing weather-only guidance. Add a recent race time on Race Setup to unlock personalized VDOT paces and splits.</p>
+          <button type="button" id="no-performance-nudge-btn" class="btn-press shrink-0 px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-lg text-xs font-semibold transition cursor-pointer self-start sm:self-auto">Go to Setup</button>
         </div>
       </div>
 
-      <!-- Dynamic Coaching Advisory & ELS Meter -->
-      <section>
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50 grid grid-cols-1 md:grid-cols-12 gap-6" id="advisory-panel">
-          <!-- Left: Environmental Load Score Meter -->
-          <div class="md:col-span-4 flex flex-col justify-between bg-slate-900/40 rounded-xl p-5 border border-slate-800/80 shadow-inner">
-            <div>
-              <h3 class="text-xs font-black text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                <i data-lucide="gauge" class="w-4 h-4 text-brand-accent"></i>
-                <span>Environmental Load</span>
-              </h3>
-              <p class="text-xs text-slate-400 font-bold font-mono uppercase tracking-wider">0 = Ideal / 100 = Extreme</p>
-            </div>
-
-            <div class="my-5 text-center">
-              <span class="text-5xl font-black font-mono tracking-tighter text-white" id="advisory-penalty-pct">0</span>
-              <span class="block text-xs font-black text-brand-accent mt-1 uppercase font-mono tracking-wide" id="advisory-level-label">Ideal</span>
-            </div>
-
-            <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden shadow-inner border border-slate-800/50">
-              <div id="advisory-progress-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300 progress-shimmer" style="width: 0%"></div>
-            </div>
-
-            <div class="flex justify-between text-[11px] font-bold text-slate-400 mt-2 font-mono">
-              <span>0 Ideal</span>
-              <span>40 Warm</span>
-              <span>60 Hard</span>
-              <span>100 Max</span>
-            </div>
-
-            <div id="els-breakdown" class="mt-3 pt-3 border-t border-slate-800/50 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-mono font-bold">
-              <span class="text-orange-400">Heat +0</span>
-              <span class="text-amber-400">Humidity +0</span>
-              <span class="text-cyan-400">Wind -0</span>
-              <span class="text-yellow-400">Solar +0</span>
+      <!-- Primary Coaching Briefing -->
+      <section class="surface-panel p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6" id="advisory-panel">
+        <!-- Left: ELS Score & 4-Factor Ledger -->
+        <div class="md:col-span-4 flex flex-col justify-between gap-5 md:pr-6 md:border-r md:border-white/[0.07]">
+          <div>
+            <span class="text-xs font-medium text-zinc-400">Environmental load score</span>
+            <div class="flex items-baseline gap-3 mt-2">
+              <span class="text-5xl font-semibold font-mono tracking-[-0.03em] text-white tabular-nums" id="advisory-penalty-pct">0</span>
+              <span class="text-sm font-semibold text-brand-accent" id="advisory-level-label">Ideal</span>
             </div>
           </div>
 
-          <!-- Right: Coaching Advice & Share Actions -->
-          <div class="md:col-span-8 flex flex-col justify-between gap-5">
-            <div>
-              <div class="flex items-center gap-2 mb-3 pb-3 border-b border-slate-800/80">
-                <i data-lucide="info" class="w-4 h-4 text-brand-accent"></i>
-                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Coaching Advice</h3>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs mt-2">
-                <div class="space-y-2">
-                  <h4 class="font-bold text-white flex items-center gap-1.5 uppercase tracking-wide text-xs">
-                    <span class="w-2 h-2 rounded-full bg-brand-accent shrink-0 shadow-sm shadow-brand-accent/50"></span>
-                    Pacing Strategy
-                  </h4>
-                  <div id="coaching-pacing">
-                    <p class="text-slate-300 font-bold">Hold targets exactly.</p>
-                    <p class="text-slate-400 mt-1">No compensation necessary.</p>
-                  </div>
-                </div>
-                <div class="space-y-2">
-                  <h4 class="font-bold text-white flex items-center gap-1.5 uppercase tracking-wide text-xs">
-                    <span class="w-2 h-2 rounded-full bg-brand-accent shrink-0 shadow-sm shadow-brand-accent/50"></span>
-                    Hydration
-                  </h4>
-                  <div id="coaching-hydration">
-                    <p class="text-slate-300 font-bold">Normal fluid intake.</p>
-                    <p class="text-slate-400 mt-1">300-500ml/hr, sodium after key efforts.</p>
-                  </div>
-                </div>
-              </div>
+          <div>
+            <div class="w-full bg-white/[0.07] rounded-full h-1.5 overflow-hidden">
+              <div id="advisory-progress-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
-
-            <div class="mt-2 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-400">
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="feedback-btn" class="btn-press flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700/60 text-slate-300 rounded-lg font-bold text-xs transition cursor-pointer" aria-label="Rate recommendation accuracy">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                  <span>Rate accuracy</span>
-                </button>
-                <button type="button" id="copy-clipboard-btn" class="btn-press flex items-center gap-2 px-3.5 py-2 bg-brand-accent/10 hover:bg-brand-accent/20 border border-brand-accent/20 text-brand-accent rounded-lg font-black text-xs transition cursor-pointer" aria-label="Copy pacing card to clipboard">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                  <span>Copy Pacing Card</span>
-                </button>
-                <button type="button" id="share-link-btn" class="btn-press flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700/60 text-slate-200 rounded-lg font-bold text-xs transition cursor-pointer" aria-label="Copy shareable link">
-                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                  <span>Share Link</span>
-                </button>
-              </div>
+            <div class="flex justify-between text-[11px] text-zinc-500 mt-1.5 font-mono">
+              <span>0</span><span>40</span><span>60</span><span>100</span>
             </div>
+          </div>
 
-            <!-- Feedback Panel -->
-            <div id="feedback-panel" class="mt-2 pt-3 border-t border-slate-800/50 hidden">
-              <p class="text-xs text-slate-400 font-bold mb-2">Was today's recommendation accurate?</p>
-              <div class="flex flex-wrap gap-2" id="feedback-options">
-                <button type="button" data-fb="conservative" class="btn-press px-3 py-1.5 text-xs font-bold rounded border border-slate-700 text-slate-400 hover:text-amber-400 hover:border-amber-500/30 transition cursor-pointer">Too conservative</button>
-                <button type="button" data-fb="accurate" class="btn-press px-3 py-1.5 text-xs font-bold rounded border border-slate-700 text-slate-400 hover:text-emerald-400 hover:border-emerald-500/30 transition cursor-pointer">Just right</button>
-                <button type="button" data-fb="aggressive" class="btn-press px-3 py-1.5 text-xs font-bold rounded border border-slate-700 text-slate-400 hover:text-rose-400 hover:border-rose-500/30 transition cursor-pointer">Too aggressive</button>
-              </div>
-              <p class="text-xs text-slate-400 mt-1.5 font-mono" id="feedback-status"></p>
-            </div>
+          <div id="els-breakdown" class="pt-3 border-t border-white/[0.06] grid grid-cols-2 gap-y-1.5 gap-x-3 text-xs font-mono">
+            <span class="text-orange-400">Heat +0</span>
+            <span class="text-amber-400">Humidity +0</span>
+            <span class="text-brand-accent">Wind -0</span>
+            <span class="text-yellow-400">Solar +0</span>
           </div>
         </div>
-      </section>
 
-      <!-- Selectable Training Recommendations Grid -->
-      <section>
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl p-5 sm:p-6 shadow-xl transition-all duration-300 hover:border-slate-700/50">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4 pb-3 border-b border-slate-800/80">
-            <div class="flex items-center gap-2">
-              <i data-lucide="target" class="w-4 h-4 text-brand-accent"></i>
-              <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Today's Training Recommendations</h3>
+        <!-- Right: Pacing & Hydration Strategy + Action Bar -->
+        <div class="md:col-span-8 flex flex-col justify-between gap-5">
+          <div>
+            <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white mb-4">Coaching briefing</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs leading-relaxed">
+              <div>
+                <h3 class="text-xs font-medium text-zinc-400 mb-1.5">Pacing strategy</h3>
+                <div id="coaching-pacing" class="max-w-[42ch]">
+                  <p class="text-zinc-100 font-medium">Hold targets exactly.</p>
+                  <p class="text-zinc-400 mt-1">No compensation necessary.</p>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xs font-medium text-zinc-400 mb-1.5">Hydration</h3>
+                <div id="coaching-hydration" class="max-w-[42ch]">
+                  <p class="text-zinc-100 font-medium">Normal fluid intake.</p>
+                  <p class="text-zinc-400 mt-1">300-500ml/hr, sodium after key efforts.</p>
+                </div>
+              </div>
             </div>
-            <span class="text-[11px] text-slate-400">Select a workout to tailor actions &amp; splits</span>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="recommendations-grid"></div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/50" id="actions-container" style="display:none;">
-            <h4 class="text-xs font-black text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-              <i data-lucide="list-checks" class="w-3.5 h-3.5 text-brand-accent"></i>
-              <span>Suggested Actions — <span id="actions-workout-label" class="text-white">Easy Run</span></span>
-            </h4>
-            <div class="flex flex-col gap-1.5" id="actions-list"></div>
-          </div>
-
-          <!-- Progressive Disclosure: Why? -->
-          <div class="mt-3 pt-3 border-t border-slate-800/30 border-l-2 border-l-brand-accent/50 pl-4">
-            <button type="button" class="why-toggle flex items-center gap-1.5 w-full text-left cursor-pointer bg-transparent border-none p-0 hover:opacity-80 transition" aria-expanded="false" aria-controls="why-panel">
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-brand-accent transition-transform duration-200 why-chevron"></i>
-              <span class="text-xs font-black text-slate-400 uppercase tracking-wider hover:text-slate-300 transition">Why these recommendations?</span>
+          <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center gap-2">
+            <button type="button" id="copy-clipboard-btn" class="btn-press flex items-center gap-1.5 px-3.5 py-2 bg-brand-accent text-[#0A0B0E] hover:bg-brand-accentHover rounded-lg font-semibold text-xs transition cursor-pointer" aria-label="Copy pacing card to clipboard">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy pacing card</span>
             </button>
-            <div id="why-panel" class="collapsible-content collapsed hidden mt-3" style="max-height: 0px;">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pb-1">
-                <div class="space-y-2">
-                  <h5 class="font-bold text-white text-xs uppercase tracking-wide">Environmental Factors</h5>
-                  <div class="space-y-1 font-mono text-xs" id="why-els-breakdown">
-                    <div class="flex justify-between"><span class="text-slate-400">Heat contribution:</span><span class="text-orange-400 font-bold" id="why-heat">+0</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Humidity contribution:</span><span class="text-amber-400 font-bold" id="why-humidity">+0</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Wind cooling effect:</span><span class="text-cyan-400 font-bold" id="why-wind">-0</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Solar load:</span><span class="text-yellow-400 font-bold" id="why-solar">+0</span></div>
-                    <div class="flex justify-between border-t border-slate-800 pt-1"><span class="text-white font-bold">Total ELS:</span><span class="text-white font-bold" id="why-els">0</span></div>
-                  </div>
-                </div>
-                <div class="space-y-2">
-                  <h5 class="font-bold text-white text-xs uppercase tracking-wide">Raw Conditions</h5>
-                  <div class="space-y-1 font-mono text-xs" id="why-raw-data">
-                    <div class="flex justify-between"><span class="text-slate-400">Temperature:</span><span class="text-slate-200" id="why-temp">15°C</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Humidity:</span><span class="text-slate-200" id="why-rh">50%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Dew Point:</span><span class="text-slate-200" id="why-dp">--</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Wind:</span><span class="text-slate-200" id="why-wind-val">0 km/h</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Cloud Cover:</span><span class="text-slate-200" id="why-cloud">50%</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Pace Multiplier:</span><span class="text-slate-200" id="why-mpace">x1.000</span></div>
-                  </div>
-                </div>
+            <button type="button" id="share-link-btn" class="btn-press flex items-center gap-1.5 px-3 py-2 bg-[#161920] hover:bg-[#1E222B] border border-white/[0.08] text-zinc-200 rounded-lg font-medium text-xs transition cursor-pointer" aria-label="Copy shareable link">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Share link</span>
+            </button>
+            <button type="button" id="feedback-btn" class="btn-press flex items-center gap-1.5 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.05] rounded-lg font-medium text-xs transition cursor-pointer" aria-label="Rate recommendation accuracy">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>Rate accuracy</span>
+            </button>
+          </div>
+
+          <div id="feedback-panel" class="pt-3 border-t border-white/[0.06] hidden">
+            <p class="text-xs text-zinc-400 mb-2">Was today's recommendation accurate?</p>
+            <div class="flex flex-wrap gap-2" id="feedback-options">
+              <button type="button" data-fb="conservative" class="btn-press px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.08] text-zinc-300 hover:text-amber-300 hover:border-amber-500/30 transition cursor-pointer">Too conservative</button>
+              <button type="button" data-fb="accurate" class="btn-press px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.08] text-zinc-300 hover:text-emerald-300 hover:border-emerald-500/30 transition cursor-pointer">Just right</button>
+              <button type="button" data-fb="aggressive" class="btn-press px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.08] text-zinc-300 hover:text-rose-300 hover:border-rose-500/30 transition cursor-pointer">Too aggressive</button>
+            </div>
+            <p class="text-xs text-zinc-400 mt-1.5 font-mono" id="feedback-status"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selectable Workout Recommendations -->
+      <section class="surface-panel p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-4 mb-4 border-b border-white/[0.07]">
+          <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white">Today's workout suitability</h2>
+          <span class="text-xs text-zinc-500">Select a workout to tailor actions and highlight splits</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5" id="recommendations-grid"></div>
+
+        <div class="mt-5 pt-4 border-t border-white/[0.07]" id="actions-container" style="display:none;">
+          <h3 class="text-xs font-medium text-zinc-400 mb-2.5">
+            Suggested actions for <span id="actions-workout-label" class="text-white font-semibold">Easy Run</span>
+          </h3>
+          <div class="flex flex-col gap-2" id="actions-list"></div>
+        </div>
+
+        <!-- Progressive Disclosure: Calculation Breakdown -->
+        <div class="mt-4 pt-4 border-t border-white/[0.07]">
+          <button type="button" class="why-toggle flex items-center gap-1.5 text-left cursor-pointer bg-transparent border-none p-0 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition" aria-expanded="false" aria-controls="why-panel">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-brand-accent transition-transform duration-200 why-chevron"></i>
+            <span>Calculation breakdown</span>
+          </button>
+          <div id="why-panel" class="collapsible-content collapsed hidden mt-4" style="max-height: 0px;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
+              <div class="space-y-1.5 font-mono" id="why-els-breakdown">
+                <h4 class="font-sans font-medium text-zinc-300 mb-2">Environmental factors</h4>
+                <div class="flex justify-between"><span class="text-zinc-400">Heat contribution</span><span class="text-orange-400" id="why-heat">+0</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Humidity contribution</span><span class="text-amber-400" id="why-humidity">+0</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Wind cooling</span><span class="text-brand-accent" id="why-wind">-0</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Solar load</span><span class="text-yellow-400" id="why-solar">+0</span></div>
+                <div class="flex justify-between border-t border-white/[0.07] pt-1.5"><span class="text-white font-semibold">Total ELS</span><span class="text-white font-semibold" id="why-els">0</span></div>
+              </div>
+              <div class="space-y-1.5 font-mono" id="why-raw-data">
+                <h4 class="font-sans font-medium text-zinc-300 mb-2">Input conditions</h4>
+                <div class="flex justify-between"><span class="text-zinc-400">Temperature</span><span class="text-zinc-200" id="why-temp">15°C</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Humidity</span><span class="text-zinc-200" id="why-rh">50%</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Dew point</span><span class="text-zinc-200" id="why-dp">0.0°C</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Wind</span><span class="text-zinc-200" id="why-wind-val">0 km/h</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Cloud cover</span><span class="text-zinc-200" id="why-cloud">50%</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Pace multiplier</span><span class="text-zinc-200" id="why-mpace">x1.000</span></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Interactive Hourly Forecast Timeline -->
-      <section id="forecast-section" style="display:none;">
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl transition-all duration-300 hover:border-slate-700/50">
-          <button type="button" class="forecast-toggle flex items-center gap-2 w-full p-5 sm:p-6 pb-3 cursor-pointer bg-transparent border-none text-left hover:opacity-80 transition" aria-expanded="true">
+      <!-- Interactive Hourly Forecast -->
+      <section id="forecast-section" style="display:none;" class="surface-panel">
+        <button type="button" class="forecast-toggle flex items-center justify-between gap-2 w-full p-5 sm:p-6 pb-3 cursor-pointer bg-transparent border-none text-left hover:opacity-90 transition" aria-expanded="true">
+          <div class="flex items-center gap-2">
             <i data-lucide="clock" class="w-4 h-4 text-brand-accent"></i>
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex-1">Hourly Forecast (Click any hour to preview)</h3>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 forecast-chevron" style="transform: rotate(180deg);"></i>
-          </button>
-          <div class="collapsible-content expanded forecast-panel">
-            <div class="p-5 sm:p-6 pt-2">
-              <div class="flex items-center gap-2 mb-3">
-                <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
-                <span class="text-xs font-bold text-white" id="best-time-text">Best window to run: --</span>
-              </div>
-              <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1 sm:gap-1.5" id="forecast-timeline"></div>
+            <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white">Hourly forecast</h2>
+            <span class="hidden sm:inline text-xs text-zinc-500">Click any hour to preview</span>
+          </div>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform duration-200 forecast-chevron" style="transform: rotate(180deg);"></i>
+        </button>
+        <div class="collapsible-content expanded forecast-panel">
+          <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-1">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span class="text-xs font-medium text-zinc-200" id="best-time-text">Best window to run: pending</span>
             </div>
+            <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1 sm:gap-1.5" id="forecast-timeline"></div>
           </div>
         </div>
       </section>
 
-      <!-- Track & Split Calculator (E, M, T, I, R) -->
-      <section>
-        <div class="card-premium bg-brand-panel border border-slate-800/80 rounded-xl transition-all duration-300 hover:border-slate-700/50">
-          <button type="button" class="splits-toggle flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-2.5 w-full p-5 sm:p-6 cursor-pointer bg-transparent border-none text-left hover:opacity-80 transition" aria-expanded="false">
-            <div class="flex items-center gap-2.5 flex-1 min-w-0">
-              <i data-lucide="repeat" class="w-4 h-4 text-brand-accent shrink-0"></i>
-              <div class="min-w-0">
-                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest">Track Splits</h2>
-                <p class="text-xs text-slate-400 font-medium mt-0.5 hidden sm:block">Project target laps based on today's weather conditions.</p>
-              </div>
+      <!-- Track & Split Calculator -->
+      <section class="surface-panel">
+        <button type="button" class="splits-toggle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 w-full p-5 sm:p-6 cursor-pointer bg-transparent border-none text-left hover:opacity-90 transition" aria-expanded="false">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="repeat" class="w-4 h-4 text-brand-accent shrink-0"></i>
+            <div>
+              <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-white">Track splits</h2>
+              <p class="text-xs text-zinc-500 hidden sm:block">Projected lap times adjusted for current conditions</p>
             </div>
-            <div class="flex items-center gap-3 shrink-0 ml-6 sm:ml-0">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Target:</span>
-                <span class="text-sm font-black text-brand-accent font-mono" id="split-dist-display">1000m</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs font-mono text-brand-accent font-medium" id="split-dist-display">1000m</span>
+            <select id="split-distance-select" aria-label="Split distance" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#161920] text-white font-mono cursor-pointer" onclick="event.stopPropagation()">
+              <option value="200">200m</option>
+              <option value="400">400m</option>
+              <option value="800">800m</option>
+              <option value="1000" selected>1km</option>
+              <option value="1609.34">1 Mile</option>
+              <option value="5000">5km</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform duration-200 splits-chevron"></i>
+          </div>
+        </button>
+        <div class="collapsible-content collapsed hidden splits-panel" style="max-height: 0px;">
+          <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-1">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="split-calculator-container">
+              <div id="split-card-e" class="surface-inset p-3.5 flex flex-col gap-2.5 transition">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-semibold text-white">Easy</span>
+                  <span class="text-[11px] font-mono text-indigo-300">E</span>
+                </div>
+                <div class="space-y-1 text-xs font-mono">
+                  <div class="flex justify-between"><span class="text-zinc-500">Base</span><span class="text-zinc-300" id="split-base-e">00:00</span></div>
+                  <div class="flex justify-between"><span class="text-amber-400">Adj</span><span class="text-amber-300 font-semibold" id="split-adj-e">00:00</span></div>
+                </div>
               </div>
-              <div class="w-px h-4 bg-slate-700"></div>
-              <label for="split-distance-select" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Split:</label>
-              <select id="split-distance-select" class="px-3 py-2 text-xs font-bold rounded-lg border border-slate-700 bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-accent text-white font-mono cursor-pointer" onclick="event.stopPropagation()">
-                <option value="200">200m</option>
-                <option value="400">400m</option>
-                <option value="800">800m</option>
-                <option value="1000" selected>1km</option>
-                <option value="1609.34">1 Mile</option>
-                <option value="5000">5km</option>
-              </select>
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 ml-1 transition-transform duration-200 splits-chevron"></i>
-            </div>
-          </button>
-          <div class="collapsible-content collapsed hidden splits-panel" style="max-height: 0px;">
-            <div class="p-5 sm:p-6 pt-1">
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="split-calculator-container">
-                <div id="split-card-e" class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 shadow-inner transition">
-                  <div class="flex justify-between items-center pb-2 border-b border-slate-800/50">
-                    <span class="text-xs font-black text-white uppercase tracking-tight">Easy</span>
-                    <span class="text-xs font-black px-1.5 py-0.5 bg-indigo-500/20 text-indigo-300 rounded font-mono">E</span>
-                  </div>
-                  <div class="space-y-1.5 text-xs font-medium font-mono">
-                    <div class="flex justify-between"><span class="text-slate-400">Base:</span><span class="font-bold text-slate-300" id="split-base-e">--:--</span></div>
-                    <div class="flex justify-between bg-brand-amberAccent/10 text-brand-amberAccent px-2 py-1.5 rounded-lg border border-brand-amberAccent/20"><span class="font-bold">Adj:</span><span class="font-black" id="split-adj-e">--:--</span></div>
-                  </div>
+              <div id="split-card-m" class="surface-inset p-3.5 flex flex-col gap-2.5 transition">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-semibold text-white">Marathon</span>
+                  <span class="text-[11px] font-mono text-teal-300">M</span>
                 </div>
-                <div id="split-card-m" class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 shadow-inner transition">
-                  <div class="flex justify-between items-center pb-2 border-b border-slate-800/50">
-                    <span class="text-xs font-black text-white uppercase tracking-tight">Marathon</span>
-                    <span class="text-xs font-black px-1.5 py-0.5 bg-teal-500/20 text-teal-300 rounded font-mono">M</span>
-                  </div>
-                  <div class="space-y-1.5 text-xs font-medium font-mono">
-                    <div class="flex justify-between"><span class="text-slate-400">Base:</span><span class="font-bold text-slate-300" id="split-base-m">--:--</span></div>
-                    <div class="flex justify-between bg-brand-amberAccent/10 text-brand-amberAccent px-2 py-1.5 rounded-lg border border-brand-amberAccent/20"><span class="font-bold">Adj:</span><span class="font-black" id="split-adj-m">--:--</span></div>
-                  </div>
+                <div class="space-y-1 text-xs font-mono">
+                  <div class="flex justify-between"><span class="text-zinc-500">Base</span><span class="text-zinc-300" id="split-base-m">00:00</span></div>
+                  <div class="flex justify-between"><span class="text-amber-400">Adj</span><span class="text-amber-300 font-semibold" id="split-adj-m">00:00</span></div>
                 </div>
-                <div id="split-card-t" class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 shadow-inner transition">
-                  <div class="flex justify-between items-center pb-2 border-b border-slate-800/50">
-                    <span class="text-xs font-black text-white uppercase tracking-tight">Threshold</span>
-                    <span class="text-xs font-black px-1.5 py-0.5 bg-amber-500/20 text-amber-300 rounded font-mono">T</span>
-                  </div>
-                  <div class="space-y-1.5 text-xs font-medium font-mono">
-                    <div class="flex justify-between"><span class="text-slate-400">Base:</span><span class="font-bold text-slate-300" id="split-base-t">--:--</span></div>
-                    <div class="flex justify-between bg-brand-amberAccent/10 text-brand-amberAccent px-2 py-1.5 rounded-lg border border-brand-amberAccent/20"><span class="font-bold">Adj:</span><span class="font-black" id="split-adj-t">--:--</span></div>
-                  </div>
+              </div>
+              <div id="split-card-t" class="surface-inset p-3.5 flex flex-col gap-2.5 transition">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-semibold text-white">Threshold</span>
+                  <span class="text-[11px] font-mono text-amber-300">T</span>
                 </div>
-                <div id="split-card-i" class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 shadow-inner transition">
-                  <div class="flex justify-between items-center pb-2 border-b border-slate-800/50">
-                    <span class="text-xs font-black text-white uppercase tracking-tight">Interval</span>
-                    <span class="text-xs font-black px-1.5 py-0.5 bg-rose-500/20 text-rose-300 rounded font-mono">I</span>
-                  </div>
-                  <div class="space-y-1.5 text-xs font-medium font-mono">
-                    <div class="flex justify-between"><span class="text-slate-400">Base:</span><span class="font-bold text-slate-300" id="split-base-i">--:--</span></div>
-                    <div class="flex justify-between bg-brand-amberAccent/10 text-brand-amberAccent px-2 py-1.5 rounded-lg border border-brand-amberAccent/20"><span class="font-bold">Adj:</span><span class="font-black" id="split-adj-i">--:--</span></div>
-                  </div>
+                <div class="space-y-1 text-xs font-mono">
+                  <div class="flex justify-between"><span class="text-zinc-500">Base</span><span class="text-zinc-300" id="split-base-t">00:00</span></div>
+                  <div class="flex justify-between"><span class="text-amber-400">Adj</span><span class="text-amber-300 font-semibold" id="split-adj-t">00:00</span></div>
                 </div>
-                <div id="split-card-r" class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 shadow-inner transition">
-                  <div class="flex justify-between items-center pb-2 border-b border-slate-800/50">
-                    <span class="text-xs font-black text-white uppercase tracking-tight">Repetition</span>
-                    <span class="text-xs font-black px-1.5 py-0.5 bg-purple-500/20 text-purple-300 rounded font-mono">R</span>
-                  </div>
-                  <div class="space-y-1.5 text-xs font-medium font-mono">
-                    <div class="flex justify-between"><span class="text-slate-400">Base:</span><span class="font-bold text-slate-300" id="split-base-r">--:--</span></div>
-                    <div class="flex justify-between bg-brand-amberAccent/10 text-brand-amberAccent px-2 py-1.5 rounded-lg border border-brand-amberAccent/20"><span class="font-bold">Adj:</span><span class="font-black" id="split-adj-r">--:--</span></div>
-                  </div>
+              </div>
+              <div id="split-card-i" class="surface-inset p-3.5 flex flex-col gap-2.5 transition">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-semibold text-white">Interval</span>
+                  <span class="text-[11px] font-mono text-rose-300">I</span>
+                </div>
+                <div class="space-y-1 text-xs font-mono">
+                  <div class="flex justify-between"><span class="text-zinc-500">Base</span><span class="text-zinc-300" id="split-base-i">00:00</span></div>
+                  <div class="flex justify-between"><span class="text-amber-400">Adj</span><span class="text-amber-300 font-semibold" id="split-adj-i">00:00</span></div>
+                </div>
+              </div>
+              <div id="split-card-r" class="surface-inset p-3.5 flex flex-col gap-2.5 transition">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-semibold text-white">Repetition</span>
+                  <span class="text-[11px] font-mono text-purple-300">R</span>
+                </div>
+                <div class="space-y-1 text-xs font-mono">
+                  <div class="flex justify-between"><span class="text-zinc-500">Base</span><span class="text-zinc-300" id="split-base-r">00:00</span></div>
+                  <div class="flex justify-between"><span class="text-amber-400">Adj</span><span class="text-amber-300 font-semibold" id="split-adj-r">00:00</span></div>
                 </div>
               </div>
             </div>
@@ -851,91 +785,66 @@
     </div>
   </main>
 
-  <!-- Floating Bottom Navigation Bar -->
-  <nav class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-950/90 backdrop-blur-lg border border-slate-800/80 p-1.5 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.7)] flex items-center gap-1 sm:gap-2 max-w-[95vw] w-max" id="floating-bottom-nav" role="tablist" aria-label="Main navigation">
-    <button type="button" id="tab-config" data-tab="config" role="tab" aria-selected="true" aria-controls="tab-content-config" class="flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent whitespace-nowrap border-none text-slate-400 hover:text-slate-200 bg-transparent">
-      <i data-lucide="sliders" class="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true"></i>
-      <span>Race Setup</span>
+  <!-- Mobile Bottom Tab Bar -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0A0B0E]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-3" role="tablist" aria-label="Mobile navigation">
+    <button type="button" data-tab="config" role="tab" aria-selected="true" aria-controls="tab-content-config"
+      class="btn-press flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium cursor-pointer border-none bg-transparent">
+      <i data-lucide="sliders" class="w-4 h-4" aria-hidden="true"></i>
+      <span>Setup</span>
     </button>
-    <button type="button" id="tab-paces" data-tab="paces" role="tab" aria-selected="false" aria-controls="tab-content-paces" class="flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent whitespace-nowrap border-none text-slate-400 hover:text-slate-200 bg-transparent">
-      <i data-lucide="activity" class="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true"></i>
+    <button type="button" data-tab="paces" role="tab" aria-selected="false" aria-controls="tab-content-paces"
+      class="btn-press flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium cursor-pointer border-none bg-transparent">
+      <i data-lucide="activity" class="w-4 h-4" aria-hidden="true"></i>
       <span>Pacing</span>
     </button>
-    <button type="button" id="tab-insights" data-tab="insights" role="tab" aria-selected="false" aria-controls="tab-content-insights" class="flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent whitespace-nowrap border-none text-slate-400 hover:text-slate-200 bg-transparent">
-      <i data-lucide="award" class="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true"></i>
+    <button type="button" data-tab="insights" role="tab" aria-selected="false" aria-controls="tab-content-insights"
+      class="btn-press flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium cursor-pointer border-none bg-transparent">
+      <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
       <span>Coach</span>
     </button>
   </nav>
 
-  <!-- Toast Notification Container -->
+  <!-- Toast Container -->
   <div id="toast-container" aria-live="polite"></div>
 
-  <!-- About Modal -->
+  <!-- About & Shortcuts Modal -->
   <div id="about-modal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
-    <div id="about-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"></div>
+    <div id="about-modal-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
     <div class="absolute inset-0 flex items-center justify-center p-4">
-      <div class="glass-panel rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto border border-slate-700/50 relative">
-        <button type="button" id="about-modal-close"
-           class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer z-10"
-           aria-label="Close about dialog">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-
-        <div class="p-6 sm:p-8 flex flex-col gap-6">
-          <div class="text-center">
-            <div class="w-14 h-14 bg-brand-accent rounded-xl flex items-center justify-center font-black italic text-2xl shadow-lg shadow-brand-accent/20 text-brand-dark mx-auto mb-3">
-              TP
-            </div>
-            <h2 id="about-modal-title" class="text-xl font-black text-white tracking-tight uppercase">ThermaPace VDOT</h2>
-            <p class="text-xs text-slate-400 font-medium mt-1">Thermal Athletic Performance Engine</p>
-          </div>
-
+      <div class="bg-[#111318] border border-white/[0.1] rounded-2xl shadow-2xl w-full max-w-md max-h-[85vh] overflow-y-auto relative p-6 flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4">
           <div>
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-              <i data-lucide="target" class="w-3.5 h-3.5 text-brand-accent"></i>
-              Purpose
-            </h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              ThermaPace is a VDOT-based pace calculator that adjusts training paces for real-world weather and air quality conditions using a WBGT-inspired Environmental Load Score.
-            </p>
+            <h2 id="about-modal-title" class="text-base font-semibold text-white">ThermaPace VDOT</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Weather &amp; air-quality adjusted running pace calculator</p>
           </div>
+          <button type="button" id="about-modal-close" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer" aria-label="Close about dialog">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
 
-          <div>
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-              <i data-lucide="list-checks" class="w-3.5 h-3.5 text-brand-accent"></i>
-              Keyboard Shortcuts
-            </h3>
-            <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 font-mono">
-              <div class="flex items-center justify-between bg-slate-900/60 px-2.5 py-1.5 rounded-lg border border-slate-800"><span>Tabs</span><kbd class="text-brand-accent font-bold">1 / 2 / 3</kbd></div>
-              <div class="flex items-center justify-between bg-slate-900/60 px-2.5 py-1.5 rounded-lg border border-slate-800"><span>Units</span><kbd class="text-brand-accent font-bold">U</kbd></div>
-              <div class="flex items-center justify-between bg-slate-900/60 px-2.5 py-1.5 rounded-lg border border-slate-800"><span>City Search</span><kbd class="text-brand-accent font-bold">/</kbd></div>
-              <div class="flex items-center justify-between bg-slate-900/60 px-2.5 py-1.5 rounded-lg border border-slate-800"><span>Close Modal</span><kbd class="text-brand-accent font-bold">Esc</kbd></div>
-            </div>
-          </div>
+        <p class="text-xs text-zinc-300 leading-relaxed">
+          Computes Jack Daniels VDOT training zones and adjusts target paces using a WBGT-inspired Environmental Load Score (dew point, air temperature, wind cooling, daytime solar load) plus live Open-Meteo AQI safety overrides.
+        </p>
 
-          <div>
-            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-              <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-accent"></i>
-              Tech Stack
-            </h3>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-1 text-xs font-bold rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">TypeScript</span>
-              <span class="px-2 py-1 text-xs font-bold rounded-md bg-brand-accent/10 text-brand-accent border border-brand-accent/20 font-mono">Tailwind CSS 4</span>
-              <span class="px-2 py-1 text-xs font-bold rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">Vite 6</span>
-              <span class="px-2 py-1 text-xs font-bold rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 font-mono">Native SVG</span>
-              <span class="px-2 py-1 text-xs font-bold rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">Lucide (Bundled)</span>
-            </div>
+        <div>
+          <h3 class="text-xs font-medium text-zinc-400 mb-2">Keyboard shortcuts</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs text-zinc-300 font-mono">
+            <div class="flex items-center justify-between bg-[#161920] px-2.5 py-1.5 rounded-lg border border-white/[0.06]"><span>Tabs</span><kbd class="text-brand-accent">1 / 2 / 3</kbd></div>
+            <div class="flex items-center justify-between bg-[#161920] px-2.5 py-1.5 rounded-lg border border-white/[0.06]"><span>Units</span><kbd class="text-brand-accent">U</kbd></div>
+            <div class="flex items-center justify-between bg-[#161920] px-2.5 py-1.5 rounded-lg border border-white/[0.06]"><span>City search</span><kbd class="text-brand-accent">/</kbd></div>
+            <div class="flex items-center justify-between bg-[#161920] px-2.5 py-1.5 rounded-lg border border-white/[0.06]"><span>Close modal</span><kbd class="text-brand-accent">Esc</kbd></div>
           </div>
+        </div>
 
-          <div class="pt-3 border-t border-slate-800/50 text-center">
-            <p class="text-xs text-slate-400 font-bold font-mono uppercase tracking-wider">Apache 2.0 License · scmlewis</p>
-          </div>
+        <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs text-zinc-500">
+          <span>Apache 2.0 License</span>
+          <a href="https://github.com/scmlewis/thermapace" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition">github.com/scmlewis/thermapace</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Application Entry Point (Bundled by Vite) -->
+  <!-- Application Entry Point -->
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

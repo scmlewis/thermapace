@@ -8,7 +8,7 @@ const STATIC_ASSETS = [
 ];
 
 const CDN_ASSETS = [
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap'
+  'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap'
 ];
 
 const WEATHER_CACHE = 'thermapace-weather-v1';

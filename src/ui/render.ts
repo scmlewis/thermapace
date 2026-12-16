@@ -172,43 +172,43 @@ export function renderScenariosCompare(
       const tempText = formatTemperatureSingle(sc.temperatureC, unit, 0);
       const windText = formatWindSpeed(sc.windSpeedKmh, unit);
       return `
-        <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3 shadow-inner relative">
+        <div class="surface-inset p-4 flex flex-col gap-3 relative">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <h4 class="text-xs font-black text-white truncate" title="${sc.label}">${sc.label}</h4>
-              <p class="text-[11px] text-slate-400 font-mono mt-0.5">${tempText} · ${sc.relativeHumidity}% RH · ${windText}</p>
+              <h4 class="text-xs font-semibold text-white truncate" title="${sc.label}">${sc.label}</h4>
+              <p class="text-[11px] text-zinc-400 font-mono mt-0.5">${tempText} · ${sc.relativeHumidity}% RH · ${windText}</p>
             </div>
-            <button type="button" data-remove-scenario="${sc.id}" aria-label="Remove scenario ${sc.label}" class="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition cursor-pointer shrink-0">
+            <button type="button" data-remove-scenario="${sc.id}" aria-label="Remove scenario ${sc.label}" class="p-1 rounded text-zinc-500 hover:text-rose-400 hover:bg-white/[0.06] transition cursor-pointer shrink-0">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-          <div class="flex items-baseline justify-between border-y border-slate-800/60 py-2">
+          <div class="flex items-baseline justify-between border-y border-white/[0.06] py-2">
             <div>
-              <span class="text-[10px] font-bold text-slate-400 uppercase block">ELS</span>
-              <span class="text-lg font-black font-mono ${colorCls}">${sc.els}</span>
-              <span class="text-[10px] font-bold ${colorCls} ml-1">${sc.category}</span>
+              <span class="text-[11px] text-zinc-500 block">ELS</span>
+              <span class="text-lg font-semibold font-mono ${colorCls}">${sc.els}</span>
+              <span class="text-[11px] font-medium ${colorCls} ml-1">${sc.category}</span>
             </div>
             <div class="text-right">
-              <span class="text-[10px] font-bold text-slate-400 uppercase block">Penalty</span>
-              <span class="text-xs font-mono font-bold text-brand-amberAccent">x${sc.m_pace.toFixed(3)}</span>
+              <span class="text-[11px] text-zinc-500 block">Penalty</span>
+              <span class="text-xs font-mono font-medium text-amber-400">x${sc.m_pace.toFixed(3)}</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
             <div>
-              <span class="text-slate-400 block">5K Adj</span>
-              <span class="text-white font-bold">${sc.equiv5kSec ? durationToFormattedTime(sc.equiv5kSec) : '--:--'}</span>
+              <span class="text-zinc-500 block font-sans">5K adjusted</span>
+              <span class="text-white font-medium">${sc.equiv5kSec ? durationToFormattedTime(sc.equiv5kSec) : '--:--'}</span>
             </div>
             <div>
-              <span class="text-slate-400 block">Marathon Adj</span>
-              <span class="text-white font-bold">${sc.equivFullSec ? durationToFormattedTime(sc.equivFullSec) : '--:--'}</span>
+              <span class="text-zinc-500 block font-sans">Marathon adjusted</span>
+              <span class="text-white font-medium">${sc.equivFullSec ? durationToFormattedTime(sc.equivFullSec) : '--:--'}</span>
             </div>
             <div>
-              <span class="text-slate-400 block">Easy Pace</span>
-              <span class="text-brand-accent font-bold">${sc.easyPaceSecKm ? `${formatPaceNoUnit(sc.easyPaceSecKm, unit)} ${paceUnit}` : '--:--'}</span>
+              <span class="text-zinc-500 block font-sans">Easy pace</span>
+              <span class="text-brand-accent font-medium">${sc.easyPaceSecKm ? `${formatPaceNoUnit(sc.easyPaceSecKm, unit)} ${paceUnit}` : '--:--'}</span>
             </div>
             <div>
-              <span class="text-slate-400 block">Threshold</span>
-              <span class="text-amber-400 font-bold">${sc.thresholdPaceSecKm ? `${formatPaceNoUnit(sc.thresholdPaceSecKm, unit)} ${paceUnit}` : '--:--'}</span>
+              <span class="text-zinc-500 block font-sans">Threshold</span>
+              <span class="text-amber-400 font-medium">${sc.thresholdPaceSecKm ? `${formatPaceNoUnit(sc.thresholdPaceSecKm, unit)} ${paceUnit}` : '--:--'}</span>
             </div>
           </div>
         </div>
@@ -238,13 +238,14 @@ function renderWeatherAndAdvice(
   // Cancelable Dew Point display
   animateDewPoint(document.getElementById('dew-point-val'), t_dp, state.unit, 180);
 
-  // Multiplier badge
-  const badgeEl = document.getElementById('current-multiplier-badge');
-  if (badgeEl) {
-    badgeEl.textContent = `x${m_pace.toFixed(3)} Penalty`;
-    badgeEl.classList.remove('pulse-glow');
-    void badgeEl.offsetWidth;
-    badgeEl.classList.add('pulse-glow');
+  // Multiplier badge & persistent telemetry strip
+  setText('current-multiplier-badge', `x${m_pace.toFixed(3)} Penalty`);
+  setText('telemetry-weather', `${formatTemperatureSingle(state.temperatureC, state.unit, 0)} · ${state.relativeHumidity}%`);
+  setText('telemetry-penalty', `x${m_pace.toFixed(3)}`);
+  const telEls = document.getElementById('telemetry-els');
+  if (telEls) {
+    telEls.textContent = `${els} · ${elsCategory}`;
+    telEls.className = `${ELS_TEXT_COLOR[elsColor]} font-semibold`;
   }
 
   // Dew Point Category Label
@@ -353,17 +354,18 @@ function renderWeatherAndAdvice(
       const recConfig = RECOMMENDATIONS[level];
       const isSelected = state.selectedWorkout === type.id;
       const ringClass = isSelected
-        ? 'ring-2 ring-white/80 shadow-lg shadow-brand-accent/15 scale-[1.02]'
+        ? 'ring-1 ring-white/75 bg-white/[0.06]'
         : 'opacity-85 hover:opacity-100';
 
       recsHtml += `
         <button type="button" data-workout="${type.id}" aria-pressed="${isSelected}"
-          class="stagger-card flex flex-col items-center text-center p-3 rounded-xl border ${recConfig.bgClass} ${ringClass} transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent"
-          style="animation-delay: ${index * 45}ms">
-          <i data-lucide="${type.icon}" class="w-5 h-5 mb-1.5 opacity-90"></i>
-          <span class="text-xs font-black uppercase tracking-wide">${type.name}</span>
-          <span class="text-xs font-bold mt-1">${recConfig.label}</span>
-          <span class="text-[11px] font-mono mt-0.5 opacity-75">${conf}% conf${aqiOverride ? ' · AQI' : ''}</span>
+          class="btn-press flex flex-col items-start text-left p-3.5 rounded-xl border ${recConfig.bgClass} ${ringClass} transition cursor-pointer">
+          <div class="flex items-center justify-between w-full mb-2">
+            <i data-lucide="${type.icon}" class="w-4 h-4 opacity-90"></i>
+            <span class="text-[11px] font-mono opacity-75">${conf}%${aqiOverride ? ' · AQI' : ''}</span>
+          </div>
+          <span class="text-xs font-semibold text-white">${type.name}</span>
+          <span class="text-xs font-medium mt-0.5">${recConfig.label}</span>
         </button>
       `;
     });
@@ -536,22 +538,23 @@ function renderForecastTimeline(
 export function resetPerformanceOutputs(state: AppState): void {
   renderPaceShiftChart(null, state.unit);
   setText('vdot-score', '--');
+  setText('telemetry-vdot', '--');
   const runnerLevelEl = document.getElementById('runner-level');
   if (runnerLevelEl) {
-    runnerLevelEl.textContent = 'Input Needed';
+    runnerLevelEl.textContent = 'Input needed';
     runnerLevelEl.className =
-      'inline-block px-2.5 py-1 bg-slate-800 text-slate-400 text-xs font-black tracking-wide rounded-lg border border-slate-700/80 self-center uppercase font-mono';
+      'inline-block px-2 py-0.5 bg-white/[0.05] text-zinc-300 text-xs font-medium rounded-md border border-white/[0.08]';
   }
   setText(
     'vdot-description',
-    'Start by entering your race distance and time above to see your VDOT level and get personalized pacing recommendations.'
+    'Enter a recent race distance and finish time above to compute your VDOT and adjusted training paces.'
   );
   const tbody = document.getElementById('zones-table-body');
   if (tbody) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" class="px-6 py-10 text-center text-slate-400 font-bold italic bg-[#121B2E]">
-          Please enter a valid race distance and race performance time to calculate target paces.
+        <td colspan="5" class="px-6 py-10 text-center text-zinc-500">
+          Provide performance inputs on Race Setup to generate VDOT training zones.
         </td>
       </tr>
     `;
@@ -559,8 +562,8 @@ export function resetPerformanceOutputs(state: AppState): void {
   const cards = document.getElementById('zones-cards-container');
   if (cards) {
     cards.innerHTML = `
-      <div class="py-10 text-center text-slate-400 font-bold italic">
-        Please enter a valid race distance and race performance time to calculate target paces.
+      <div class="p-6 text-center text-zinc-500 text-xs">
+        Provide performance inputs on Race Setup to generate VDOT training zones.
       </div>
     `;
   }
@@ -578,13 +581,6 @@ export function renderAll(
   state: AppState,
   callbacks: RenderCallbacks
 ): { weather: ELSResult; zones: ComputedZone[] | null; vdot: number | null } {
-  const vdotCircle = document.getElementById('vdot-circle');
-  if (vdotCircle) {
-    vdotCircle.classList.remove('compute-pulse');
-    void vdotCircle.offsetWidth;
-    vdotCircle.classList.add('compute-pulse');
-  }
-
   const totalSeconds = state.hours * 3600 + state.minutes * 60 + state.seconds;
   const totalMinutes = totalSeconds / 60;
   const hasPerformance = state.distanceMeters > 0 && totalSeconds > 0;
@@ -612,26 +608,24 @@ export function renderAll(
   }
 
   // VDOT Score & Level
-  animateCountUp(document.getElementById('vdot-score'), vdot, 300, vdot % 1 === 0 ? 0 : 1);
+  animateCountUp(document.getElementById('vdot-score'), vdot, 220, vdot % 1 === 0 ? 0 : 1);
+  setText('telemetry-vdot', vdot.toFixed(1));
   const level = getRunnerLevel(vdot);
   const runnerLevelEl = document.getElementById('runner-level');
   if (runnerLevelEl) {
     runnerLevelEl.textContent = level.name;
-    runnerLevelEl.classList.remove('fade-swap');
-    void runnerLevelEl.offsetWidth;
-    runnerLevelEl.classList.add('fade-swap');
     if (vdot < 45) {
       runnerLevelEl.className =
-        'inline-block px-2.5 py-1 bg-slate-800 text-slate-300 text-xs font-black tracking-wide rounded-lg border border-slate-700 self-center uppercase font-mono';
+        'inline-block px-2 py-0.5 bg-white/[0.06] text-zinc-200 text-xs font-medium rounded-md border border-white/[0.1]';
     } else if (vdot < 55) {
       runnerLevelEl.className =
-        'inline-block px-2.5 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-black tracking-wide rounded-lg border border-indigo-500/20 self-center uppercase font-mono';
+        'inline-block px-2 py-0.5 bg-indigo-500/12 text-indigo-300 text-xs font-medium rounded-md border border-indigo-500/25';
     } else if (vdot < 65) {
       runnerLevelEl.className =
-        'inline-block px-2.5 py-1 bg-brand-accent/10 text-brand-accent text-xs font-black tracking-wide rounded-lg border border-brand-accent/25 self-center uppercase font-mono shadow-md shadow-brand-accent/5';
+        'inline-block px-2 py-0.5 bg-brand-accent/12 text-brand-accent text-xs font-medium rounded-md border border-brand-accent/25';
     } else {
       runnerLevelEl.className =
-        'inline-block px-2.5 py-1 bg-rose-500/10 text-rose-400 text-xs font-black tracking-wide rounded-lg border border-rose-500/20 self-center uppercase font-mono';
+        'inline-block px-2 py-0.5 bg-rose-500/12 text-rose-300 text-xs font-medium rounded-md border border-rose-500/25';
     }
   }
   setText('vdot-description', level.desc);
@@ -699,16 +693,20 @@ export function renderAll(
           : `${(speedAdjMin - speedBaseMin).toFixed(1)} to ${(speedAdjMax - speedBaseMax).toFixed(1)} ${unitLabel}`;
     }
 
+    const rowShiftCls =
+      m_pace > 1.0
+        ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+        : 'text-zinc-500';
     zonesHtml += `
-      <tr class="hover:bg-slate-800/40 border-b border-slate-700 transition duration-100 animate-update" style="animation-delay: ${index * 35}ms">
+      <tr class="hover:bg-white/[0.025] transition duration-100">
         <td class="px-5 py-3.5">
-          <span class="block font-black text-white text-[13px]" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</span>
+          <span class="font-medium text-white text-[13px]" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</span>
         </td>
-        <td class="px-4 py-3.5 text-center font-mono font-black text-slate-300 bg-slate-900/20">${Math.round(zone.def.pMin * 100)}% - ${Math.round(zone.def.pMax * 100)}%</td>
-        <td class="px-4 py-3.5 text-right font-mono font-extrabold text-slate-100">${baselineStr}</td>
-        <td class="px-4 py-3.5 text-right bg-brand-amberAccent/5 font-mono font-black text-brand-amberAccent">${adjStr}</td>
-        <td class="px-5 py-3.5 text-center">
-          <span class="inline-block px-2.5 py-1 rounded-lg font-mono font-black text-xs ${m_pace > 1.0 ? 'bg-brand-amberAccent/10 text-brand-amberAccent border border-brand-amberAccent/20' : 'bg-slate-800 text-slate-400 border border-slate-700/60'}">
+        <td class="px-3 py-3.5 text-center font-mono text-zinc-400">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}%</td>
+        <td class="px-4 py-3.5 text-right font-mono font-medium text-zinc-200">${baselineStr}</td>
+        <td class="px-4 py-3.5 text-right font-mono font-semibold text-amber-400">${adjStr}</td>
+        <td class="px-5 py-3.5 text-right">
+          <span class="inline-block px-2 py-0.5 rounded font-mono text-xs ${rowShiftCls}">
             ${shiftStr}
           </span>
         </td>
@@ -717,36 +715,30 @@ export function renderAll(
 
     const shiftBadgeClass =
       m_pace > 1.0
-        ? 'bg-brand-amberAccent/15 text-brand-amberAccent border border-brand-amberAccent/25 font-bold px-2 py-0.5 rounded text-xs font-mono'
-        : 'bg-slate-800 text-slate-400 border border-slate-700 font-bold px-2 py-0.5 rounded text-xs font-mono';
+        ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20 font-medium px-2 py-0.5 rounded text-xs font-mono'
+        : 'text-zinc-500 text-xs font-mono';
     const subUnitLabel =
       state.viewMode === 'pace'
         ? state.unit === 'metric' ? '/km' : '/mi'
         : state.unit === 'metric' ? 'km/h' : 'mph';
 
     zonesCardsHtml += `
-      <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-2.5 hover:border-slate-700/40 transition">
-        <div class="flex items-start justify-between">
+      <div class="p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <h4 class="text-xs font-black text-white tracking-wide" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</h4>
-            <p class="text-xs text-slate-400 font-bold font-mono mt-0.5 uppercase">${Math.round(zone.def.pMin * 100)}% - ${Math.round(zone.def.pMax * 100)}% VO2Max</p>
+            <h4 class="text-xs font-semibold text-white" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</h4>
+            <p class="text-[11px] text-zinc-500 font-mono mt-0.5">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}% VO2Max</p>
           </div>
           <span class="${shiftBadgeClass}">${shiftStr}</span>
         </div>
-        <div class="grid grid-cols-2 gap-3 py-1 bg-slate-950/40 rounded-lg px-3 border border-slate-900/60">
+        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
           <div>
-            <span class="block text-xs text-slate-400 font-bold uppercase font-mono">Baseline</span>
-            <div class="flex items-baseline gap-1 mt-0.5">
-              <span class="text-sm font-extrabold font-mono text-slate-100">${baselineStr}</span>
-              <span class="text-xs text-slate-400 font-bold font-mono">${subUnitLabel}</span>
-            </div>
+            <span class="block text-[11px] text-zinc-500 font-sans">Baseline</span>
+            <span class="text-sm font-medium text-zinc-200">${baselineStr} <span class="text-[11px] text-zinc-500">${subUnitLabel}</span></span>
           </div>
           <div>
-            <span class="block text-xs text-brand-amberAccent/75 font-bold uppercase font-mono">Adjusted</span>
-            <div class="flex items-baseline gap-1 mt-0.5">
-              <span class="text-sm font-extrabold font-mono text-brand-amberAccent">${adjStr}</span>
-              <span class="text-xs text-brand-amberAccent/60 font-bold font-mono">${subUnitLabel}</span>
-            </div>
+            <span class="block text-[11px] text-amber-400/80 font-sans">Adjusted</span>
+            <span class="text-sm font-semibold text-amber-400">${adjStr} <span class="text-[11px] text-amber-400/70">${subUnitLabel}</span></span>
           </div>
         </div>
       </div>

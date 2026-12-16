@@ -98,7 +98,7 @@ export function renderPaceShiftChart(
     line.setAttribute('x2', String(PLOT_W));
     line.setAttribute('y1', String(yPos));
     line.setAttribute('y2', String(yPos));
-    line.setAttribute('stroke', tick === 0 ? '#334155' : '#1e293b');
+    line.setAttribute('stroke', tick === 0 ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.06)');
     line.setAttribute('stroke-width', '1');
     g.appendChild(line);
 
@@ -106,10 +106,10 @@ export function renderPaceShiftChart(
     label.setAttribute('x', '-10');
     label.setAttribute('y', String(yPos + 4));
     label.setAttribute('text-anchor', 'end');
-    label.setAttribute('fill', '#94a3b8');
+    label.setAttribute('fill', '#71717a');
     label.setAttribute('font-size', '11');
     label.setAttribute('font-family', 'JetBrains Mono, monospace');
-    label.setAttribute('font-weight', '600');
+    label.setAttribute('font-weight', '500');
     label.textContent = `${tick}s`;
     g.appendChild(label);
   });
@@ -120,7 +120,7 @@ export function renderPaceShiftChart(
   yAxisLine.setAttribute('x2', '0');
   yAxisLine.setAttribute('y1', '0');
   yAxisLine.setAttribute('y2', String(PLOT_H));
-  yAxisLine.setAttribute('stroke', '#334155');
+  yAxisLine.setAttribute('stroke', 'rgba(255,255,255,0.12)');
   g.appendChild(yAxisLine);
 
   // Bars & X-axis labels
@@ -195,10 +195,10 @@ export function renderPaceShiftChart(
     xLabel.setAttribute('x', String(xCenter));
     xLabel.setAttribute('y', String(PLOT_H + 20));
     xLabel.setAttribute('text-anchor', 'middle');
-    xLabel.setAttribute('fill', '#94a3b8');
+    xLabel.setAttribute('fill', '#a1a1aa');
     xLabel.setAttribute('font-size', '11');
-    xLabel.setAttribute('font-family', 'Inter, sans-serif');
-    xLabel.setAttribute('font-weight', '600');
+    xLabel.setAttribute('font-family', 'DM Sans, ui-sans-serif, sans-serif');
+    xLabel.setAttribute('font-weight', '500');
     xLabel.textContent = d.name;
     g.appendChild(xLabel);
   });

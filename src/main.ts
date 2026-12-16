@@ -162,8 +162,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       const isActive = Math.abs(meters - activeMeters) < 1.0;
       btn.setAttribute('aria-pressed', String(isActive));
       btn.className = isActive
-        ? 'btn-press px-1.5 py-2.5 text-center text-xs font-black rounded-lg bg-brand-accent text-brand-dark transition border-none shadow-md shadow-brand-accent/10 cursor-pointer'
-        : 'btn-press px-1.5 py-2.5 text-center text-xs font-bold rounded-lg bg-brand-panelLight border border-slate-700/40 text-slate-200 hover:bg-slate-800 transition cursor-pointer hover:border-slate-600/60';
+        ? 'btn-press px-2 py-2 text-center text-xs font-semibold rounded-lg bg-brand-accent text-[#0A0B0E] border-none cursor-pointer'
+        : 'btn-press px-2 py-2 text-center text-xs font-medium rounded-lg bg-[#161920] hover:bg-[#1E222B] text-zinc-200 border border-white/[0.07] cursor-pointer';
     });
   }
 
@@ -174,8 +174,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       const isActive = temp === activeTemp && rh === activeRh;
       btn.setAttribute('aria-pressed', String(isActive));
       btn.className = isActive
-        ? 'btn-press px-3 py-2.5 text-left text-xs font-black rounded-lg bg-brand-accent/10 border-2 border-brand-accent text-brand-accent hover:bg-brand-accent/20 transition flex items-center justify-between cursor-pointer shadow-md shadow-brand-accent/5'
-        : 'btn-press px-3 py-2.5 text-left text-xs font-bold rounded-lg bg-brand-panelLight border border-slate-700/50 text-slate-200 hover:bg-slate-800 transition flex items-center justify-between cursor-pointer';
+        ? 'btn-press px-3 py-2 text-left text-xs font-semibold rounded-lg bg-brand-accent/12 border border-brand-accent/50 text-brand-accent transition flex items-center justify-between cursor-pointer'
+        : 'btn-press px-3 py-2 text-left text-xs font-medium rounded-lg bg-[#161920] border border-white/[0.08] text-zinc-200 hover:border-white/[0.18] transition flex items-center justify-between cursor-pointer';
     });
   }
 
@@ -186,8 +186,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       const isActive = b.getAttribute('data-tol') === tol;
       b.setAttribute('aria-pressed', String(isActive));
       b.className = isActive
-        ? 'btn-press min-h-[36px] sm:min-h-[32px] px-3 py-1.5 text-xs font-black rounded-md border border-brand-accent/60 text-brand-accent bg-brand-accent/20 transition cursor-pointer'
-        : 'btn-press min-h-[36px] sm:min-h-[32px] px-3 py-1.5 text-xs font-bold rounded-md border border-slate-700 text-slate-400 hover:text-white transition cursor-pointer';
+        ? 'btn-press min-h-[34px] px-3 py-1 text-xs font-semibold rounded-md bg-white/[0.12] text-white cursor-pointer border-none'
+        : 'btn-press min-h-[34px] px-3 py-1 text-xs font-medium rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer border-none bg-transparent';
     });
   }
 
@@ -198,8 +198,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       const isActive = btn.getAttribute('data-mode') === mode;
       btn.setAttribute('aria-pressed', String(isActive));
       btn.className = isActive
-        ? 'btn-press px-2.5 py-1.5 text-xs font-black uppercase tracking-wider rounded-md bg-brand-accent text-brand-dark transition duration-150 shadow-sm cursor-pointer border-none'
-        : 'btn-press px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md text-slate-400 hover:text-slate-200 transition duration-150 cursor-pointer border border-transparent bg-transparent';
+        ? 'btn-press px-2.5 py-1 text-xs font-semibold rounded-md bg-white/[0.12] text-white cursor-pointer border-none'
+        : 'btn-press px-2.5 py-1 text-xs font-medium rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer border-none bg-transparent';
     });
   }
 
@@ -209,8 +209,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
         const isActive = btn.getAttribute('data-unit') === unit;
         btn.setAttribute('aria-pressed', String(isActive));
         btn.className = isActive
-          ? 'btn-press px-2.5 py-1 text-xs font-black uppercase tracking-wider rounded-md bg-brand-accent text-brand-dark transition duration-150 shadow-sm cursor-pointer border-none'
-          : 'btn-press px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md text-slate-400 hover:text-slate-200 transition duration-150 cursor-pointer border border-transparent bg-transparent';
+          ? 'btn-press px-2.5 py-1 text-xs font-semibold rounded-md bg-white/[0.12] text-white cursor-pointer border-none'
+          : 'btn-press px-2.5 py-1 text-xs font-medium rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer border-none bg-transparent';
       });
     });
   }
@@ -694,37 +694,51 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       window.scrollTo(0, 0);
     }
 
-    const bottomNavEl = document.getElementById('floating-bottom-nav');
-    if (bottomNavEl) {
-      bottomNavEl.querySelectorAll<HTMLButtonElement>('button[role="tab"]').forEach(btn => {
+    const desktopNav = document.getElementById('desktop-nav');
+    if (desktopNav) {
+      desktopNav.querySelectorAll<HTMLButtonElement>('button[role="tab"]').forEach(btn => {
         const isActive = btn.getAttribute('data-tab') === tabId;
         btn.setAttribute('aria-selected', String(isActive));
         btn.setAttribute('tabindex', isActive ? '0' : '-1');
         btn.className = isActive
-          ? 'btn-press flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-black uppercase tracking-wider bg-brand-accent text-brand-dark transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent whitespace-nowrap border-none shadow-lg shadow-brand-accent/20'
-          : 'btn-press flex items-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent whitespace-nowrap border-none text-slate-400 hover:text-slate-200 bg-transparent';
+          ? 'btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-semibold bg-white/[0.11] text-white cursor-pointer border-none'
+          : 'btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium text-zinc-400 hover:text-zinc-200 bg-transparent cursor-pointer border-none';
+      });
+    }
+
+    const mobileNav = document.getElementById('mobile-bottom-nav');
+    if (mobileNav) {
+      mobileNav.querySelectorAll<HTMLButtonElement>('button[role="tab"]').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tabId;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
+        btn.className = isActive
+          ? 'btn-press flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-semibold text-brand-accent cursor-pointer border-none bg-transparent'
+          : 'btn-press flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer border-none bg-transparent';
       });
     }
   }
 
-  const bottomNav = document.getElementById('floating-bottom-nav');
-  bottomNav?.addEventListener('click', e => {
-    const button = (e.target as HTMLElement).closest('button[role="tab"]');
-    if (!button) return;
-    const tabId = button.getAttribute('data-tab') as TabId;
-    if (tabId) switchTab(tabId);
-  });
+  ['desktop-nav', 'mobile-bottom-nav'].forEach(navId => {
+    const nav = document.getElementById(navId);
+    nav?.addEventListener('click', e => {
+      const button = (e.target as HTMLElement).closest('button[role="tab"]');
+      if (!button) return;
+      const tabId = button.getAttribute('data-tab') as TabId;
+      if (tabId) switchTab(tabId);
+    });
 
-  bottomNav?.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    const currentIdx = TABS.indexOf(state.activeTab);
-    const nextIdx =
-      e.key === 'ArrowRight'
-        ? (currentIdx + 1) % TABS.length
-        : (currentIdx - 1 + TABS.length) % TABS.length;
-    switchTab(TABS[nextIdx]);
-    bottomNav.querySelector<HTMLButtonElement>(`button[data-tab="${TABS[nextIdx]}"]`)?.focus();
+    nav?.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const currentIdx = TABS.indexOf(state.activeTab);
+      const nextIdx =
+        e.key === 'ArrowRight'
+          ? (currentIdx + 1) % TABS.length
+          : (currentIdx - 1 + TABS.length) % TABS.length;
+      switchTab(TABS[nextIdx]);
+      nav.querySelector<HTMLButtonElement>(`button[data-tab="${TABS[nextIdx]}"]`)?.focus();
+    });
   });
 
   // Global keyboard shortcuts (1/2/3 tabs, u toggle unit, / search city)
