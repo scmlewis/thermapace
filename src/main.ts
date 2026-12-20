@@ -186,8 +186,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       const isActive = b.getAttribute('data-tol') === tol;
       b.setAttribute('aria-pressed', String(isActive));
       b.className = isActive
-        ? 'btn-press min-h-[34px] px-3 py-1 text-xs font-semibold rounded-md bg-white/[0.12] text-white cursor-pointer border-none'
-        : 'btn-press min-h-[34px] px-3 py-1 text-xs font-medium rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer border-none bg-transparent';
+        ? 'btn-press min-h-[44px] sm:min-h-[34px] px-3.5 py-1 text-xs font-semibold rounded-md bg-white/[0.12] text-white cursor-pointer border-none'
+        : 'btn-press min-h-[44px] sm:min-h-[34px] px-3.5 py-1 text-xs font-medium rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer border-none bg-transparent';
     });
   }
 

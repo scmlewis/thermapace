@@ -197,8 +197,9 @@ export function renderPaceShiftChart(
     xLabel.setAttribute('text-anchor', 'middle');
     xLabel.setAttribute('fill', '#a1a1aa');
     xLabel.setAttribute('font-size', '11');
-    xLabel.setAttribute('font-family', 'DM Sans, ui-sans-serif, sans-serif');
-    xLabel.setAttribute('font-weight', '500');
+    xLabel.setAttribute('font-family', 'Barlow Condensed, Barlow, sans-serif');
+    xLabel.setAttribute('font-size', '13');
+    xLabel.setAttribute('font-weight', '700');
     xLabel.textContent = d.name;
     g.appendChild(xLabel);
   });

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'DM Sans', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif';
-  --font-display: 'Barlow Condensed', 'DM Sans', 'ui-sans-serif', 'sans-serif';
+  --font-sans: 'Barlow', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif';
+  --font-display: 'Barlow Condensed', 'Barlow', 'ui-sans-serif', 'sans-serif';
   --font-mono: 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace';
 
   /* Athletic Track-Lab Palette: Track Asphalt + Kinetic Volt + Thermal Signal Orange */
@@ -51,11 +51,33 @@ p {
   text-wrap: pretty;
 }
 
-/* Stadium timing-board display typography */
+/* Stadium timing-board & sport heading typography */
 .font-athletic {
-  font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow', sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+}
+
+.sport-heading {
+  font-family: 'Barlow Condensed', 'Barlow', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Masked athletic hero backdrop — guarantees >=7:1 text contrast on left/center */
+.hero-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.34;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.95) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.95) 100%);
 }
 
 .tabular-nums,
@@ -63,10 +85,22 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* Track-Asphalt precision surfaces (single elevation rule: crisp 1px border) */
+/* 3-Tier Visual Hierarchy Surfaces: Hero (Tier 1) -> Panel (Tier 2) -> Recessed (Tier 3) */
+.surface-hero {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 42%), #181B21;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+}
+
 .surface-panel {
-  background-color: #141619;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: #131519;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.surface-recessed {
+  background-color: #0F1114;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 14px;
 }
 

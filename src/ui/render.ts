@@ -35,30 +35,31 @@ import { renderIcons } from '../icons.js';
 import type { AppState, SavedScenario } from '../state.js';
 import { renderPaceShiftChart } from './chart.js';
 import { animateCountUp, animateDewPoint } from './components.js';
+import { updateRadialElsGauge, updateTrackLapGraphic } from './graphics.js';
 
 const RECOMMENDATIONS: Record<
   RecommendationLevel,
-  { label: string; color: string; bgClass: string }
+  { label: string; dotClass: string; textClass: string }
 > = {
   recommended: {
     label: 'Recommended',
-    color: 'emerald',
-    bgClass: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+    dotClass: 'bg-emerald-400',
+    textClass: 'text-emerald-400'
   },
   acceptable: {
     label: 'Acceptable',
-    color: 'cyan',
-    bgClass: 'bg-brand-accent/10 border-brand-accent/30 text-brand-accent'
+    dotClass: 'bg-sky-400',
+    textClass: 'text-sky-400'
   },
   modify: {
     label: 'Modify',
-    color: 'amber',
-    bgClass: 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+    dotClass: 'bg-amber-400',
+    textClass: 'text-amber-400'
   },
   avoid: {
     label: 'Avoid Today',
-    color: 'rose',
-    bgClass: 'bg-rose-500/10 border-rose-500/30 text-rose-400'
+    dotClass: 'bg-rose-400',
+    textClass: 'text-rose-400'
   }
 };
 
@@ -303,6 +304,7 @@ function renderWeatherAndAdvice(
   if (progressMarker) {
     progressMarker.style.left = `${Math.max(1, Math.min(99, els))}%`;
   }
+  updateRadialElsGauge(els, elsColor);
   if (advisoryPanel) {
     advisoryPanel.classList.remove(
       'thermal-top-emerald',
@@ -333,43 +335,50 @@ function renderWeatherAndAdvice(
       : 'Seconds per mile the heat adds to each pace zone.'
   );
 
+  let verdictText = 'Green light for full-effort training.';
   let pacingText =
-    '<p class="text-slate-300 font-bold">Hold targets exactly.</p><p class="text-slate-400 mt-1">No compensation necessary.</p>';
+    '<p class="text-zinc-100 font-medium">Hold targets exactly.</p><p class="text-zinc-400 text-xs mt-1">No compensation necessary.</p>';
   let hydrationText = isMetric
-    ? '<p class="text-slate-300 font-bold">Normal fluid intake.</p><p class="text-slate-400 mt-1">300-500ml/hr, sodium after key efforts.</p>'
-    : '<p class="text-slate-300 font-bold">Normal fluid intake.</p><p class="text-slate-400 mt-1">10-16 oz (300-500ml)/hr, sodium after key efforts.</p>';
+    ? '<p class="text-zinc-100 font-medium">Normal fluid intake.</p><p class="text-zinc-400 text-xs mt-1">300-500ml/hr, sodium after key efforts.</p>'
+    : '<p class="text-zinc-100 font-medium">Normal fluid intake.</p><p class="text-zinc-400 text-xs mt-1">10-16 oz (300-500ml)/hr, sodium after key efforts.</p>';
 
   if (state.airQualityIndex != null && state.airQualityIndex > 200) {
-    pacingText = `<p class="text-rose-400 font-bold">AIR QUALITY ALERT (AQI ${state.airQualityIndex}) — Move indoors.</p><p class="text-slate-400 mt-1">Avoid outdoor exertion regardless of temperature.</p>`;
+    verdictText = `Air quality alert (AQI ${state.airQualityIndex}): move training indoors.`;
+    pacingText = `<p class="text-rose-400 font-semibold">AIR QUALITY ALERT (AQI ${state.airQualityIndex}): Move indoors.</p><p class="text-zinc-400 text-xs mt-1">Avoid outdoor exertion regardless of temperature.</p>`;
   } else if (state.airQualityIndex != null && state.airQualityIndex > 150) {
-    pacingText = `<p class="text-orange-400 font-bold">UNHEALTHY AIR (AQI ${state.airQualityIndex}) — Reduce intensity &amp; duration.</p><p class="text-slate-400 mt-1">Keep effort easy or move to a treadmill.</p>`;
+    verdictText = `Unhealthy air (AQI ${state.airQualityIndex}): keep effort easy or run indoors.`;
+    pacingText = `<p class="text-[#FF6B2C] font-semibold">UNHEALTHY AIR (AQI ${state.airQualityIndex}): Reduce intensity and duration.</p><p class="text-zinc-400 text-xs mt-1">Keep effort easy or move to a treadmill.</p>`;
   } else if (els > 20 && els <= 40) {
-    pacingText = `<p class="text-slate-300 font-bold">Slow steady-state by ${shiftMin}-${shiftMax} ${shiftUnitAbbr}.</p><p class="text-slate-400 mt-1">Run by effort (RPE), not rigid pace targets.</p>`;
+    verdictText = `Warm conditions: ease steady paces by ${shiftMin}-${shiftMax} ${shiftUnitAbbr}.`;
+    pacingText = `<p class="text-zinc-100 font-medium">Slow steady-state by ${shiftMin}-${shiftMax} ${shiftUnitAbbr}.</p><p class="text-zinc-400 text-xs mt-1">Run by effort (RPE), not rigid pace targets.</p>`;
     hydrationText = isMetric
-      ? '<p class="text-slate-300 font-bold">500-750ml/hr with electrolytes.</p><p class="text-slate-400 mt-1">Pre-hydrate, sodium mandatory.</p>'
-      : '<p class="text-slate-300 font-bold">16-24 oz (500-750ml)/hr with electrolytes.</p><p class="text-slate-400 mt-1">Pre-hydrate, sodium mandatory.</p>';
+      ? '<p class="text-zinc-100 font-medium">500-750ml/hr with electrolytes.</p><p class="text-zinc-400 text-xs mt-1">Pre-hydrate, sodium mandatory.</p>'
+      : '<p class="text-zinc-100 font-medium">16-24 oz (500-750ml)/hr with electrolytes.</p><p class="text-zinc-400 text-xs mt-1">Pre-hydrate, sodium mandatory.</p>';
   } else if (els > 40 && els <= 60) {
-    pacingText = `<p class="text-amber-400 font-bold">HIGH STRAIN — de-escalate by ${shiftMin}-${shiftMax} ${shiftUnitAbbr}.</p><p class="text-slate-400 mt-1">Split intervals into shorter segments. Run by RPE only.</p>`;
+    verdictText = `Demanding heat: slow down ${shiftMin}-${shiftMax} ${shiftUnitAbbr} and run by effort.`;
+    pacingText = `<p class="text-amber-400 font-semibold">HIGH STRAIN: de-escalate by ${shiftMin}-${shiftMax} ${shiftUnitAbbr}.</p><p class="text-zinc-400 text-xs mt-1">Split intervals into shorter segments. Run by RPE only.</p>`;
     hydrationText = isMetric
-      ? '<p class="text-amber-400 font-bold">750-1000ml/hr, 600-1000mg sodium.</p><p class="text-slate-400 mt-1">Electrolyte replacement mandatory. Monitor weight loss.</p>'
-      : '<p class="text-amber-400 font-bold">24-34 oz (750-1000ml)/hr, 600-1000mg sodium.</p><p class="text-slate-400 mt-1">Electrolyte replacement mandatory. Monitor weight loss.</p>';
+      ? '<p class="text-amber-400 font-semibold">750-1000ml/hr, 600-1000mg sodium.</p><p class="text-zinc-400 text-xs mt-1">Electrolyte replacement mandatory. Monitor weight loss.</p>'
+      : '<p class="text-amber-400 font-semibold">24-34 oz (750-1000ml)/hr, 600-1000mg sodium.</p><p class="text-zinc-400 text-xs mt-1">Electrolyte replacement mandatory. Monitor weight loss.</p>';
   } else if (els > 60) {
+    verdictText = 'High thermal danger: drop pace targets and cap at 45 min.';
     pacingText =
-      '<p class="text-rose-400 font-bold">DANGER — ignore paces entirely.</p><p class="text-slate-400 mt-1">Move indoors or cap at 45 min. HR-only training.</p>';
+      '<p class="text-rose-400 font-semibold">DANGER: ignore paces entirely.</p><p class="text-zinc-400 text-xs mt-1">Move indoors or cap at 45 min. HR-only training.</p>';
     hydrationText =
-      '<p class="text-rose-400 font-bold">Ice-slurry pre-cooling, strict electrolytes.</p><p class="text-slate-400 mt-1">Max sweat capacity reached. 45 min workout cap.</p>';
+      '<p class="text-rose-400 font-semibold">Ice-slurry pre-cooling, strict electrolytes.</p><p class="text-zinc-400 text-xs mt-1">Max sweat capacity reached. 45 min workout cap.</p>';
   }
 
+  setText('coaching-verdict', verdictText);
   const pacingEl = document.getElementById('coaching-pacing');
   const hydrationEl = document.getElementById('coaching-hydration');
   if (pacingEl) pacingEl.innerHTML = pacingText;
   if (hydrationEl) hydrationEl.innerHTML = hydrationText;
 
-  // Populate Selectable Training Recommendations Grid
+  // Populate Selectable Workout Tiles (calm dark surface + semantic dot; only selected card gets Volt emphasis)
   const recsGrid = document.getElementById('recommendations-grid');
   if (recsGrid) {
     let recsHtml = '';
-    TRAINING_TYPES.forEach((type, index) => {
+    TRAINING_TYPES.forEach(type => {
       const { level, aqiOverride } = getRecommendationDetail(
         els,
         type.id,
@@ -379,19 +388,24 @@ function renderWeatherAndAdvice(
       const conf = getConfidence(els, type.id);
       const recConfig = RECOMMENDATIONS[level];
       const isSelected = state.selectedWorkout === type.id;
-      const ringClass = isSelected
-        ? 'ring-1 ring-white/75 bg-white/[0.06]'
-        : 'opacity-85 hover:opacity-100';
+      const tileClass = isSelected
+        ? 'bg-[#1D2027] border-brand-accent/80 ring-1 ring-brand-accent/40'
+        : 'bg-[#101215] border-white/[0.07] hover:border-white/[0.16] hover:bg-[#171A20]';
 
       recsHtml += `
         <button type="button" data-workout="${type.id}" aria-pressed="${isSelected}"
-          class="btn-press flex flex-col items-start text-left p-3.5 rounded-xl border ${recConfig.bgClass} ${ringClass} transition cursor-pointer">
-          <div class="flex items-center justify-between w-full mb-2">
-            <i data-lucide="${type.icon}" class="w-4 h-4 opacity-90"></i>
-            <span class="text-[11px] font-mono opacity-75">${conf}%${aqiOverride ? ' · AQI' : ''}</span>
+          class="btn-press min-h-[82px] flex flex-col items-start justify-between text-left p-3.5 rounded-xl border ${tileClass} transition cursor-pointer">
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="flex items-center gap-1.5 text-xs font-semibold ${recConfig.textClass}">
+              <span class="w-2 h-2 rounded-full ${recConfig.dotClass} shrink-0" aria-hidden="true"></span>
+              <span>${recConfig.label}</span>
+            </span>
+            <span class="text-[11px] font-mono text-zinc-500">${conf}%${aqiOverride ? ' · AQI' : ''}</span>
           </div>
-          <span class="text-xs font-semibold text-white">${type.name}</span>
-          <span class="text-xs font-medium mt-0.5">${recConfig.label}</span>
+          <div class="flex items-center gap-1.5 mt-2.5 text-white">
+            <i data-lucide="${type.icon}" class="w-3.5 h-3.5 ${isSelected ? 'text-brand-accent' : 'text-zinc-400'} shrink-0" aria-hidden="true"></i>
+            <span class="text-xs font-semibold">${type.name}</span>
+          </div>
         </button>
       `;
     });
@@ -448,8 +462,8 @@ function renderWeatherAndAdvice(
     actionsList.innerHTML = actions
       .map(
         a => `
-      <div class="flex items-center gap-2 text-xs text-slate-300 font-medium">
-        <i data-lucide="${iconMap[a.type] || 'info'}" class="w-3.5 h-3.5 ${colorMap[a.type] || 'text-slate-400'} shrink-0"></i>
+      <div class="flex items-center gap-2.5 text-sm text-zinc-200">
+        <i data-lucide="${iconMap[a.type] || 'info'}" class="w-4 h-4 ${colorMap[a.type] || 'text-zinc-400'} shrink-0" aria-hidden="true"></i>
         <span>${a.text}</span>
       </div>
     `
@@ -532,11 +546,11 @@ function renderForecastTimeline(
       return `
         <button type="button" data-forecast-idx="${s.index}" title="${title}"
           aria-label="${title}" aria-pressed="${isSelected}"
-          class="flex flex-col items-center gap-0.5 sm:gap-1 ${opacity} ${ringCls} transition cursor-pointer bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-brand-accent">
-          <div class="w-full bg-slate-900 rounded-sm relative h-8 sm:h-11 overflow-hidden">
+          class="min-h-[48px] flex flex-col items-center justify-end gap-1 ${opacity} ${ringCls} transition cursor-pointer bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-brand-accent">
+          <div class="w-full bg-white/[0.06] rounded-sm relative h-8 sm:h-11 overflow-hidden">
             <div class="${barColor} rounded-sm absolute bottom-0 w-full transition-all" style="height: ${barHeight}%;"></div>
           </div>
-          <span class="text-[10px] sm:text-xs font-mono font-bold ${isSelected ? 'text-white' : s.isNow ? 'text-brand-accent' : 'text-slate-400'}">${s.hour}h</span>
+          <span class="text-[10px] sm:text-xs font-mono font-bold ${isSelected ? 'text-white' : s.isNow ? 'text-brand-accent' : 'text-zinc-400'}">${s.hour}h</span>
         </button>
       `;
     })
@@ -726,16 +740,16 @@ export function renderAll(
         : 'text-zinc-500';
     zonesHtml += `
       <tr class="hover:bg-white/[0.03] transition duration-100">
-        <td class="px-5 py-3.5">
+        <td class="px-5 py-4">
           <div class="flex items-center gap-2.5">
             <span class="font-athletic font-bold text-xs w-6 h-6 rounded-md border flex items-center justify-center shrink-0 uppercase ${laneBadgeCls}">${zone.def.id}</span>
-            <span class="font-medium text-white text-[13px]" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</span>
+            <span class="font-medium text-white text-sm" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</span>
           </div>
         </td>
-        <td class="px-3 py-3.5 text-center font-mono text-zinc-400">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}%</td>
-        <td class="px-4 py-3.5 text-right font-mono font-medium text-zinc-200">${baselineStr}</td>
-        <td class="px-4 py-3.5 text-right font-mono font-semibold text-[#FF6B2C]">${adjStr}</td>
-        <td class="px-5 py-3.5 text-right">
+        <td class="px-3 py-4 text-center font-mono text-xs text-zinc-500">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}%</td>
+        <td class="px-4 py-4 text-right font-mono text-xs text-zinc-400">${baselineStr}</td>
+        <td class="px-4 py-4 text-right font-mono text-base font-semibold text-[#FF6B2C]">${adjStr}</td>
+        <td class="px-5 py-4 text-right">
           <span class="inline-block px-2 py-0.5 rounded font-mono text-xs ${rowShiftCls}">
             ${shiftStr}
           </span>
@@ -753,25 +767,25 @@ export function renderAll(
         : state.unit === 'metric' ? 'km/h' : 'mph';
 
     zonesCardsHtml += `
-      <div class="p-4 flex flex-col gap-2.5">
+      <div class="p-4 flex flex-col gap-3">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="font-athletic font-bold text-xs w-6 h-6 rounded-md border flex items-center justify-center shrink-0 uppercase ${laneBadgeCls}">${zone.def.id}</span>
             <div>
-              <h4 class="text-xs font-semibold text-white" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</h4>
+              <h4 class="text-sm font-semibold text-white" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</h4>
               <p class="text-[11px] text-zinc-500 font-mono mt-0.5">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}% VO2Max</p>
             </div>
           </div>
           <span class="${shiftBadgeClass}">${shiftStr}</span>
         </div>
-        <div class="grid grid-cols-2 gap-3 text-xs font-mono pl-8">
+        <div class="grid grid-cols-2 gap-3 font-mono pl-8 items-baseline">
           <div>
             <span class="block text-[11px] text-zinc-500 font-sans">Baseline</span>
-            <span class="text-sm font-medium text-zinc-200">${baselineStr} <span class="text-[11px] text-zinc-500">${subUnitLabel}</span></span>
+            <span class="text-xs text-zinc-400">${baselineStr} <span class="text-[10px] text-zinc-500">${subUnitLabel}</span></span>
           </div>
           <div>
-            <span class="block text-[11px] text-[#FF6B2C]/85 font-sans">Adjusted</span>
-            <span class="text-sm font-semibold text-[#FF6B2C]">${adjStr} <span class="text-[11px] text-[#FF6B2C]/75">${subUnitLabel}</span></span>
+            <span class="block text-[11px] text-[#FF8C5A] font-sans">Adjusted target</span>
+            <span class="text-base font-semibold text-[#FF6B2C]">${adjStr} <span class="text-[11px] text-[#FF8C5A]">${subUnitLabel}</span></span>
           </div>
         </div>
       </div>
@@ -801,6 +815,7 @@ export function renderAll(
     'split-dist-display',
     state.splitDistance === 1609.34 ? '1 Mile' : `${state.splitDistance}m`
   );
+  updateTrackLapGraphic(state.splitDistance);
 
   renderPaceShiftChart(zones, state.unit);
 
