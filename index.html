@@ -43,7 +43,7 @@
 
   <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0A0B0E">
+  <meta name="theme-color" content="#0C0D0F">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -53,10 +53,10 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/thermapace/icon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/thermapace/icon-192.png">
 
-  <!-- Typography: DM Sans + JetBrains Mono -->
+  <!-- Typography: Barlow Condensed (athletic display) + DM Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Preconnect Open-Meteo -->
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
@@ -66,22 +66,25 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="/src/style.css">
 </head>
-<body class="bg-[#0A0B0E] text-[#F2F4F8] font-sans min-h-[100dvh] flex flex-col">
+<body class="bg-[#0C0D0F] text-[#F3F4F6] font-sans min-h-[100dvh] flex flex-col">
 
   <!-- Skip to main content -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-3.5 focus:py-2 focus:rounded-lg focus:bg-brand-accent focus:text-[#0A0B0E] focus:font-semibold focus:text-xs">Skip to content</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-3.5 focus:py-2 focus:rounded-lg focus:bg-brand-accent focus:text-[#0C0D0F] focus:font-semibold focus:text-xs">Skip to content</a>
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-50 bg-[#0A0B0E]/92 backdrop-blur-md border-b border-white/[0.08]">
+  <header class="sticky top-0 z-50 bg-[#0C0D0F]/92 backdrop-blur-md border-b border-white/[0.09]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-      <!-- Brand -->
+      <!-- Brand Wordmark -->
       <div class="flex items-center gap-2.5 min-w-0">
         <img src="/thermapace/icon-192.png" alt="ThermaPace" class="w-7 h-7 shrink-0 rounded-md">
-        <h1 class="text-[15px] font-semibold tracking-[-0.02em] text-white truncate">ThermaPace</h1>
+        <div class="flex items-baseline gap-1.5 min-w-0">
+          <h1 class="font-athletic italic font-bold text-xl tracking-[0.02em] text-white uppercase truncate">ThermaPace</h1>
+          <span class="hidden sm:inline font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-accent/15 text-brand-accent">VDOT</span>
+        </div>
       </div>
 
       <!-- Desktop Segmented Navigation -->
-      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#111318] border border-white/[0.07]" role="tablist" aria-label="Primary navigation">
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#141619] border border-white/[0.08]" role="tablist" aria-label="Primary navigation">
         <button type="button" id="tab-config" data-tab="config" role="tab" aria-selected="true" aria-controls="tab-content-config"
           class="btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium cursor-pointer border-none">
           <i data-lucide="sliders" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -123,18 +126,19 @@
     </div>
   </header>
 
-  <!-- Live Telemetry Strip (persistent across all tabs) -->
-  <div id="telemetry-strip" class="border-b border-white/[0.06] bg-[#0D0F13]">
+  <!-- Live Run Conditions Ticker (persistent across all tabs) -->
+  <div id="telemetry-strip" class="border-b border-white/[0.07] bg-[#101215]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 text-xs">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono tabular-nums">
-        <span class="flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 font-mono tabular-nums">
+        <span class="flex items-center gap-2">
+          <span id="telemetry-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
           <span class="text-zinc-500 font-sans">VDOT</span>
-          <strong id="telemetry-vdot" class="text-white font-semibold">n/a</strong>
+          <strong id="telemetry-vdot" class="font-athletic text-base font-bold text-brand-accent leading-none">n/a</strong>
         </span>
         <span class="hidden sm:inline text-white/[0.12]">|</span>
         <span class="flex items-center gap-1.5">
-          <span class="text-zinc-500 font-sans">Conditions</span>
-          <strong id="telemetry-weather" class="text-zinc-200 font-medium">15°C · 50%</strong>
+          <span class="text-zinc-500 font-sans">Track</span>
+          <strong id="telemetry-weather" class="text-zinc-100 font-medium">15°C · 50%</strong>
         </span>
         <span class="hidden sm:inline text-white/[0.12]">|</span>
         <span class="flex items-center gap-1.5">
@@ -143,8 +147,8 @@
         </span>
         <span class="hidden md:inline text-white/[0.12]">|</span>
         <span class="hidden md:flex items-center gap-1.5">
-          <span class="text-zinc-500 font-sans">Penalty</span>
-          <strong id="telemetry-penalty" class="text-amber-400 font-medium">x1.000</strong>
+          <span class="text-zinc-500 font-sans">Heat Penalty</span>
+          <strong id="telemetry-penalty" class="text-[#FF6B2C] font-semibold">x1.000</strong>
         </span>
       </div>
       <div class="flex items-center gap-2">
@@ -223,39 +227,49 @@
               </div>
             </div>
 
-            <!-- Race Time Entry -->
+            <!-- Stopwatch Race Time Entry -->
             <div>
-              <span class="block text-xs font-medium text-zinc-400 mb-2">Finish time</span>
-              <div class="grid grid-cols-3 gap-2.5">
+              <span class="block text-xs font-medium text-zinc-400 mb-2">Race finish clock (HH : MM : SS)</span>
+              <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1.5 sm:gap-2">
                 <div>
-                  <label for="time-hours" class="block text-[11px] text-zinc-500 mb-1">Hours</label>
-                  <input type="number" id="time-hours" min="0" max="99" value="0" class="w-full text-center py-2 text-sm font-medium font-mono rounded-lg bg-[#161920] border border-white/[0.08] text-white focus:outline-none focus:border-brand-accent transition">
+                  <label for="time-hours" class="block text-[10px] font-mono text-zinc-500 text-center mb-1">HRS</label>
+                  <input type="number" id="time-hours" min="0" max="99" value="0" class="w-full text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
                 </div>
+                <span class="font-athletic text-2xl font-bold text-zinc-600 pt-4" aria-hidden="true">:</span>
                 <div>
-                  <label for="time-minutes" class="block text-[11px] text-zinc-500 mb-1">Minutes</label>
-                  <input type="number" id="time-minutes" min="0" max="59" value="0" class="w-full text-center py-2 text-sm font-medium font-mono rounded-lg bg-[#161920] border border-white/[0.08] text-white focus:outline-none focus:border-brand-accent transition">
+                  <label for="time-minutes" class="block text-[10px] font-mono text-zinc-500 text-center mb-1">MIN</label>
+                  <input type="number" id="time-minutes" min="0" max="59" value="0" class="w-full text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
                 </div>
+                <span class="font-athletic text-2xl font-bold text-zinc-600 pt-4" aria-hidden="true">:</span>
                 <div>
-                  <label for="time-seconds" class="block text-[11px] text-zinc-500 mb-1">Seconds</label>
-                  <input type="number" id="time-seconds" min="0" max="59" value="0" class="w-full text-center py-2 text-sm font-medium font-mono rounded-lg bg-[#161920] border border-white/[0.08] text-white focus:outline-none focus:border-brand-accent transition">
+                  <label for="time-seconds" class="block text-[10px] font-mono text-zinc-500 text-center mb-1">SEC</label>
+                  <input type="number" id="time-seconds" min="0" max="59" value="0" class="w-full text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Editorial VDOT Readout -->
-          <div class="pt-5 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center gap-5">
-            <div class="flex items-baseline gap-2.5 shrink-0" id="vdot-circle">
-              <span class="text-4xl font-semibold tracking-[-0.03em] text-brand-accent font-mono tabular-nums" id="vdot-score">0</span>
-              <span class="text-xs font-medium text-zinc-400" tabindex="0" data-tip="Jack Daniels' VDOT score represents your aerobic running fitness from a recent race.">VDOT</span>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="inline-block px-2 py-0.5 bg-white/[0.05] text-zinc-300 text-xs font-medium rounded-md border border-white/[0.08]" id="runner-level">Input needed</span>
+          <!-- Runner Physiology Plate with 400m Track Oval Geometry -->
+          <div class="pt-5 border-t border-white/[0.08] relative overflow-hidden">
+            <svg class="pointer-events-none absolute -right-4 -bottom-4 w-44 h-24 opacity-[0.14] text-brand-accent" viewBox="0 0 200 100" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="10" y="10" width="180" height="80" rx="40" stroke-width="1.2"/>
+              <rect x="20" y="20" width="160" height="60" rx="30" stroke-width="1"/>
+              <rect x="30" y="30" width="140" height="40" rx="20" stroke-width="0.9"/>
+              <line x1="100" y1="8" x2="100" y2="32" stroke-width="1.5"/>
+            </svg>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5 relative z-10">
+              <div class="flex items-baseline gap-2 shrink-0" id="vdot-circle">
+                <span class="font-athletic italic text-6xl font-bold leading-none text-brand-accent tabular-nums" id="vdot-score">0</span>
+                <span class="font-athletic text-sm font-bold uppercase tracking-wider text-zinc-400" tabindex="0" data-tip="Jack Daniels' VDOT score represents your aerobic running fitness from a recent race.">VDOT</span>
               </div>
-              <p class="text-xs text-zinc-400 leading-relaxed max-w-[52ch]" id="vdot-description">
-                Enter a recent race distance and finish time above to compute your VDOT and adjusted training paces.
-              </p>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="inline-block px-2 py-0.5 bg-white/[0.06] text-zinc-200 text-xs font-medium rounded-md border border-white/[0.09]" id="runner-level">Input needed</span>
+                </div>
+                <p class="text-xs text-zinc-400 leading-relaxed max-w-[46ch]" id="vdot-description">
+                  Enter a recent race distance and finish time above to compute your VDOT and adjusted training paces.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -428,26 +442,26 @@
             </h3>
             <span class="text-xs text-zinc-500">Distance-weighted thermal adjustment</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07]">
-            <div class="py-2 sm:py-0 sm:pr-5">
-              <span class="text-xs font-medium text-zinc-400">5K</span>
-              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-5k">00:00</span>
-              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-5k-weather">Adj: 00:00</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+            <div class="py-2.5 sm:py-0 sm:pr-5">
+              <span class="font-athletic text-sm font-bold uppercase tracking-wider text-zinc-400">5K</span>
+              <span class="block font-athletic text-3xl font-bold text-white mt-0.5 tabular-nums leading-tight" id="equiv-5k">00:00</span>
+              <span class="block text-xs font-medium text-[#FF6B2C] mt-1 font-mono tabular-nums" id="equiv-5k-weather">Adj: 00:00</span>
             </div>
-            <div class="py-2 sm:py-0 sm:px-5">
-              <span class="text-xs font-medium text-zinc-400">10K</span>
-              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-10k">00:00</span>
-              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-10k-weather">Adj: 00:00</span>
+            <div class="py-2.5 sm:py-0 sm:px-5">
+              <span class="font-athletic text-sm font-bold uppercase tracking-wider text-zinc-400">10K</span>
+              <span class="block font-athletic text-3xl font-bold text-white mt-0.5 tabular-nums leading-tight" id="equiv-10k">00:00</span>
+              <span class="block text-xs font-medium text-[#FF6B2C] mt-1 font-mono tabular-nums" id="equiv-10k-weather">Adj: 00:00</span>
             </div>
-            <div class="py-2 sm:py-0 sm:px-5">
-              <span class="text-xs font-medium text-zinc-400">Half marathon</span>
-              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-half">00:00</span>
-              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-half-weather">Adj: 00:00</span>
+            <div class="py-2.5 sm:py-0 sm:px-5">
+              <span class="font-athletic text-sm font-bold uppercase tracking-wider text-zinc-400">Half Marathon</span>
+              <span class="block font-athletic text-3xl font-bold text-white mt-0.5 tabular-nums leading-tight" id="equiv-half">00:00</span>
+              <span class="block text-xs font-medium text-[#FF6B2C] mt-1 font-mono tabular-nums" id="equiv-half-weather">Adj: 00:00</span>
             </div>
-            <div class="py-2 sm:py-0 sm:pl-5">
-              <span class="text-xs font-medium text-zinc-400">Full marathon</span>
-              <span class="block text-xl font-semibold font-mono text-white mt-1 tabular-nums" id="equiv-full">00:00</span>
-              <span class="block text-xs font-medium text-amber-400 mt-1 font-mono tabular-nums" id="equiv-full-weather">Adj: 00:00</span>
+            <div class="py-2.5 sm:py-0 sm:pl-5">
+              <span class="font-athletic text-sm font-bold uppercase tracking-wider text-zinc-400">Full Marathon</span>
+              <span class="block font-athletic text-3xl font-bold text-white mt-0.5 tabular-nums leading-tight" id="equiv-full">00:00</span>
+              <span class="block text-xs font-medium text-[#FF6B2C] mt-1 font-mono tabular-nums" id="equiv-full-weather">Adj: 00:00</span>
             </div>
           </div>
         </div>
@@ -557,32 +571,41 @@
         </div>
       </div>
 
-      <!-- Primary Coaching Briefing -->
-      <section class="surface-panel p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6" id="advisory-panel">
-        <!-- Left: ELS Score & 4-Factor Ledger -->
-        <div class="md:col-span-4 flex flex-col justify-between gap-5 md:pr-6 md:border-r md:border-white/[0.07]">
+      <!-- Primary Coaching Briefing (dynamic top thermal border) -->
+      <section class="surface-panel thermal-top-emerald p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6" id="advisory-panel">
+        <!-- Left: ELS Thermal Zone Gauge & 4-Factor Ledger -->
+        <div class="md:col-span-4 flex flex-col justify-between gap-5 md:pr-6 md:border-r md:border-white/[0.08]">
           <div>
-            <span class="text-xs font-medium text-zinc-400">Environmental load score</span>
-            <div class="flex items-baseline gap-3 mt-2">
-              <span class="text-5xl font-semibold font-mono tracking-[-0.03em] text-white tabular-nums" id="advisory-penalty-pct">0</span>
-              <span class="text-sm font-semibold text-brand-accent" id="advisory-level-label">Ideal</span>
+            <span class="font-athletic text-sm font-bold uppercase tracking-wider text-zinc-400">Environmental Load Score</span>
+            <div class="flex items-baseline gap-3 mt-1.5">
+              <span class="font-athletic italic text-6xl font-bold leading-none text-white tabular-nums" id="advisory-penalty-pct">0</span>
+              <span class="font-athletic text-lg font-bold uppercase tracking-wide text-emerald-400" id="advisory-level-label">Ideal</span>
             </div>
           </div>
 
+          <!-- 5-Zone Segmented Thermal Track Gauge -->
           <div>
-            <div class="w-full bg-white/[0.07] rounded-full h-1.5 overflow-hidden">
-              <div id="advisory-progress-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div class="relative pt-1 pb-1">
+              <div class="grid grid-cols-5 gap-1 h-2 rounded-full overflow-hidden">
+                <div class="bg-emerald-500/80 rounded-l-full"></div>
+                <div class="bg-sky-400/80"></div>
+                <div class="bg-amber-400/80"></div>
+                <div class="bg-[#FF6B2C]/85"></div>
+                <div class="bg-rose-500/90 rounded-r-full"></div>
+              </div>
+              <div id="advisory-progress-bar" class="hidden" style="width: 0%"></div>
+              <div id="advisory-progress-marker" class="absolute top-0 w-1.5 h-4 -ml-[3px] rounded-full bg-white ring-2 ring-[#0C0D0F] transition-all duration-300" style="left: 0%"></div>
             </div>
-            <div class="flex justify-between text-[11px] text-zinc-500 mt-1.5 font-mono">
-              <span>0</span><span>40</span><span>60</span><span>100</span>
+            <div class="flex justify-between text-[10px] text-zinc-500 mt-1.5 font-mono">
+              <span>0 IDEAL</span><span>40 WARM</span><span>60 HARD</span><span>100 MAX</span>
             </div>
           </div>
 
-          <div id="els-breakdown" class="pt-3 border-t border-white/[0.06] grid grid-cols-2 gap-y-1.5 gap-x-3 text-xs font-mono">
-            <span class="text-orange-400">Heat +0</span>
+          <div id="els-breakdown" class="pt-3 border-t border-white/[0.07] grid grid-cols-2 gap-y-1.5 gap-x-3 text-xs font-mono">
+            <span class="text-[#FF6B2C]">Heat +0</span>
             <span class="text-amber-400">Humidity +0</span>
-            <span class="text-brand-accent">Wind -0</span>
-            <span class="text-yellow-400">Solar +0</span>
+            <span class="text-sky-400">Wind -0</span>
+            <span class="text-brand-accent">Solar +0</span>
           </div>
         </div>
 

@@ -64,18 +64,26 @@ const RECOMMENDATIONS: Record<
 
 const ELS_TEXT_COLOR: Record<ELSColor, string> = {
   emerald: 'text-emerald-400',
-  cyan: 'text-brand-accent',
+  cyan: 'text-sky-400',
   amber: 'text-amber-400',
-  orange: 'text-orange-400',
+  orange: 'text-[#FF6B2C]',
   rose: 'text-rose-400'
 };
 
 const ELS_BAR_COLOR: Record<ELSColor, string> = {
   emerald: 'bg-emerald-500',
-  cyan: 'bg-cyan-500',
-  amber: 'bg-amber-500',
-  orange: 'bg-orange-500',
+  cyan: 'bg-sky-400',
+  amber: 'bg-amber-400',
+  orange: 'bg-[#FF6B2C]',
   rose: 'bg-rose-500'
+};
+
+const ZONE_LANE_BADGE: Record<string, string> = {
+  e: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30',
+  m: 'bg-teal-500/20 text-teal-300 border-teal-400/30',
+  t: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+  i: 'bg-rose-500/20 text-rose-300 border-rose-400/30',
+  r: 'bg-purple-500/20 text-purple-300 border-purple-400/30'
 };
 
 export interface RenderCallbacks {
@@ -238,7 +246,7 @@ function renderWeatherAndAdvice(
   // Cancelable Dew Point display
   animateDewPoint(document.getElementById('dew-point-val'), t_dp, state.unit, 180);
 
-  // Multiplier badge & persistent telemetry strip
+  // Multiplier badge & persistent track-side telemetry strip
   setText('current-multiplier-badge', `x${m_pace.toFixed(3)} Penalty`);
   setText('telemetry-weather', `${formatTemperatureSingle(state.temperatureC, state.unit, 0)} · ${state.relativeHumidity}%`);
   setText('telemetry-penalty', `x${m_pace.toFixed(3)}`);
@@ -246,6 +254,10 @@ function renderWeatherAndAdvice(
   if (telEls) {
     telEls.textContent = `${els} · ${elsCategory}`;
     telEls.className = `${ELS_TEXT_COLOR[elsColor]} font-semibold`;
+  }
+  const telDot = document.getElementById('telemetry-dot');
+  if (telDot) {
+    telDot.className = `w-2 h-2 rounded-full ${ELS_BAR_COLOR[elsColor]} shrink-0`;
   }
 
   // Dew Point Category Label
@@ -279,17 +291,31 @@ function renderWeatherAndAdvice(
     `;
   }
 
-  // Advisory meter
+  // Advisory meter, 5-zone marker needle, and dynamic top thermal accent
   setText('advisory-penalty-pct', String(els));
   const progressBar = document.getElementById('advisory-progress-bar');
+  const progressMarker = document.getElementById('advisory-progress-marker');
   const levelLabel = document.getElementById('advisory-level-label');
+  const advisoryPanel = document.getElementById('advisory-panel');
   if (progressBar) {
     progressBar.style.width = `${els}%`;
-    progressBar.className = `${ELS_BAR_COLOR[elsColor]} h-full rounded-full transition-all duration-300`;
+  }
+  if (progressMarker) {
+    progressMarker.style.left = `${Math.max(1, Math.min(99, els))}%`;
+  }
+  if (advisoryPanel) {
+    advisoryPanel.classList.remove(
+      'thermal-top-emerald',
+      'thermal-top-cyan',
+      'thermal-top-amber',
+      'thermal-top-orange',
+      'thermal-top-rose'
+    );
+    advisoryPanel.classList.add(`thermal-top-${elsColor}`);
   }
   if (levelLabel) {
     levelLabel.textContent = elsCategory;
-    levelLabel.className = `block text-xs font-black ${ELS_TEXT_COLOR[elsColor]} mt-1 uppercase font-mono tracking-wide`;
+    levelLabel.className = `font-athletic text-lg font-bold uppercase tracking-wide ${ELS_TEXT_COLOR[elsColor]}`;
   }
 
   // Coaching texts generator (FIXED: no more "sec/sec/km" typo)
@@ -693,18 +719,22 @@ export function renderAll(
           : `${(speedAdjMin - speedBaseMin).toFixed(1)} to ${(speedAdjMax - speedBaseMax).toFixed(1)} ${unitLabel}`;
     }
 
+    const laneBadgeCls = ZONE_LANE_BADGE[zone.def.id] || 'bg-white/10 text-white border-white/20';
     const rowShiftCls =
       m_pace > 1.0
-        ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+        ? 'bg-[#FF6B2C]/15 text-[#FF8C5A] border border-[#FF6B2C]/30'
         : 'text-zinc-500';
     zonesHtml += `
-      <tr class="hover:bg-white/[0.025] transition duration-100">
+      <tr class="hover:bg-white/[0.03] transition duration-100">
         <td class="px-5 py-3.5">
-          <span class="font-medium text-white text-[13px]" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</span>
+          <div class="flex items-center gap-2.5">
+            <span class="font-athletic font-bold text-xs w-6 h-6 rounded-md border flex items-center justify-center shrink-0 uppercase ${laneBadgeCls}">${zone.def.id}</span>
+            <span class="font-medium text-white text-[13px]" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</span>
+          </div>
         </td>
         <td class="px-3 py-3.5 text-center font-mono text-zinc-400">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}%</td>
         <td class="px-4 py-3.5 text-right font-mono font-medium text-zinc-200">${baselineStr}</td>
-        <td class="px-4 py-3.5 text-right font-mono font-semibold text-amber-400">${adjStr}</td>
+        <td class="px-4 py-3.5 text-right font-mono font-semibold text-[#FF6B2C]">${adjStr}</td>
         <td class="px-5 py-3.5 text-right">
           <span class="inline-block px-2 py-0.5 rounded font-mono text-xs ${rowShiftCls}">
             ${shiftStr}
@@ -715,7 +745,7 @@ export function renderAll(
 
     const shiftBadgeClass =
       m_pace > 1.0
-        ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20 font-medium px-2 py-0.5 rounded text-xs font-mono'
+        ? 'bg-[#FF6B2C]/15 text-[#FF8C5A] border border-[#FF6B2C]/30 font-medium px-2 py-0.5 rounded text-xs font-mono'
         : 'text-zinc-500 text-xs font-mono';
     const subUnitLabel =
       state.viewMode === 'pace'
@@ -725,20 +755,23 @@ export function renderAll(
     zonesCardsHtml += `
       <div class="p-4 flex flex-col gap-2.5">
         <div class="flex items-start justify-between gap-2">
-          <div>
-            <h4 class="text-xs font-semibold text-white" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</h4>
-            <p class="text-[11px] text-zinc-500 font-mono mt-0.5">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}% VO2Max</p>
+          <div class="flex items-center gap-2.5">
+            <span class="font-athletic font-bold text-xs w-6 h-6 rounded-md border flex items-center justify-center shrink-0 uppercase ${laneBadgeCls}">${zone.def.id}</span>
+            <div>
+              <h4 class="text-xs font-semibold text-white" tabindex="0" data-tip="${zone.def.purpose}">${zone.def.name}</h4>
+              <p class="text-[11px] text-zinc-500 font-mono mt-0.5">${Math.round(zone.def.pMin * 100)}–${Math.round(zone.def.pMax * 100)}% VO2Max</p>
+            </div>
           </div>
           <span class="${shiftBadgeClass}">${shiftStr}</span>
         </div>
-        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+        <div class="grid grid-cols-2 gap-3 text-xs font-mono pl-8">
           <div>
             <span class="block text-[11px] text-zinc-500 font-sans">Baseline</span>
             <span class="text-sm font-medium text-zinc-200">${baselineStr} <span class="text-[11px] text-zinc-500">${subUnitLabel}</span></span>
           </div>
           <div>
-            <span class="block text-[11px] text-amber-400/80 font-sans">Adjusted</span>
-            <span class="text-sm font-semibold text-amber-400">${adjStr} <span class="text-[11px] text-amber-400/70">${subUnitLabel}</span></span>
+            <span class="block text-[11px] text-[#FF6B2C]/85 font-sans">Adjusted</span>
+            <span class="text-sm font-semibold text-[#FF6B2C]">${adjStr} <span class="text-[11px] text-[#FF6B2C]/75">${subUnitLabel}</span></span>
           </div>
         </div>
       </div>

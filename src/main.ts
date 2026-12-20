@@ -162,8 +162,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       const isActive = Math.abs(meters - activeMeters) < 1.0;
       btn.setAttribute('aria-pressed', String(isActive));
       btn.className = isActive
-        ? 'btn-press px-2 py-2 text-center text-xs font-semibold rounded-lg bg-brand-accent text-[#0A0B0E] border-none cursor-pointer'
-        : 'btn-press px-2 py-2 text-center text-xs font-medium rounded-lg bg-[#161920] hover:bg-[#1E222B] text-zinc-200 border border-white/[0.07] cursor-pointer';
+        ? 'btn-press px-2 py-2 text-center font-athletic text-sm font-bold tracking-wide rounded-lg bg-brand-accent text-[#0C0D0F] border-none cursor-pointer'
+        : 'btn-press px-2 py-2 text-center font-athletic text-sm font-semibold tracking-wide rounded-lg bg-[#1A1D22] hover:bg-[#23272F] text-zinc-200 border border-white/[0.08] cursor-pointer';
     });
   }
 
@@ -701,8 +701,8 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
         btn.setAttribute('aria-selected', String(isActive));
         btn.setAttribute('tabindex', isActive ? '0' : '-1');
         btn.className = isActive
-          ? 'btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-semibold bg-white/[0.11] text-white cursor-pointer border-none'
-          : 'btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium text-zinc-400 hover:text-zinc-200 bg-transparent cursor-pointer border-none';
+          ? 'btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-semibold bg-brand-accent text-[#0C0D0F] cursor-pointer border-none'
+          : 'btn-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium text-zinc-400 hover:text-zinc-100 bg-transparent cursor-pointer border-none';
       });
     }
 
