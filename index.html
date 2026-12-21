@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>ThermaPace VDOT: Weather-Adjusted Running Pace Calculator</title>
 
   <!-- SEO Meta Tags -->
@@ -833,6 +834,11 @@
         <p class="text-xs text-zinc-300 leading-relaxed">
           Computes Jack Daniels VDOT training zones and adjusts target paces using a WBGT-inspired Environmental Load Score (dew point, air temperature, wind cooling, daytime solar load) plus live Open-Meteo AQI safety overrides.
         </p>
+
+        <div class="rounded-lg bg-[#1A1D22] border border-white/[0.06] p-3 flex flex-col gap-2 text-[11px] text-zinc-400 leading-relaxed">
+          <p><strong class="text-zinc-200">Health &amp; Safety Notice:</strong> Pacing, hydration, and heat-stress recommendations are informational estimates—not medical advice. Listen to your body, reduce effort or stop immediately if you feel dizzy, faint, or unwell, and consult a healthcare professional for medical guidance.</p>
+          <p><strong class="text-zinc-200">Privacy:</strong> All calculations and saved settings stay in your browser (<code class="text-zinc-300">localStorage</code>). When you search a city or use <em>Local GPS</em>, your query or coordinates are sent directly to Open-Meteo to fetch weather and air quality data.</p>
+        </div>
 
         <div>
           <h3 class="text-xs font-medium text-zinc-400 mb-2">Keyboard shortcuts</h3>

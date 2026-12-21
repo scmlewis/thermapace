@@ -165,50 +165,90 @@ export function saveStateToStorage(state: AppState): void {
   }
 }
 
+function isFiniteNumber(val: unknown): val is number {
+  return typeof val === 'number' && Number.isFinite(val);
+}
+
+function clampFinite(val: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, val));
+}
+
+function isValidSavedCity(item: unknown): item is SavedCity {
+  if (!item || typeof item !== 'object') return false;
+  const c = item as Record<string, unknown>;
+  return typeof c.name === 'string' && c.name.trim().length > 0 && isFiniteNumber(c.lat) && isFiniteNumber(c.lon);
+}
+
+function isValidSavedScenario(item: unknown): item is SavedScenario {
+  if (!item || typeof item !== 'object') return false;
+  const s = item as Record<string, unknown>;
+  return (
+    typeof s.id === 'string' &&
+    typeof s.label === 'string' &&
+    isFiniteNumber(s.temperatureC) &&
+    isFiniteNumber(s.relativeHumidity) &&
+    isFiniteNumber(s.windSpeedKmh) &&
+    isFiniteNumber(s.els) &&
+    typeof s.category === 'string' &&
+    typeof s.color === 'string' &&
+    isFiniteNumber(s.m_pace)
+  );
+}
+
 export function loadStateFromStorage(state: AppState): boolean {
   let loaded = false;
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const data = JSON.parse(saved);
-      if (typeof data.distanceMeters === 'number') state.distanceMeters = data.distanceMeters;
-      if (typeof data.hours === 'number') state.hours = data.hours;
-      if (typeof data.minutes === 'number') state.minutes = data.minutes;
-      if (typeof data.seconds === 'number') state.seconds = data.seconds;
-      if (typeof data.temperatureC === 'number') state.temperatureC = data.temperatureC;
-      if (typeof data.relativeHumidity === 'number') state.relativeHumidity = data.relativeHumidity;
-      if (typeof data.windSpeedKmh === 'number') state.windSpeedKmh = data.windSpeedKmh;
-      if (typeof data.cloudCover === 'number') state.cloudCover = data.cloudCover;
-      if (typeof data.isDay === 'boolean') state.isDay = data.isDay;
-      if (data.viewMode === 'pace' || data.viewMode === 'speed') state.viewMode = data.viewMode;
-      if (typeof data.splitDistance === 'number') state.splitDistance = data.splitDistance;
-      if (data.activeTab === 'config' || data.activeTab === 'paces' || data.activeTab === 'insights') {
-        state.activeTab = data.activeTab;
+      if (data && typeof data === 'object') {
+        if (isFiniteNumber(data.distanceMeters) && data.distanceMeters >= 0 && data.distanceMeters <= 500000) {
+          state.distanceMeters = data.distanceMeters;
+        }
+        if (isFiniteNumber(data.hours)) state.hours = clampFinite(Math.floor(data.hours), 0, 99);
+        if (isFiniteNumber(data.minutes)) state.minutes = clampFinite(Math.floor(data.minutes), 0, 59);
+        if (isFiniteNumber(data.seconds)) state.seconds = clampFinite(Math.floor(data.seconds), 0, 59);
+        if (isFiniteNumber(data.temperatureC)) state.temperatureC = clampFinite(Math.round(data.temperatureC), 0, 50);
+        if (isFiniteNumber(data.relativeHumidity)) state.relativeHumidity = clampFinite(Math.round(data.relativeHumidity), 10, 100);
+        if (isFiniteNumber(data.windSpeedKmh)) state.windSpeedKmh = clampFinite(Math.round(data.windSpeedKmh), 0, 60);
+        if (isFiniteNumber(data.cloudCover)) state.cloudCover = clampFinite(Math.round(data.cloudCover), 0, 100);
+        if (typeof data.isDay === 'boolean') state.isDay = data.isDay;
+        if (data.viewMode === 'pace' || data.viewMode === 'speed') state.viewMode = data.viewMode;
+        if (isFiniteNumber(data.splitDistance) && data.splitDistance > 0 && data.splitDistance <= 50000) {
+          state.splitDistance = data.splitDistance;
+        }
+        if (data.activeTab === 'config' || data.activeTab === 'paces' || data.activeTab === 'insights') {
+          state.activeTab = data.activeTab;
+        }
+        if (data.unit === 'metric' || data.unit === 'imperial') state.unit = data.unit;
+        if (data.heatTolerance === 'low' || data.heatTolerance === 'medium' || data.heatTolerance === 'high') {
+          state.heatTolerance = data.heatTolerance;
+        }
+        if (['easy', 'long', 'marathon', 'threshold', 'intervals'].includes(data.selectedWorkout)) {
+          state.selectedWorkout = data.selectedWorkout;
+        }
+        if (data.airQualityIndex === null || (isFiniteNumber(data.airQualityIndex) && data.airQualityIndex >= 0)) {
+          state.airQualityIndex = data.airQualityIndex === null ? null : Math.round(data.airQualityIndex);
+        }
+        if (typeof data.locationName === 'string') state.locationName = data.locationName;
+        loaded = true;
       }
-      if (data.unit === 'metric' || data.unit === 'imperial') state.unit = data.unit;
-      if (data.heatTolerance === 'low' || data.heatTolerance === 'medium' || data.heatTolerance === 'high') {
-        state.heatTolerance = data.heatTolerance;
-      }
-      if (['easy', 'long', 'marathon', 'threshold', 'intervals'].includes(data.selectedWorkout)) {
-        state.selectedWorkout = data.selectedWorkout;
-      }
-      if (data.airQualityIndex === null || typeof data.airQualityIndex === 'number') {
-        state.airQualityIndex = data.airQualityIndex;
-      }
-      if (typeof data.locationName === 'string') state.locationName = data.locationName;
-      loaded = true;
     }
 
     const savedScenarios = localStorage.getItem(SCENARIOS_KEY);
     if (savedScenarios) {
       const parsed = JSON.parse(savedScenarios);
-      if (Array.isArray(parsed)) state.scenarios = parsed.slice(0, MAX_SCENARIOS);
+      if (Array.isArray(parsed)) {
+        state.scenarios = parsed.filter(isValidSavedScenario).slice(0, MAX_SCENARIOS);
+      }
     }
 
     const savedCities = localStorage.getItem(RECENT_CITIES_KEY);
     if (savedCities) {
       const parsed = JSON.parse(savedCities);
-      if (Array.isArray(parsed)) state.recentCities = parsed.slice(0, MAX_RECENT_CITIES);
+      if (Array.isArray(parsed)) {
+        state.recentCities = parsed.filter(isValidSavedCity).slice(0, MAX_RECENT_CITIES);
+      }
     }
   } catch (e) {
     console.error('Error loading state', e);

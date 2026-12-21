@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thermapace-v3-cache-v1';
+const CACHE_NAME = 'thermapace-v3-cache-v2';
 const STATIC_ASSETS = [
   '/thermapace/',
   '/thermapace/index.html',
@@ -13,6 +13,8 @@ const CDN_ASSETS = [
 
 const WEATHER_CACHE = 'thermapace-weather-v1';
 const WEATHER_CACHE_DURATION = 30 * 60 * 1000; // 30 minutes
+const GEOCODING_CACHE = 'thermapace-geocoding-v1';
+const GEOCODING_CACHE_DURATION = 60 * 60 * 1000; // 1 hour
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -27,7 +29,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
-        cacheNames.filter((name) => name !== CACHE_NAME && name !== WEATHER_CACHE)
+        cacheNames
+          .filter((name) => name !== CACHE_NAME && name !== WEATHER_CACHE && name !== GEOCODING_CACHE)
           .map((name) => caches.delete(name))
       );
     }).then(() => self.clients.claim())
@@ -36,35 +39,43 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
+  if (request.method !== 'GET') return;
+
   const url = new URL(request.url);
 
-  // Weather & Air Quality APIs: network-first with short cache
+  // Weather & Air Quality APIs: network-first with short TTL cache
   if (url.hostname === 'api.open-meteo.com' || url.hostname === 'air-quality-api.open-meteo.com') {
     event.respondWith(networkFirstWithTimestamp(request, WEATHER_CACHE, WEATHER_CACHE_DURATION));
     return;
   }
 
-  // Geocoding API: network-first
+  // Geocoding API: network-first with TTL cache
   if (url.hostname === 'geocoding-api.open-meteo.com') {
-    event.respondWith(networkFirst(request));
+    event.respondWith(networkFirstWithTimestamp(request, GEOCODING_CACHE, GEOCODING_CACHE_DURATION));
     return;
   }
 
-  // CDN assets: cache-first (these don't change)
-  if (CDN_ASSETS.some(asset => request.url.startsWith(asset.split('?')[0]))) {
+  // Google Fonts CDN assets: cache-first
+  if (
+    url.hostname === 'fonts.googleapis.com' ||
+    url.hostname === 'fonts.gstatic.com' ||
+    CDN_ASSETS.some(asset => request.url.startsWith(asset.split('?')[0]))
+  ) {
     event.respondWith(cacheFirst(request));
     return;
   }
 
+  // Only handle same-origin requests beyond this point
+  if (url.origin !== self.location.origin) return;
+
   // App shell (navigations and HTML): network-first, so a new deploy reaches
   // returning users on the next load instead of being pinned to a stale index.html.
-  if (url.origin === self.location.origin &&
-      (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/thermapace/')) {
+  if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/thermapace/') {
     event.respondWith(networkFirstNavigation(request));
     return;
   }
 
-  // Static assets: cache-first
+  // Same-origin static assets: cache-first
   event.respondWith(cacheFirst(request));
 });
 

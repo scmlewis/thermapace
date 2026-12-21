@@ -174,62 +174,105 @@ export function renderScenariosCompare(
 
   section.classList.remove('hidden');
   const paceUnit = unit === 'metric' ? '/km' : '/mi';
+  grid.innerHTML = '';
 
-  grid.innerHTML = scenarios
-    .map(sc => {
-      const colorCls = ELS_TEXT_COLOR[sc.color as ELSColor] || 'text-slate-300';
-      const tempText = formatTemperatureSingle(sc.temperatureC, unit, 0);
-      const windText = formatWindSpeed(sc.windSpeedKmh, unit);
-      return `
-        <div class="surface-inset p-4 flex flex-col gap-3 relative">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <h4 class="text-xs font-semibold text-white truncate" title="${sc.label}">${sc.label}</h4>
-              <p class="text-[11px] text-zinc-400 font-mono mt-0.5">${tempText} · ${sc.relativeHumidity}% RH · ${windText}</p>
-            </div>
-            <button type="button" data-remove-scenario="${sc.id}" aria-label="Remove scenario ${sc.label}" class="p-1 rounded text-zinc-500 hover:text-rose-400 hover:bg-white/[0.06] transition cursor-pointer shrink-0">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-          <div class="flex items-baseline justify-between border-y border-white/[0.06] py-2">
-            <div>
-              <span class="text-[11px] text-zinc-500 block">ELS</span>
-              <span class="text-lg font-semibold font-mono ${colorCls}">${sc.els}</span>
-              <span class="text-[11px] font-medium ${colorCls} ml-1">${sc.category}</span>
-            </div>
-            <div class="text-right">
-              <span class="text-[11px] text-zinc-500 block">Penalty</span>
-              <span class="text-xs font-mono font-medium text-amber-400">x${sc.m_pace.toFixed(3)}</span>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
-            <div>
-              <span class="text-zinc-500 block font-sans">5K adjusted</span>
-              <span class="text-white font-medium">${sc.equiv5kSec ? durationToFormattedTime(sc.equiv5kSec) : '--:--'}</span>
-            </div>
-            <div>
-              <span class="text-zinc-500 block font-sans">Marathon adjusted</span>
-              <span class="text-white font-medium">${sc.equivFullSec ? durationToFormattedTime(sc.equivFullSec) : '--:--'}</span>
-            </div>
-            <div>
-              <span class="text-zinc-500 block font-sans">Easy pace</span>
-              <span class="text-brand-accent font-medium">${sc.easyPaceSecKm ? `${formatPaceNoUnit(sc.easyPaceSecKm, unit)} ${paceUnit}` : '--:--'}</span>
-            </div>
-            <div>
-              <span class="text-zinc-500 block font-sans">Threshold</span>
-              <span class="text-amber-400 font-medium">${sc.thresholdPaceSecKm ? `${formatPaceNoUnit(sc.thresholdPaceSecKm, unit)} ${paceUnit}` : '--:--'}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    })
-    .join('');
+  scenarios.forEach(sc => {
+    const colorCls = ELS_TEXT_COLOR[sc.color as ELSColor] || 'text-slate-300';
+    const tempText = formatTemperatureSingle(sc.temperatureC, unit, 0);
+    const windText = formatWindSpeed(sc.windSpeedKmh, unit);
 
-  grid.querySelectorAll<HTMLButtonElement>('[data-remove-scenario]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-remove-scenario');
-      if (id) onRemove(id);
-    });
+    const card = document.createElement('div');
+    card.className = 'surface-inset p-4 flex flex-col gap-3 relative';
+
+    const header = document.createElement('div');
+    header.className = 'flex items-start justify-between gap-2';
+
+    const meta = document.createElement('div');
+    meta.className = 'min-w-0';
+
+    const title = document.createElement('h4');
+    title.className = 'text-xs font-semibold text-white truncate';
+    title.title = sc.label;
+    title.textContent = sc.label;
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'text-[11px] text-zinc-400 font-mono mt-0.5';
+    subtitle.textContent = `${tempText} · ${sc.relativeHumidity}% RH · ${windText}`;
+
+    meta.appendChild(title);
+    meta.appendChild(subtitle);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.setAttribute('data-remove-scenario', sc.id);
+    removeBtn.setAttribute('aria-label', `Remove scenario ${sc.label}`);
+    removeBtn.className =
+      'p-1 rounded text-zinc-500 hover:text-rose-400 hover:bg-white/[0.06] transition cursor-pointer shrink-0';
+    const trashIcon = document.createElement('i');
+    trashIcon.setAttribute('data-lucide', 'trash-2');
+    trashIcon.className = 'w-3.5 h-3.5';
+    removeBtn.appendChild(trashIcon);
+    removeBtn.addEventListener('click', () => onRemove(sc.id));
+
+    header.appendChild(meta);
+    header.appendChild(removeBtn);
+
+    const elsRow = document.createElement('div');
+    elsRow.className = 'flex items-baseline justify-between border-y border-white/[0.06] py-2';
+
+    const elsLeft = document.createElement('div');
+    const elsLbl = document.createElement('span');
+    elsLbl.className = 'text-[11px] text-zinc-500 block';
+    elsLbl.textContent = 'ELS';
+    const elsNum = document.createElement('span');
+    elsNum.className = `text-lg font-semibold font-mono ${colorCls}`;
+    elsNum.textContent = String(sc.els);
+    const elsCat = document.createElement('span');
+    elsCat.className = `text-[11px] font-medium ${colorCls} ml-1`;
+    elsCat.textContent = sc.category;
+    elsLeft.appendChild(elsLbl);
+    elsLeft.appendChild(elsNum);
+    elsLeft.appendChild(elsCat);
+
+    const elsRight = document.createElement('div');
+    elsRight.className = 'text-right';
+    const penLbl = document.createElement('span');
+    penLbl.className = 'text-[11px] text-zinc-500 block';
+    penLbl.textContent = 'Penalty';
+    const penVal = document.createElement('span');
+    penVal.className = 'text-xs font-mono font-medium text-amber-400';
+    penVal.textContent = `x${sc.m_pace.toFixed(3)}`;
+    elsRight.appendChild(penLbl);
+    elsRight.appendChild(penVal);
+
+    elsRow.appendChild(elsLeft);
+    elsRow.appendChild(elsRight);
+
+    const metricsGrid = document.createElement('div');
+    metricsGrid.className = 'grid grid-cols-2 gap-2 text-[11px] font-mono';
+
+    const addMetric = (label: string, value: string, valueCls: string) => {
+      const cell = document.createElement('div');
+      const l = document.createElement('span');
+      l.className = 'text-zinc-500 block font-sans';
+      l.textContent = label;
+      const v = document.createElement('span');
+      v.className = valueCls;
+      v.textContent = value;
+      cell.appendChild(l);
+      cell.appendChild(v);
+      metricsGrid.appendChild(cell);
+    };
+
+    addMetric('5K adjusted', sc.equiv5kSec ? durationToFormattedTime(sc.equiv5kSec) : '--:--', 'text-white font-medium');
+    addMetric('Marathon adjusted', sc.equivFullSec ? durationToFormattedTime(sc.equivFullSec) : '--:--', 'text-white font-medium');
+    addMetric('Easy pace', sc.easyPaceSecKm ? `${formatPaceNoUnit(sc.easyPaceSecKm, unit)} ${paceUnit}` : '--:--', 'text-brand-accent font-medium');
+    addMetric('Threshold', sc.thresholdPaceSecKm ? `${formatPaceNoUnit(sc.thresholdPaceSecKm, unit)} ${paceUnit}` : '--:--', 'text-amber-400 font-medium');
+
+    card.appendChild(header);
+    card.appendChild(elsRow);
+    card.appendChild(metricsGrid);
+    grid.appendChild(card);
   });
 
   renderIcons(grid);
@@ -529,39 +572,43 @@ function renderForecastTimeline(
   const summaries = buildForecastSummaries(state.forecast, currentHour);
   const best = findBestForecastHour(summaries, 5, 21);
 
-  forecastTimeline.innerHTML = summaries
-    .map(s => {
-      const barColor = ELS_BAR_COLOR[s.elsResult.color];
-      const isSelected = state.previewHourIndex === s.index;
-      const ringCls = isSelected
-        ? 'ring-2 ring-white bg-slate-800/80 rounded-md p-0.5'
-        : s.isNow
-          ? 'ring-1 ring-brand-accent rounded-md p-0.5'
-          : 'p-0.5 hover:bg-slate-800/50 rounded-md';
-      const opacity = s.isPast && !isSelected ? 'opacity-35' : '';
-      const barHeight = Math.max(6, s.elsResult.els);
-      const aqiPart = s.aqi != null ? ` · AQI ${s.aqi}` : '';
-      const title = `${String(s.hour).padStart(2, '0')}:00 — ELS ${s.elsResult.els} (${s.elsResult.category}) · ${formatTemperatureSingle(s.tempC, state.unit, 0)}, ${s.rh}%${aqiPart}. Click to preview.`;
+  forecastTimeline.innerHTML = '';
+  summaries.forEach(s => {
+    const barColor = ELS_BAR_COLOR[s.elsResult.color];
+    const isSelected = state.previewHourIndex === s.index;
+    const ringCls = isSelected
+      ? 'ring-2 ring-white bg-slate-800/80 rounded-md p-0.5'
+      : s.isNow
+        ? 'ring-1 ring-brand-accent rounded-md p-0.5'
+        : 'p-0.5 hover:bg-slate-800/50 rounded-md';
+    const opacity = s.isPast && !isSelected ? 'opacity-35' : '';
+    const barHeight = Math.max(6, s.elsResult.els);
+    const aqiPart = s.aqi != null ? ` · AQI ${s.aqi}` : '';
+    const title = `${String(s.hour).padStart(2, '0')}:00 — ELS ${s.elsResult.els} (${s.elsResult.category}) · ${formatTemperatureSingle(s.tempC, state.unit, 0)}, ${s.rh}%${aqiPart}. Click to preview.`;
 
-      return `
-        <button type="button" data-forecast-idx="${s.index}" title="${title}"
-          aria-label="${title}" aria-pressed="${isSelected}"
-          class="min-h-[48px] flex flex-col items-center justify-end gap-1 ${opacity} ${ringCls} transition cursor-pointer bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-brand-accent">
-          <div class="w-full bg-white/[0.06] rounded-sm relative h-8 sm:h-11 overflow-hidden">
-            <div class="${barColor} rounded-sm absolute bottom-0 w-full transition-all" style="height: ${barHeight}%;"></div>
-          </div>
-          <span class="text-[10px] sm:text-xs font-mono font-bold ${isSelected ? 'text-white' : s.isNow ? 'text-brand-accent' : 'text-zinc-400'}">${s.hour}h</span>
-        </button>
-      `;
-    })
-    .join('');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('data-forecast-idx', String(s.index));
+    btn.title = title;
+    btn.setAttribute('aria-label', title);
+    btn.setAttribute('aria-pressed', String(isSelected));
+    btn.className = `min-h-[48px] flex flex-col items-center justify-end gap-1 ${opacity} ${ringCls} transition cursor-pointer bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-brand-accent`;
 
-  forecastTimeline.querySelectorAll<HTMLButtonElement>('[data-forecast-idx]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.getAttribute('data-forecast-idx'));
-      const summary = summaries.find(s => s.index === idx);
-      if (summary) onPreviewHour(summary);
-    });
+    const barTrack = document.createElement('div');
+    barTrack.className = 'w-full bg-white/[0.06] rounded-sm relative h-8 sm:h-11 overflow-hidden';
+    const barFill = document.createElement('div');
+    barFill.className = `${barColor} rounded-sm absolute bottom-0 w-full transition-all`;
+    barFill.style.height = `${barHeight}%`;
+    barTrack.appendChild(barFill);
+
+    const hourLabel = document.createElement('span');
+    hourLabel.className = `text-[10px] sm:text-xs font-mono font-bold ${isSelected ? 'text-white' : s.isNow ? 'text-brand-accent' : 'text-zinc-400'}`;
+    hourLabel.textContent = `${s.hour}h`;
+
+    btn.appendChild(barTrack);
+    btn.appendChild(hourLabel);
+    btn.addEventListener('click', () => onPreviewHour(s));
+    forecastTimeline.appendChild(btn);
   });
 
   if (best) {

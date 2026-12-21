@@ -20,7 +20,11 @@ import {
   applyQueryToState,
   createInitialState,
   createScenarioSnapshot,
-  encodeStateToQuery
+  encodeStateToQuery,
+  loadStateFromStorage,
+  RECENT_CITIES_KEY,
+  SCENARIOS_KEY,
+  STORAGE_KEY
 } from '../src/state.js';
 import { parseWeatherPayload } from '../src/weather.js';
 
@@ -189,5 +193,42 @@ describe('v3 Formatters, URL State & Scenario Snapshots', () => {
     expect(snap.vdot).toBeGreaterThan(48);
     expect(snap.equiv5kSec).toBeGreaterThan(1200);
     expect(snap.easyPaceSecKm).toBeGreaterThan(250);
+  });
+
+  it('rejects non-finite required weather fields instead of producing NaN', () => {
+    expect(() =>
+      parseWeatherPayload({ current: { temperature_2m: undefined, relative_humidity_2m: 50 } }, null)
+    ).toThrow('Weather data incomplete');
+    expect(() =>
+      parseWeatherPayload({ current: { temperature_2m: 20, relative_humidity_2m: null } }, null)
+    ).toThrow();
+  });
+
+  it('clamps out-of-range numbers and filters malformed items when loading localStorage', () => {
+    const mem = new Map<string, string>();
+    const prev = (globalThis as any).localStorage;
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        getItem: (k: string) => mem.get(k) ?? null,
+        setItem: (k: string, v: string) => { mem.set(k, v); },
+        removeItem: (k: string) => { mem.delete(k); }
+      }
+    });
+    try {
+      mem.set(STORAGE_KEY, JSON.stringify({ temperatureC: 999, relativeHumidity: -5, distanceMeters: 5000 }));
+      mem.set(RECENT_CITIES_KEY, JSON.stringify([{ name: 'Paris [FR]', lat: 48.8, lon: 2.3 }, { bad: true }]));
+      mem.set(SCENARIOS_KEY, JSON.stringify([{ id: 'bad' }]));
+
+      const st = createInitialState();
+      loadStateFromStorage(st);
+      expect(st.temperatureC).toBe(50);
+      expect(st.relativeHumidity).toBe(10);
+      expect(st.recentCities).toHaveLength(1);
+      expect(st.scenarios).toHaveLength(0);
+    } finally {
+      Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: prev });
+    }
   });
 });

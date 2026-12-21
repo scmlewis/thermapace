@@ -142,4 +142,54 @@ describe('DOM Integration: ThermaPace v3 App', () => {
     expect(document.getElementById('tab-paces')?.getAttribute('aria-selected')).toBe('true');
     expect(document.getElementById('tab-insights')?.getAttribute('aria-selected')).toBe('false');
   });
+
+  it('does not overwrite saved localStorage state when opening a shared link', () => {
+    localStorage.setItem(
+      'vdot_pace_state',
+      JSON.stringify({ distanceMeters: 10000, hours: 0, minutes: 45, seconds: 0, temperatureC: 18 })
+    );
+    window.history.replaceState(null, '', '/thermapace/?d=5000&t=1200&tc=32');
+    const { state } = initApp();
+
+    // Shared link values are displayed
+    expect(state.distanceMeters).toBe(5000);
+    expect(state.temperatureC).toBe(32);
+
+    // Saved personal state remains intact
+    const saved = JSON.parse(localStorage.getItem('vdot_pace_state') || '{}');
+    expect(saved.distanceMeters).toBe(10000);
+    expect(saved.minutes).toBe(45);
+    expect(saved.temperatureC).toBe(18);
+  });
+
+  it('renders scenario labels as plain text instead of HTML', () => {
+    const { state, recalculate } = initApp();
+    state.scenarios.push({
+      id: 'sc_test',
+      label: '<img src=x onerror="alert(1)">',
+      createdAt: Date.now(),
+      temperatureC: 25,
+      relativeHumidity: 60,
+      windSpeedKmh: 5,
+      cloudCover: 50,
+      isDay: true,
+      airQualityIndex: null,
+      els: 30,
+      category: 'Warm',
+      color: 'cyan',
+      m_pace: 1.01,
+      vdot: null,
+      equiv5kSec: null,
+      equiv10kSec: null,
+      equivHalfSec: null,
+      equivFullSec: null,
+      easyPaceSecKm: null,
+      thresholdPaceSecKm: null
+    });
+    recalculate();
+
+    const grid = document.getElementById('scenarios-grid');
+    expect(grid?.querySelector('img')).toBeNull();
+    expect(grid?.textContent).toContain('<img src=x onerror="alert(1)">');
+  });
 });

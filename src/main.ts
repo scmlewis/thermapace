@@ -101,7 +101,7 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
     updateUnitTogglesUI(state.unit);
   }
 
-  function recalculate(): void {
+  function recalculate(persist: boolean = true): void {
     const res = renderAll(state, {
       onSelectWorkout: (workout: TrainingTypeId) => {
         state.selectedWorkout = workout;
@@ -136,7 +136,7 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       }
     });
     lastComputedZones = res.zones;
-    scheduleSaveState();
+    if (persist) scheduleSaveState();
   }
 
   function exitForecastPreview(): void {
@@ -349,21 +349,18 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       return;
     }
     container.classList.remove('hidden');
-    container.innerHTML = state.recentCities
-      .map(
-        (c, i) => `
-      <button type="button" data-recent-idx="${i}"
-        class="px-2 py-1 text-[11px] font-semibold rounded-md bg-slate-900 border border-slate-800 text-slate-300 hover:border-brand-accent/50 hover:text-white transition cursor-pointer truncate max-w-[140px]">
-        ${c.name.split(',')[0]}
-      </button>
-    `
-      )
-      .join('');
-    container.querySelectorAll<HTMLButtonElement>('[data-recent-idx]').forEach(btn => {
+    container.innerHTML = '';
+    state.recentCities.forEach((c, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-recent-idx', String(i));
+      btn.className =
+        'px-2 py-1 text-[11px] font-semibold rounded-md bg-slate-900 border border-slate-800 text-slate-300 hover:border-brand-accent/50 hover:text-white transition cursor-pointer truncate max-w-[140px]';
+      btn.textContent = c.name.split(',')[0];
       btn.addEventListener('click', () => {
-        const city = state.recentCities[Number(btn.getAttribute('data-recent-idx'))];
-        if (city) void syncCoords(city.lat, city.lon, city.name);
+        void syncCoords(c.lat, c.lon, c.name);
       });
+      container.appendChild(btn);
     });
   }
 
@@ -377,9 +374,15 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       const data = await fetchWeatherForCoords(lat, lon, weatherAbortController.signal);
       applySyncedWeather(data, label);
     } catch (err: any) {
-      if (err?.name === 'AbortError') return;
+      if (err?.name === 'AbortError') {
+        setWeatherStatus('Sync timed out', 'rose', true);
+        return;
+      }
       console.error(err);
-      setWeatherStatus('Sync error', 'rose', true);
+      const msg = typeof err?.message === 'string' && err.message.includes('Rate limit')
+        ? 'Rate limited'
+        : 'Sync error';
+      setWeatherStatus(msg, 'rose', true);
     }
   }
 
@@ -413,22 +416,27 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
       return;
     }
     autocompleteMenu.classList.remove('hidden');
-    autocompleteMenu.innerHTML = cities
-      .map(
-        (c, idx) => `
-      <button type="button" role="option" data-ac-idx="${idx}"
-        class="w-full text-left px-3 py-2 text-xs text-slate-200 hover:bg-slate-800 focus:bg-slate-800 transition cursor-pointer flex items-center justify-between gap-2">
-        <span class="font-semibold truncate">${c.displayName}</span>
-        <span class="text-[10px] font-mono text-slate-500 shrink-0">${c.latitude.toFixed(1)}, ${c.longitude.toFixed(1)}</span>
-      </button>
-    `
-      )
-      .join('');
-    autocompleteMenu.querySelectorAll<HTMLButtonElement>('[data-ac-idx]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const city = autocompleteResults[Number(btn.getAttribute('data-ac-idx'))];
-        if (city) selectGeocodingCity(city);
-      });
+    autocompleteMenu.innerHTML = '';
+    cities.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('data-ac-idx', String(idx));
+      btn.className =
+        'w-full text-left px-3 py-2 text-xs text-slate-200 hover:bg-slate-800 focus:bg-slate-800 transition cursor-pointer flex items-center justify-between gap-2';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'font-semibold truncate';
+      nameSpan.textContent = c.displayName;
+
+      const coordsSpan = document.createElement('span');
+      coordsSpan.className = 'text-[10px] font-mono text-slate-500 shrink-0';
+      coordsSpan.textContent = `${c.latitude.toFixed(1)}, ${c.longitude.toFixed(1)}`;
+
+      btn.appendChild(nameSpan);
+      btn.appendChild(coordsSpan);
+      btn.addEventListener('click', () => selectGeocodingCity(c));
+      autocompleteMenu.appendChild(btn);
     });
   }
 
@@ -446,9 +454,14 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
         return;
       }
       selectGeocodingCity(cities[0]);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      setWeatherStatus('Sync error', 'rose', true);
+      const msg = err?.name === 'AbortError'
+        ? 'Search timed out'
+        : typeof err?.message === 'string' && err.message.includes('Rate limit')
+          ? 'Rate limited'
+          : 'Sync error';
+      setWeatherStatus(msg, 'rose', true);
     }
   }
 
@@ -669,9 +682,9 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
   // --- Tabs & Keyboard Navigation ---
   const TABS: TabId[] = ['config', 'paces', 'insights'];
 
-  function switchTab(tabId: TabId): void {
+  function switchTab(tabId: TabId, persist: boolean = true): void {
     state.activeTab = tabId;
-    saveStateToStorage(state);
+    if (persist) saveStateToStorage(state);
 
     TABS.forEach(tab => {
       const contentEl = document.getElementById(`tab-content-${tab}`);
@@ -867,7 +880,13 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
     feedbackPanel.querySelectorAll<HTMLButtonElement>('#feedback-options button').forEach(btn => {
       btn.addEventListener('click', () => {
         const fb = btn.getAttribute('data-fb');
-        const entries = JSON.parse(localStorage.getItem('thermapace_feedback') || '[]');
+        let entries: Array<Record<string, unknown>> = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem('thermapace_feedback') || '[]');
+          if (Array.isArray(parsed)) entries = parsed;
+        } catch {
+          entries = [];
+        }
         entries.push({
           els: document.getElementById('advisory-penalty-pct')?.textContent,
           recommendation: document.getElementById('advisory-level-label')?.textContent,
@@ -875,7 +894,11 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
           ts: Date.now()
         });
         if (entries.length > 50) entries.splice(0, entries.length - 50);
-        localStorage.setItem('thermapace_feedback', JSON.stringify(entries));
+        try {
+          localStorage.setItem('thermapace_feedback', JSON.stringify(entries));
+        } catch {
+          // Ignore storage quota or private-mode errors
+        }
 
         const status = document.getElementById('feedback-status');
         if (status) {
@@ -963,8 +986,13 @@ export function initApp(): { state: AppState; recalculate: () => void; switchTab
   if (state.locationName) {
     setWeatherStatus(state.locationName, 'slate', false);
   }
-  switchTab(state.activeTab || 'config');
-  recalculate();
+  switchTab(state.activeTab || 'config', !fromQuery);
+  recalculate(!fromQuery);
+  if (fromQuery) {
+    showToast('Viewing shared link — your saved settings are unchanged until you edit.', {
+      durationMs: 4500
+    });
+  }
 
   return { state, recalculate, switchTab };
 }
