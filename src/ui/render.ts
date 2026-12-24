@@ -154,6 +154,11 @@ export function updateDistanceHelper(meters: number, unit: AppState['unit']): vo
   );
 }
 
+let lastScenariosKey = '';
+let lastScenariosGridEl: HTMLElement | null = null;
+let lastForecastKey = '';
+let lastForecastTimelineEl: HTMLElement | null = null;
+
 export function renderScenariosCompare(
   scenarios: SavedScenario[],
   unit: AppState['unit'],
@@ -163,6 +168,11 @@ export function renderScenariosCompare(
   const grid = document.getElementById('scenarios-grid');
   const countBadge = document.getElementById('scenarios-count');
   if (!section || !grid) return;
+
+  const key = `${unit}|${scenarios.map(s => s.id).join(',')}`;
+  if (grid === lastScenariosGridEl && key === lastScenariosKey) return;
+  lastScenariosGridEl = grid;
+  lastScenariosKey = key;
 
   if (countBadge) countBadge.textContent = `${scenarios.length}/3`;
 
@@ -174,6 +184,7 @@ export function renderScenariosCompare(
 
   section.classList.remove('hidden');
   const paceUnit = unit === 'metric' ? '/km' : '/mi';
+  const frag = document.createDocumentFragment();
   grid.innerHTML = '';
 
   scenarios.forEach(sc => {
@@ -272,9 +283,10 @@ export function renderScenariosCompare(
     card.appendChild(header);
     card.appendChild(elsRow);
     card.appendChild(metricsGrid);
-    grid.appendChild(card);
+    frag.appendChild(card);
   });
 
+  grid.appendChild(frag);
   renderIcons(grid);
 }
 
@@ -564,13 +576,22 @@ function renderForecastTimeline(
 
   if (!state.forecast || !state.forecast.time?.length) {
     forecastSection.style.display = 'none';
+    lastForecastKey = '';
+    lastForecastTimelineEl = forecastTimeline;
     return;
   }
 
   forecastSection.style.display = '';
   const currentHour = state.forecastCurrentHour ?? new Date().getHours();
+  const times = state.forecast.time;
+  const forecastKey = `${state.unit}|${currentHour}|${state.previewHourIndex ?? ''}|${times.length}|${times[0] ?? ''}|${times[times.length - 1] ?? ''}`;
+  if (forecastTimeline === lastForecastTimelineEl && forecastKey === lastForecastKey) return;
+  lastForecastTimelineEl = forecastTimeline;
+  lastForecastKey = forecastKey;
+
   const summaries = buildForecastSummaries(state.forecast, currentHour);
   const best = findBestForecastHour(summaries, 5, 21);
+  const frag = document.createDocumentFragment();
 
   forecastTimeline.innerHTML = '';
   summaries.forEach(s => {
@@ -608,8 +629,9 @@ function renderForecastTimeline(
     btn.appendChild(barTrack);
     btn.appendChild(hourLabel);
     btn.addEventListener('click', () => onPreviewHour(s));
-    forecastTimeline.appendChild(btn);
+    frag.appendChild(btn);
   });
+  forecastTimeline.appendChild(frag);
 
   if (best) {
     const bestFormatted = `${String(best.hour).padStart(2, '0')}:00`;
@@ -864,7 +886,9 @@ export function renderAll(
   );
   updateTrackLapGraphic(state.splitDistance);
 
-  renderPaceShiftChart(zones, state.unit);
+  if (state.activeTab === 'paces') {
+    renderPaceShiftChart(zones, state.unit);
+  }
 
   return { weather, zones, vdot };
 }

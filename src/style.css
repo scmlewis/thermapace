@@ -33,6 +33,11 @@ body {
   padding-right: env(safe-area-inset-right);
 }
 
+button, a, select, input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
   background-color: rgba(212, 255, 42, 0.25);
   color: #FFFFFF;
@@ -90,6 +95,7 @@ p {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 42%), #181B21;
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 16px;
+  contain: layout style;
 }
 
 .surface-panel {
