@@ -173,14 +173,14 @@
     <!-- ========================================================= -->
     <!-- TAB 1: RACE SETUP (Tier 1 Results Band Top -> Inputs Below) -->
     <!-- ========================================================= -->
-    <div id="tab-content-config" role="tabpanel" aria-labelledby="tab-config" class="flex flex-col gap-6 w-full">
+    <div id="tab-content-config" role="tabpanel" aria-labelledby="tab-config" class="flex flex-col gap-6 w-full min-w-0">
 
       <!-- TIER 1 HERO: Live VDOT & Predicted Race Times Output Band with Runner Track Backdrop -->
-      <section class="surface-hero p-5 sm:p-7 relative overflow-hidden">
+      <section class="surface-hero p-4 sm:p-7 relative overflow-hidden">
         <img src="/thermapace/hero-runner.jpg" srcset="/thermapace/hero-runner-sm.jpg 640w, /thermapace/hero-runner.jpg 1200w" sizes="(max-width: 640px) 640px, 1200px" alt="" aria-hidden="true" class="hero-backdrop-img" loading="lazy" decoding="async" width="1200" height="675">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10 min-w-0">
           <!-- Primary VDOT Output -->
-          <div class="lg:col-span-5 flex flex-col gap-2 lg:pr-6 lg:border-r lg:border-white/[0.10]">
+          <div class="lg:col-span-5 flex flex-col gap-2 min-w-0 lg:pr-6 lg:border-r lg:border-white/[0.10]">
             <div class="flex items-center gap-2.5">
               <span class="sport-heading text-xs text-zinc-400" tabindex="0" data-tip="Jack Daniels' VDOT score represents your aerobic running fitness from a recent race.">Fitness Profile</span>
               <span class="inline-block px-2 py-0.5 bg-white/[0.08] text-zinc-100 text-xs font-medium rounded-md border border-white/[0.12]" id="runner-level">Input needed</span>
@@ -195,8 +195,8 @@
           </div>
 
           <!-- Predicted Race Times Timing Board -->
-          <div class="lg:col-span-7 flex flex-col gap-3">
-            <div class="flex items-center justify-between">
+          <div class="lg:col-span-7 flex flex-col gap-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
               <h2 class="sport-heading text-base text-zinc-100">Predicted Race Times</h2>
               <span class="text-xs text-zinc-400">Baseline vs. heat-adjusted</span>
             </div>
@@ -227,9 +227,9 @@
       </section>
 
       <!-- TIER 2 INPUT DECK: Race Inputs (Left) + Weather Inputs (Right) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0">
         <!-- Race Performance Inputs -->
-        <section class="lg:col-span-6 surface-panel p-5 sm:p-6 flex flex-col gap-5">
+        <section class="lg:col-span-6 surface-panel p-4 sm:p-6 flex flex-col gap-5 min-w-0">
           <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.07]">
             <h2 class="sport-heading text-base text-zinc-100 flex items-center gap-2">
               <i data-lucide="target" class="w-4 h-4 text-brand-accent" aria-hidden="true"></i>
@@ -256,20 +256,20 @@
           <!-- Stopwatch Finish Clock -->
           <div>
             <span class="block text-xs font-medium text-zinc-400 mb-2">Finish clock (HH : MM : SS)</span>
-            <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1.5 sm:gap-2">
-              <div>
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
+              <div class="min-w-0">
                 <label for="time-hours" class="block text-[10px] font-mono text-zinc-500 text-center mb-1">HRS</label>
-                <input type="number" id="time-hours" min="0" max="99" value="0" class="w-full min-h-[44px] text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
+                <input type="number" id="time-hours" min="0" max="99" value="0" class="w-full min-w-0 min-h-[44px] text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
               </div>
               <span class="font-athletic text-2xl font-bold text-zinc-600 pt-4" aria-hidden="true">:</span>
-              <div>
+              <div class="min-w-0">
                 <label for="time-minutes" class="block text-[10px] font-mono text-zinc-500 text-center mb-1">MIN</label>
-                <input type="number" id="time-minutes" min="0" max="59" value="0" class="w-full min-h-[44px] text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
+                <input type="number" id="time-minutes" min="0" max="59" value="0" class="w-full min-w-0 min-h-[44px] text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
               </div>
               <span class="font-athletic text-2xl font-bold text-zinc-600 pt-4" aria-hidden="true">:</span>
-              <div>
+              <div class="min-w-0">
                 <label for="time-seconds" class="block text-[10px] font-mono text-zinc-500 text-center mb-1">SEC</label>
-                <input type="number" id="time-seconds" min="0" max="59" value="0" class="w-full min-h-[44px] text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
+                <input type="number" id="time-seconds" min="0" max="59" value="0" class="w-full min-w-0 min-h-[44px] text-center py-2 text-2xl font-athletic font-bold rounded-lg bg-[#1A1D22] border border-white/[0.09] text-white focus:outline-none focus:border-brand-accent transition">
               </div>
             </div>
           </div>
@@ -293,30 +293,30 @@
         </section>
 
         <!-- Weather Conditions Inputs -->
-        <section class="lg:col-span-6 surface-panel p-5 sm:p-6 flex flex-col gap-5">
-          <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-white/[0.07]">
-            <h2 class="sport-heading text-base text-zinc-100 flex items-center gap-2">
+        <section class="lg:col-span-6 surface-panel p-4 sm:p-6 flex flex-col gap-5 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-white/[0.07]">
+            <h2 class="sport-heading text-base text-zinc-100 flex items-center gap-2 shrink-0">
               <i data-lucide="thermometer" class="w-4 h-4 text-[#FF6B2C]" aria-hidden="true"></i>
               <span>2. Run Weather</span>
             </h2>
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="weather-status" class="text-xs font-mono text-zinc-400 truncate max-w-[170px] sm:max-w-[220px]">No location set</span>
-              <button type="button" id="weather-retry-btn" class="hidden px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:text-white text-xs font-medium cursor-pointer">Retry</button>
+            <div class="flex items-center gap-2 min-w-0 justify-end">
+              <span id="weather-status" class="text-xs font-mono text-zinc-400 truncate max-w-[140px] sm:max-w-[220px]">No location set</span>
+              <button type="button" id="weather-retry-btn" class="hidden shrink-0 px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:text-white text-xs font-medium cursor-pointer">Retry</button>
             </div>
           </div>
 
           <!-- City Search & GPS -->
-          <div class="flex flex-col gap-2">
-            <div class="flex gap-2 relative">
-              <div class="relative flex-1">
+          <div class="flex flex-col gap-2 min-w-0">
+            <div class="flex gap-2 relative min-w-0">
+              <div class="relative flex-1 min-w-0">
                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500">
                   <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
                 </span>
-                <input type="text" id="weather-location-input" autocomplete="off" placeholder="Search city (e.g. Chamonix), press /" aria-label="Search city for live weather" class="w-full min-h-[40px] pl-9 pr-3 py-2 text-sm sm:text-xs font-medium rounded-lg bg-[#1A1D22] border border-white/[0.08] text-white placeholder-zinc-500 focus:outline-none focus:border-brand-accent transition">
+                <input type="text" id="weather-location-input" autocomplete="off" placeholder="Search city (e.g. Chamonix), press /" aria-label="Search city for live weather" class="w-full min-w-0 min-h-[40px] pl-9 pr-3 py-2 text-sm sm:text-xs font-medium rounded-lg bg-[#1A1D22] border border-white/[0.08] text-white placeholder-zinc-500 focus:outline-none focus:border-brand-accent transition">
                 <div id="weather-autocomplete" role="listbox" aria-label="City suggestions" class="hidden absolute left-0 right-0 top-full mt-1 z-40 bg-[#1A1D22] border border-white/[0.14] rounded-lg shadow-2xl overflow-hidden divide-y divide-white/[0.06]"></div>
               </div>
-              <button type="button" id="weather-search-btn" class="btn-press min-h-[40px] px-3.5 py-2 bg-[#1A1D22] hover:bg-[#23272F] border border-white/[0.08] text-zinc-200 hover:text-white rounded-lg text-xs font-medium cursor-pointer">Search</button>
-              <button type="button" id="weather-gps-btn" class="btn-press min-h-[40px] px-3 py-2 bg-brand-accent/12 hover:bg-brand-accent/20 border border-brand-accent/25 text-brand-accent rounded-lg text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Use GPS location" aria-label="Get weather from GPS location">
+              <button type="button" id="weather-search-btn" class="btn-press shrink-0 min-h-[40px] px-2.5 sm:px-3.5 py-2 bg-[#1A1D22] hover:bg-[#23272F] border border-white/[0.08] text-zinc-200 hover:text-white rounded-lg text-xs font-medium cursor-pointer">Search</button>
+              <button type="button" id="weather-gps-btn" class="btn-press shrink-0 min-h-[40px] px-2.5 sm:px-3 py-2 bg-brand-accent/12 hover:bg-brand-accent/20 border border-brand-accent/25 text-brand-accent rounded-lg text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Use GPS location" aria-label="Get weather from GPS location">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i>
                 <span class="hidden sm:inline">GPS</span>
               </button>
@@ -325,28 +325,28 @@
           </div>
 
           <!-- Primary Sliders -->
-          <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-1.5">
-              <div class="flex justify-between items-center">
+          <div class="flex flex-col gap-4 min-w-0">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex justify-between items-center gap-2">
                 <label for="temp-slider" class="text-xs font-medium text-zinc-400">Ambient temperature</label>
-                <span class="text-sm font-semibold text-white font-mono" id="temp-display">15°C / 59°F</span>
+                <span class="text-sm font-semibold text-white font-mono shrink-0" id="temp-display">15°C / 59°F</span>
               </div>
-              <div class="flex items-center gap-3">
-                <span class="text-[11px] text-zinc-500 font-mono w-7" id="temp-min-label">0°C</span>
-                <input type="range" id="temp-slider" min="0" max="50" value="15" aria-label="Ambient temperature" class="flex-1">
-                <span class="text-[11px] text-zinc-500 font-mono w-8 text-right" id="temp-max-label">50°C</span>
+              <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <span class="text-[11px] text-zinc-500 font-mono w-7 shrink-0" id="temp-min-label">0°C</span>
+                <input type="range" id="temp-slider" min="0" max="50" value="15" aria-label="Ambient temperature" class="flex-1 min-w-0">
+                <span class="text-[11px] text-zinc-500 font-mono w-8 shrink-0 text-right" id="temp-max-label">50°C</span>
               </div>
             </div>
 
-            <div class="flex flex-col gap-1.5">
-              <div class="flex justify-between items-center">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex justify-between items-center gap-2">
                 <label for="humidity-slider" class="text-xs font-medium text-zinc-400">Relative humidity</label>
-                <span class="text-sm font-semibold text-white font-mono" id="humidity-display">50%</span>
+                <span class="text-sm font-semibold text-white font-mono shrink-0" id="humidity-display">50%</span>
               </div>
-              <div class="flex items-center gap-3">
-                <span class="text-[11px] text-zinc-500 font-mono w-7">10%</span>
-                <input type="range" id="humidity-slider" min="10" max="100" value="50" aria-label="Relative humidity percentage" class="flex-1">
-                <span class="text-[11px] text-zinc-500 font-mono w-8 text-right">100%</span>
+              <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <span class="text-[11px] text-zinc-500 font-mono w-7 shrink-0">10%</span>
+                <input type="range" id="humidity-slider" min="10" max="100" value="50" aria-label="Relative humidity percentage" class="flex-1 min-w-0">
+                <span class="text-[11px] text-zinc-500 font-mono w-8 shrink-0 text-right">100%</span>
               </div>
             </div>
           </div>
@@ -385,21 +385,21 @@
                     <label for="wind-slider" class="text-xs font-medium text-zinc-400">Wind speed</label>
                     <span class="text-xs font-medium text-zinc-200 font-mono" id="wind-display">0 km/h</span>
                   </div>
-                  <div class="flex items-center gap-3">
-                    <span class="text-[11px] text-zinc-500 font-mono w-7" id="wind-min-label">0</span>
-                    <input type="range" id="wind-slider" min="0" max="60" value="0" aria-label="Wind speed" class="flex-1">
-                    <span class="text-[11px] text-zinc-500 font-mono w-8 text-right" id="wind-max-label">60</span>
+                  <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <span class="text-[11px] text-zinc-500 font-mono w-7 shrink-0" id="wind-min-label">0</span>
+                    <input type="range" id="wind-slider" min="0" max="60" value="0" aria-label="Wind speed" class="flex-1 min-w-0">
+                    <span class="text-[11px] text-zinc-500 font-mono w-8 shrink-0 text-right" id="wind-max-label">60</span>
                   </div>
                 </div>
-                <div class="flex flex-col gap-1.5">
-                  <div class="flex justify-between items-center">
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <div class="flex justify-between items-center gap-2">
                     <label for="cloud-slider" class="text-xs font-medium text-zinc-400">Cloud cover</label>
-                    <span class="text-xs font-medium text-zinc-200 font-mono" id="cloud-display">50%</span>
+                    <span class="text-xs font-medium text-zinc-200 font-mono shrink-0" id="cloud-display">50%</span>
                   </div>
-                  <div class="flex items-center gap-3">
-                    <span class="text-[11px] text-zinc-500 font-mono w-7">0%</span>
-                    <input type="range" id="cloud-slider" min="0" max="100" value="50" aria-label="Cloud cover percentage" class="flex-1">
-                    <span class="text-[11px] text-zinc-500 font-mono w-8 text-right">100%</span>
+                  <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <span class="text-[11px] text-zinc-500 font-mono w-7 shrink-0">0%</span>
+                    <input type="range" id="cloud-slider" min="0" max="100" value="50" aria-label="Cloud cover percentage" class="flex-1 min-w-0">
+                    <span class="text-[11px] text-zinc-500 font-mono w-8 shrink-0 text-right">100%</span>
                   </div>
                 </div>
               </div>
@@ -407,23 +407,23 @@
           </div>
 
           <!-- Compact Ambient Summary & Heat Tolerance -->
-          <div class="pt-3.5 border-t border-white/[0.06] flex flex-col gap-3.5">
-            <div class="grid grid-cols-3 gap-3 text-xs">
-              <div>
+          <div class="pt-3.5 border-t border-white/[0.06] flex flex-col gap-3.5 min-w-0">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs min-w-0">
+              <div class="min-w-0">
                 <span class="block text-[11px] text-zinc-500" tabindex="0" data-tip="Dew point measures absolute moisture in the air and governs sweat evaporation.">Dew point</span>
-                <span class="font-semibold font-mono text-zinc-100" id="dew-point-val">0.0°C</span>
-                <span class="block text-[11px] text-brand-accent" id="dew-point-label">Ideal comfort</span>
+                <span class="font-semibold font-mono text-zinc-100 break-words" id="dew-point-val">0.0°C</span>
+                <span class="block text-[11px] text-brand-accent break-words" id="dew-point-label">Ideal comfort</span>
               </div>
-              <div>
+              <div class="min-w-0">
                 <span class="block text-[11px] text-zinc-500" id="metric-title-indicator" tabindex="0" data-tip="WBGT-inspired 0 to 100 composite heat stress score.">Load (ELS)</span>
                 <span class="font-semibold font-mono text-zinc-100" id="wiv-val">0</span>
-                <span class="block text-[11px] text-zinc-400" id="wiv-label">Ideal</span>
+                <span class="block text-[11px] text-zinc-400 break-words" id="wiv-label">Ideal</span>
               </div>
-              <div>
+              <div class="min-w-0 col-span-2 sm:col-span-1">
                 <span class="block text-[11px] text-zinc-500" tabindex="0" data-tip="US Air Quality Index. Values above 150 override workout recommendations.">Air quality</span>
                 <span class="font-semibold font-mono text-zinc-100" id="aqi-val">n/a</span>
-                <span class="block text-[11px] text-zinc-400" id="aqi-label">AQI unavailable</span>
-                <span class="hidden block text-[10px] text-zinc-500" id="aqi-note"></span>
+                <span class="block text-[11px] text-zinc-400 break-words" id="aqi-label">AQI unavailable</span>
+                <span class="hidden block text-[10px] text-zinc-500 break-words" id="aqi-note"></span>
               </div>
             </div>
 
