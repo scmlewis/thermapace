@@ -1,12 +1,26 @@
+# Dependencies & build output
 node_modules/
 build/
 dist/
 coverage/
-.superpowers/
+.vite/
+*.tsbuildinfo
+
+# Agent, planning & intermediate artifacts
 .agents/
+.impeccable/
+.superpowers/
+docs/superpowers/
 skills-lock.json
-google51450cda2c92fe0b.html
+assets/.aistudio/
+metadata.json
+
+# Root verification duplicate (deployed copy lives in public/)
+/google51450cda2c92fe0b.html
+
+# OS, logs & local env
 .DS_Store
+Thumbs.db
 *.log
 .env*
 !.env.example
